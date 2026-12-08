@@ -26,6 +26,7 @@ export function revalidateForContent(kind: string, slug?: string): void {
       break;
     case 'testimonial':
       paths.add('/about-us');
+      paths.add('/reviews');
       break;
     case 'lookbook':
       paths.add('/lookbooks');

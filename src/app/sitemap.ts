@@ -40,6 +40,9 @@ import {
   RESERVED_PROJECT_SLUGS,
 } from '@/lib/db/content';
 
+/** Re-read the database hourly so projects and lookbooks added in /admin reach the sitemap without a redeploy. */
+export const revalidate = 3600;
+
 /**
  * Split sitemaps:
  *   /sitemap/0.xml — core pages, services, CMS projects, lookbooks, galleries

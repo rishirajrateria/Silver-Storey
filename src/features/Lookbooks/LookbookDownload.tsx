@@ -35,7 +35,10 @@ export default function LookbookDownload({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...form, slug }),
       });
-      const data = (await res.json()) as { error?: string; fileUrl?: string };
+      const data = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        fileUrl?: string;
+      };
       if (!res.ok || !data.fileUrl)
         throw new Error(data.error || 'Could not unlock the download.');
       setFileUrl(data.fileUrl);

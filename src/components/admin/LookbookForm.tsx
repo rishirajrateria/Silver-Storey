@@ -86,7 +86,7 @@ export default function LookbookForm({
             label="Lookbook PDF"
             kind="file"
             defaultValue={values.fileUrl}
-            hint="PDF only, up to 25 MB."
+            hint="PDF only, up to 4 MB."
             required
           />
           <ImageField

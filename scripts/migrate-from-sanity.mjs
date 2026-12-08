@@ -159,6 +159,24 @@ async function portableTextToMarkdown(blocks) {
 
 /* ── Migration steps ────────────────────────────────────────────────────── */
 
+/** URL segment for a category; the schema requires it and it must be unique. */
+async function uniqueCategorySlug(name) {
+  const base =
+    String(name)
+      .toLowerCase()
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'category';
+  const existing = await prisma.category.findFirst({ where: { name } });
+  let slug = base;
+  for (let n = 2; ; n++) {
+    const clash = await prisma.category.findUnique({ where: { slug } });
+    if (!clash || clash.id === existing?.id) return slug;
+    slug = `${base}-${n}`;
+  }
+}
+
 async function migrateCategories() {
   const rows = await groq(
     '*[_type=="category"]|order(order asc){_id,name,price,order,"ref":image.asset._ref}',
@@ -168,6 +186,7 @@ async function migrateCategories() {
     const imageUrl = await migrateAsset(assetUrl(row.ref));
     const data = {
       name: row.name,
+      slug: await uniqueCategorySlug(row.name),
       price: row.price ?? '',
       imageUrl,
       order: row.order ?? i,

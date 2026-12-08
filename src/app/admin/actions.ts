@@ -14,10 +14,15 @@ export interface LoginState {
   error?: string;
 }
 
-/** Only allow relative paths, so `?next=` cannot be used as an open redirect. */
+/**
+ * Only allow paths inside /admin, so `?next=` cannot be used as an open
+ * redirect. Backslashes are refused because browsers treat "/\\evil.com" as
+ * "//evil.com".
+ */
 function safeNext(value: FormDataEntryValue | null): string {
   const next = typeof value === 'string' ? value : '';
-  return next.startsWith('/') && !next.startsWith('//') ? next : '/admin';
+  if (next.includes('\\') || next.includes('//')) return '/admin';
+  return next === '/admin' || next.startsWith('/admin/') ? next : '/admin';
 }
 
 export async function loginAction(

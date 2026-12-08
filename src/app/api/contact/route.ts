@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
-import nodemailer from 'nodemailer';
 import { prisma, isDatabaseConfigured } from '@/lib/db/client';
+import { getMailer } from '@/lib/mail';
 import {
   checkFormRateLimit,
   clean,
   clientIp,
   contactRecipient,
   isHoneypotTripped,
-  validPhone,
+  normalisePhone,
 } from '@/lib/auth/form-guard';
 
 export async function POST(req: NextRequest) {
@@ -24,14 +24,21 @@ export async function POST(req: NextRequest) {
     if (limited) return NextResponse.json({ error: limited }, { status: 429 });
 
     const name = clean(body.name, 120);
-    const phone = clean(body.phone, 40);
+    const rawPhone = clean(body.phone, 40);
+    const phone = normalisePhone(rawPhone) ?? '';
     const address = clean(body.address, 300);
     const projectType = clean(body.projectType, 60);
     const budget = clean(body.budget, 40);
 
-    if (!name || !phone) {
+    if (!name || !rawPhone) {
       return NextResponse.json(
         { error: 'Name and phone are required.' },
+        { status: 400 },
+      );
+    }
+    if (!phone) {
+      return NextResponse.json(
+        { error: 'Please enter a valid phone number.' },
         { status: 400 },
       );
     }
@@ -41,19 +48,19 @@ export async function POST(req: NextRequest) {
         { status: 400 },
       );
     }
-    if (!validPhone(phone)) {
-      return NextResponse.json(
-        { error: 'Please enter a valid phone number.' },
-        { status: 400 },
-      );
-    }
 
     // Store the lead first. Email delivery can fail for reasons outside our
     // control; once the enquiry is in the database it is never lost.
     let stored = false;
     if (isDatabaseConfigured) {
       try {
-        const referer = req.headers.get('referer');
+        let sourcePath: string | null = null;
+        try {
+          const referer = req.headers.get('referer');
+          sourcePath = referer ? new URL(referer).pathname.slice(0, 200) : null;
+        } catch {
+          // A malformed Referer must not cost us the lead.
+        }
         await prisma.lead.create({
           data: {
             kind: 'contact',
@@ -62,9 +69,7 @@ export async function POST(req: NextRequest) {
             address: address || null,
             projectType: projectType || null,
             budget: budget || null,
-            sourcePath: referer
-              ? new URL(referer).pathname.slice(0, 200)
-              : null,
+            sourcePath,
           },
         });
         stored = true;
@@ -73,18 +78,14 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
+    const transporter = getMailer('contact');
+    if (!transporter) {
       if (stored) return NextResponse.json({ success: true });
       return NextResponse.json(
         { error: 'Email is not configured.' },
         { status: 500 },
       );
     }
-
-    const transporter = nodemailer.createTransport({
-      service: 'gmail',
-      auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
-    });
 
     const esc = (v: string) =>
       v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

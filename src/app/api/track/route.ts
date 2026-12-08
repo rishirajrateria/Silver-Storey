@@ -8,6 +8,10 @@ import {
   referrerHost,
 } from '@/lib/analytics/classify';
 import { visitorHash } from '@/lib/analytics/visitor';
+import { isThrottled } from '@/lib/analytics/throttle';
+
+/** The beacon sends a path and a referrer, a few hundred bytes at most. */
+const MAX_BODY_BYTES = 4096;
 
 export const runtime = 'nodejs';
 
@@ -40,24 +44,38 @@ export async function POST(request: NextRequest) {
     const userAgent = request.headers.get('user-agent') ?? '';
     if (isBot(userAgent)) return noContent;
 
-    const body = (await request.json().catch(() => ({}))) as {
-      path?: string;
-      referrer?: string;
-    };
-
-    const path = normalisePath(body.path ?? '');
-    if (!path) return noContent;
+    // Refuse oversized bodies before reading them. Content-Length can be
+    // absent or wrong, so the text is also measured after reading.
+    const declared = Number(request.headers.get('content-length') ?? 0);
+    if (declared > MAX_BODY_BYTES) return noContent;
 
     const ip =
       request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
       request.headers.get('x-real-ip') ||
       'unknown';
+    if (isThrottled(ip)) return noContent;
+
+    const raw = await request.text();
+    if (raw.length > MAX_BODY_BYTES) return noContent;
+
+    let body: { path?: unknown; referrer?: unknown } = {};
+    try {
+      const parsed: unknown = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') body = parsed;
+    } catch {
+      return noContent;
+    }
+
+    const path = normalisePath(typeof body.path === 'string' ? body.path : '');
+    if (!path) return noContent;
+    const rawReferrer =
+      typeof body.referrer === 'string' ? body.referrer : undefined;
 
     const selfHost = request.headers.get('host');
-    const source = classifySource(body.referrer, selfHost);
+    const source = classifySource(rawReferrer, selfHost);
     // Internal navigation still counts as a view, but keeps its original source
     // attribution rather than listing our own domain as a referrer.
-    const referrer = source === 'internal' ? null : referrerHost(body.referrer);
+    const referrer = source === 'internal' ? null : referrerHost(rawReferrer);
 
     await prisma.pageView.create({
       data: {

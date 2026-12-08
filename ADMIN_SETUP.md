@@ -69,6 +69,16 @@ WebP before being stored — the equivalent of the on-the-fly resizing Sanity's
 CDN used to do. A 9 MB phone photo lands at roughly 1.4 MB. Images already
 smaller than the re-encoded version are stored untouched.
 
+**Upload size limit: 4 MB per file (images and PDFs).** Vercel rejects any
+request body over 4.5 MB before the site code runs, and uploads go through
+`/api/admin/upload`. The limit applies to the file you pick, before resizing,
+so a 6 MB phone photo must be shrunk first (the admin shows a clear message if
+you try). For a PDF larger than 4 MB (a heavy lookbook or brochure), host it
+somewhere public and paste its `https://` link into the "Or paste a public
+link" box under the PDF field, for example a Google Drive or Dropbox file
+shared as "anyone with the link". A direct-to-Blob client upload is not built
+because it cannot be tested without a live Blob store.
+
 ## 4. (Optional) Seed the home page room cards
 
 The home page has a scrolling strip of room cards ("Bedroom — 2.1 L Onwards").
@@ -198,15 +208,15 @@ that is how you override a built-in article.
 
 | Variable                                  | Required    | Purpose                                                                                                             |
 | ----------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------- |
-| `DATABASE_URL`                            | yes         | Postgres connection string                                                                                          |
+| `DATABASE_URL`                            | yes         | Postgres connection string. A production build fails if it is missing or the migrations fail                        |
 | `DIRECT_DATABASE_URL`                     | no          | Non-pooled connection, used by migrations                                                                           |
 | `ADMIN_EMAIL`                             | yes         | The login email                                                                                                     |
 | `ADMIN_PASSWORD_HASH`                     | yes         | bcrypt hash from `scripts/hash-password.mjs`                                                                        |
 | `ADMIN_SESSION_SECRET`                    | yes         | Random string, 32+ characters, signs session cookies                                                                |
 | `BLOB_READ_WRITE_TOKEN`                   | on Vercel   | Vercel Blob storage for uploads                                                                                     |
-| `NEXT_PUBLIC_SITE_URL`                    | recommended | Canonical URLs, sitemaps, OG tags                                                                                   |
+| `NEXT_PUBLIC_SITE_URL`                    | yes (prod)  | Exact public origin, e.g. `https://www.example.com`. A Vercel production build fails if it is unset                 |
 | `REVALIDATE_SECRET`                       | no          | Lets scripts call `/api/revalidate?secret=…`                                                                        |
-| `SMTP_USER` / `SMTP_PASS`                 | existing    | Contact form and estimate emails                                                                                    |
+| `SMTP_USER` / `SMTP_PASS`                 | yes         | Gmail address and a Gmail **app password**. Without them leads are still saved but nobody is emailed (see below)    |
 | `CONTACT_TO_EMAIL`                        | recommended | Where enquiry emails go (defaults to care@silverstorey.com)                                                         |
 | `NEXT_PUBLIC_SOCIAL_INSTAGRAM` etc.       | recommended | Social profile URLs (`_FACEBOOK`, `_LINKEDIN`, `_YOUTUBE`, `_PINTEREST`). Icons only render for networks with a URL |
 | `NEXT_PUBLIC_GOOGLE_BUSINESS_URL`         | recommended | Your Google Business Profile link. Shown on the contact, reviews and Kolkata pages and emitted as `sameAs`          |
@@ -249,12 +259,47 @@ how outstation cities are served. Change a fact there and it changes on the
 home page, About page, every city page, the schema, `llms.txt` and the
 footer at once. Never hardcode a phone number, address or price elsewhere.
 
+## Go-live checklist
+
+1. In Vercel, set for **Production**: `DATABASE_URL`, `ADMIN_EMAIL`,
+   `ADMIN_PASSWORD_HASH`, `ADMIN_SESSION_SECRET`, `BLOB_READ_WRITE_TOKEN`,
+   `NEXT_PUBLIC_SITE_URL` (the exact origin visitors use, scheme and host,
+   no trailing slash), `SMTP_USER`, `SMTP_PASS`, `CONTACT_TO_EMAIL`.
+2. The build **fails on purpose** on Vercel production when
+   `NEXT_PUBLIC_SITE_URL` or `DATABASE_URL` is missing, or migrations fail, so
+   a half-configured site never replaces the last good deployment. Local and
+   preview builds still fall back to empty content.
+3. Attach the domain in Vercel and make sure it matches `NEXT_PUBLIC_SITE_URL`
+   (apex versus `www`). There is deliberately no host redirect in the code.
+4. Preview and development deployments (`VERCEL_ENV` other than `production`)
+   serve `Disallow: /` in robots.txt and `noindex` on every page. The
+   `*.vercel.app` alias of production keeps canonical URLs pointing at
+   `NEXT_PUBLIC_SITE_URL`.
+5. Submit `https://<your-domain>/sitemap-index.xml` in Search Console.
+6. Submit a test enquiry from each form (contact, popup, estimate, lookbook)
+   and confirm the email arrives. If SMTP is missing the server log prints
+   `WARNING: SMTP_USER / SMTP_PASS are not set` for every lead; the lead is
+   still saved under `/admin/leads`.
+7. Preview deployments also run `prisma migrate deploy` against whatever
+   `DATABASE_URL` they are given. In Vercel, give Preview its own database (or
+   leave `DATABASE_URL` unset for Preview) so a branch never migrates the
+   production database.
+
 ## Security notes
 
 - `/admin` is protected by `src/proxy.ts` (Next.js 16 replaced `middleware.ts`
   with `proxy.ts`) and re-checked in every admin page.
 - Sessions are signed JWTs in an `httpOnly`, `sameSite=lax` cookie, valid 8 hours.
-- Login is rate limited to 8 attempts per 15 minutes per IP.
+- Login is rate limited to 8 attempts per 15 minutes per IP. The counters live
+  in each serverless instance's memory, so on Vercel this is a speed bump, not
+  a guaranteed global limit; the bcrypt hash and long session secret are what
+  protect the account. The same applies to the public form limiter (6 per 10
+  minutes per IP) and the page-view throttle on `/api/track`. A shared store
+  (Upstash or Vercel KV) would be needed for strict limits.
+- `/api/track` accepts at most 4 KB, validates the path, caps referrer length
+  and throttles per IP.
+- Pages send `X-Frame-Options: SAMEORIGIN`, a restrictive `Permissions-Policy`
+  and HSTS. A full Content-Security-Policy is not set yet.
 - Blog bodies are parsed to React elements, never injected as HTML, so editor
   content cannot introduce scripts.
 - `/admin` is marked `noindex` and excluded from sitemaps.

@@ -38,7 +38,7 @@ export default function BrochureForm({
           name="fileUrl"
           label="Brochure PDF"
           kind="file"
-          hint="PDF only, up to 25 MB. The newly uploaded file becomes the active brochure when you save."
+          hint="PDF only, up to 4 MB. The newly uploaded file becomes the active brochure when you save."
           required
         />
 
