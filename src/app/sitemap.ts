@@ -37,6 +37,7 @@ import {
   getAllProjectSlugs,
   getCategoriesWithImages,
   getLookbooks,
+  getTestimonials,
   RESERVED_PROJECT_SLUGS,
 } from '@/lib/db/content';
 
@@ -122,11 +123,6 @@ export default async function sitemap(props: {
         priority: 0.7,
       },
       {
-        url: absoluteUrl('/reviews'),
-        changeFrequency: 'weekly',
-        priority: 0.7,
-      },
-      {
         url: absoluteUrl('/turnkey-interiors'),
         changeFrequency: 'monthly',
         priority: 0.7,
@@ -157,6 +153,15 @@ export default async function sitemap(props: {
         priority: 0.3,
       },
     ];
+    // /reviews is noindex until the admin panel has a review, so it only
+    // belongs in the sitemap once there is one.
+    if ((await getTestimonials()).length > 0) {
+      core.push({
+        url: absoluteUrl('/reviews'),
+        changeFrequency: 'weekly',
+        priority: 0.7,
+      });
+    }
     const services: Entry[] = SERVICES.map((s) => ({
       url: absoluteUrl(servicePath(s)),
       changeFrequency: 'monthly',
