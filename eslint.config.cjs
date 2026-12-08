@@ -24,7 +24,12 @@ module.exports = [
       '@typescript-eslint': require('@typescript-eslint/eslint-plugin'),
     },
     rules: {
-      '@typescript-eslint/no-unused-vars': 'warn',
+      // `import React from 'react'` is kept in many files from before the
+      // automatic JSX runtime; newer typescript-eslint reports it, harmlessly.
+      '@typescript-eslint/no-unused-vars': [
+        'warn',
+        { varsIgnorePattern: '^React$' },
+      ],
     },
   },
 ];
