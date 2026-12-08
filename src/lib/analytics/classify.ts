@@ -50,10 +50,13 @@ const SOCIAL =
 export function referrerHost(
   referrer: string | null | undefined,
 ): string | null {
-  if (!referrer) return null;
+  if (!referrer || typeof referrer !== 'string') return null;
+  // A hostname is at most 253 characters; anything longer is junk, and the
+  // URL parser will happily accept megabytes of it.
+  if (referrer.length > 2048) return null;
   try {
     const host = new URL(referrer).hostname.replace(/^www\./, '');
-    return host || null;
+    return host && host.length <= 253 ? host : null;
   } catch {
     return null;
   }
@@ -82,6 +85,8 @@ export function normalisePath(input: string): string | null {
   if (!path.startsWith('/')) return null;
   if (path.length > 1) path = path.replace(/\/+$/, '') || '/';
   if (path.length > 512) return null;
+  // URL path characters only: no whitespace, control or markup characters.
+  if (!/^[A-Za-z0-9\-._~%!$&'()*+,;=:@/]+$/.test(path)) return null;
   // Ignore asset and internal requests.
   if (/^\/(_next|api|favicon|robots|sitemap|uploads|llms)/.test(path))
     return null;
