@@ -58,7 +58,7 @@ export const processStepIcons: ProcessStepIconItem[] = [
     ),
   },
   {
-    name: 'Get 3D visualization',
+    name: 'Get 3D visualisation',
     icon: (
       <svg
         viewBox="0 0 24 24"

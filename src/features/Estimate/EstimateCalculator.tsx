@@ -264,8 +264,11 @@ export default function EstimateCalculator({
             introduce partner lenders during your consultation.
           </p>
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="block">
-              <span className="mb-1.5 block text-sm font-medium text-black">
+            <div role="group" aria-labelledby="est-tenure" className="block">
+              <span
+                id="est-tenure"
+                className="mb-1.5 block text-sm font-medium text-black"
+              >
                 Tenure
               </span>
               <div className="flex flex-wrap gap-2">
@@ -281,7 +284,7 @@ export default function EstimateCalculator({
                   </button>
                 ))}
               </div>
-            </label>
+            </div>
             <label className="block">
               <span className="mb-1.5 block text-sm font-medium text-black">
                 Annual interest rate: {rate}%
@@ -347,26 +350,32 @@ export default function EstimateCalculator({
             <p className="text-sm font-semibold">Email me this estimate</p>
             <input
               required
+              aria-label="Your name"
+              autoComplete="name"
               placeholder="Your name"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="w-full rounded-lg border border-white/20 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-white/60 focus:outline-none"
+              className="w-full rounded-lg border border-white/20 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/70 focus:border-white/60 focus:outline-none"
             />
             <input
               required
               type="tel"
+              aria-label="Phone or WhatsApp number"
+              autoComplete="tel"
               placeholder="Phone / WhatsApp"
               value={form.phone}
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
-              className="w-full rounded-lg border border-white/20 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-white/60 focus:outline-none"
+              className="w-full rounded-lg border border-white/20 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/70 focus:border-white/60 focus:outline-none"
             />
             <input
               required
               type="email"
+              aria-label="Email"
+              autoComplete="email"
               placeholder="Email"
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
-              className="w-full rounded-lg border border-white/20 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-white/60 focus:outline-none"
+              className="w-full rounded-lg border border-white/20 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/70 focus:border-white/60 focus:outline-none"
             />
             <input
               type="text"
@@ -399,7 +408,7 @@ export default function EstimateCalculator({
                 {message}
               </p>
             )}
-            <p className="text-[11px] leading-relaxed text-white/45">
+            <p className="text-[11px] leading-relaxed text-white/70">
               Indicative range, not a quote. Consultation, measurement and 3D
               design are free.{' '}
               <Link href="/pricing-structure" className="underline">

@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useModalA11y } from '@/hooks/useModalA11y';
 
 /** Matches the server's honeypot field name in lib/auth/form-guard.ts. */
 const HONEYPOT_FIELD = 'company_website';
@@ -29,29 +30,31 @@ export default function EstimatePopup({
   const [error, setError] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
-  // Escape closes, and the page behind must not scroll while it is open.
+  // Returning focus to the button is what keyboard and screen-reader users
+  // need in order not to lose their place on the page.
+  const close = useCallback(() => setOpen(false), []);
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    // Runs after the modal hook has lifted `inert`, so focus can land.
+    if (wasOpen.current && !open) triggerRef.current?.focus();
+    wasOpen.current = open;
+  }, [open]);
+
+  // Tab stays inside, the page behind is inert, Escape closes.
+  useModalA11y(open, dialogRef, close);
+
+  // The page behind must not scroll while it is open.
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
-    };
-    document.addEventListener('keydown', onKey);
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     inputRef.current?.focus();
     return () => {
-      document.removeEventListener('keydown', onKey);
       document.body.style.overflow = previous;
     };
   }, [open]);
-
-  // Returning focus to the button is what keyboard and screen-reader users
-  // need in order not to lose their place on the page.
-  const close = () => {
-    setOpen(false);
-    triggerRef.current?.focus();
-  };
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -106,6 +109,7 @@ export default function EstimatePopup({
       {open &&
         createPortal(
           <div
+            ref={dialogRef}
             className="fixed inset-0 z-[100] flex items-center justify-center p-4"
             role="dialog"
             aria-modal="true"
@@ -122,7 +126,7 @@ export default function EstimatePopup({
                 type="button"
                 onClick={close}
                 aria-label="Close"
-                className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full text-black/40 transition-colors hover:bg-black/5 hover:text-black"
+                className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full text-black/60 transition-colors hover:bg-black/5 hover:text-black"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -169,7 +173,7 @@ export default function EstimatePopup({
                   >
                     Get a free estimate
                   </h2>
-                  <p className="mb-5 text-sm text-black/55">
+                  <p className="mb-5 text-sm text-black/65">
                     Leave your number and we will call you back.
                   </p>
 

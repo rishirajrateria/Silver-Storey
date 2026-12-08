@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { SITE } from '@/lib/seo/site';
 import { useMenuCategories } from '@/features/Gallery/CategoriesContext';
 import SocialLinks from '@/components/SocialLinks';
+import { useModalA11y } from '@/hooks/useModalA11y';
 
 interface MenuOverlayProps {
   isOpen: boolean;
@@ -216,9 +217,15 @@ export default function MenuOverlay({
   categories,
 }: MenuOverlayProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const restoreFocusTo = useRef<Element | null>(null);
   // Every page inside the site layout supplies these; an explicit prop wins.
   const fromContext = useMenuCategories();
+
+  // Declared before the focus effect so its cleanup (lifting `inert`) runs
+  // first and focus can return to the menu button. Tab stays inside the menu,
+  // the page behind is inert, Escape closes.
+  useModalA11y(isOpen, dialogRef, onClose);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -228,18 +235,12 @@ export default function MenuOverlay({
     document.body.style.overflow = 'hidden';
     closeRef.current?.focus();
 
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', onKeyDown);
-
     return () => {
       document.body.style.overflow = prevOverflow;
-      document.removeEventListener('keydown', onKeyDown);
       if (restoreFocusTo.current instanceof HTMLElement)
         restoreFocusTo.current.focus();
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   // CMS project pages sit with the rest of the work, before the wider listings.
   const explore: NavLinkItem[] = [
@@ -272,6 +273,7 @@ export default function MenuOverlay({
 
   return (
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label="Site menu"

@@ -3,8 +3,10 @@ import SocialBar from './SocialBar';
 
 export default function HeroControls({
   onMenuClick,
+  menuOpen,
 }: {
   onMenuClick?: () => void;
+  menuOpen?: boolean;
 }) {
   return (
     <>
@@ -24,7 +26,9 @@ export default function HeroControls({
       {/* Center: Menu button */}
       <button
         onClick={onMenuClick}
-        aria-label="menu"
+        aria-label="Open menu"
+        aria-haspopup="dialog"
+        aria-expanded={menuOpen}
         className="glass fixed bottom-2 left-1/2 z-30 flex -translate-x-1/2 items-center gap-2 rounded px-4 py-2.5 text-sm font-medium text-black transition-transform hover:scale-105 sm:hidden"
       >
         <svg
@@ -67,7 +71,9 @@ export default function HeroControls({
       {/* Left: Menu button */}
       <button
         onClick={onMenuClick}
-        aria-label="menu"
+        aria-label="Open menu"
+        aria-haspopup="dialog"
+        aria-expanded={menuOpen}
         className="glass fixed bottom-2 left-6 z-30 hidden items-center gap-2 rounded px-4 py-2.5 text-sm font-medium text-black transition-transform hover:scale-105 sm:flex"
       >
         <svg

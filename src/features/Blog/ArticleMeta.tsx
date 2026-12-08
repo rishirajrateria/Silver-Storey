@@ -106,7 +106,7 @@ export default function ArticleMeta({
           </span>
         </p>
         {published?.isValid() && (
-          <p className="flex items-center gap-1.5 text-sm text-black/45">
+          <p className="flex items-center gap-1.5 text-sm text-black/60">
             <CalendarIcon />
             <span>
               Published{' '}
@@ -117,14 +117,14 @@ export default function ArticleMeta({
           </p>
         )}
         {showUpdated && updated && (
-          <p className="text-sm text-black/45">
+          <p className="text-sm text-black/60">
             Updated{' '}
             <time dateTime={updated.format('YYYY-MM-DD')}>
               {updated.format(DATE_FORMAT)}
             </time>
           </p>
         )}
-        <p className="flex items-center gap-1.5 text-sm text-black/45">
+        <p className="flex items-center gap-1.5 text-sm text-black/60">
           <ClockIcon />
           {readMinutes} min read
         </p>

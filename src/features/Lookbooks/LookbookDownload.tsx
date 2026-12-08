@@ -88,6 +88,8 @@ export default function LookbookDownload({
       <div className="grid gap-3 sm:grid-cols-2">
         <input
           required
+          aria-label="Your name"
+          autoComplete="name"
           placeholder="Your name"
           value={form.name}
           onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -96,6 +98,8 @@ export default function LookbookDownload({
         <input
           required
           type="tel"
+          aria-label="Phone or WhatsApp number"
+          autoComplete="tel"
           placeholder="Phone / WhatsApp"
           value={form.phone}
           onChange={(e) => setForm({ ...form, phone: e.target.value })}
@@ -104,6 +108,8 @@ export default function LookbookDownload({
         <input
           required
           type="email"
+          aria-label="Email"
+          autoComplete="email"
           placeholder="Email"
           value={form.email}
           onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -134,7 +140,7 @@ export default function LookbookDownload({
           {message}
         </p>
       )}
-      <p className="mt-3 text-[11px] text-black/45">
+      <p className="mt-3 text-[11px] text-black/60">
         We never share your details. You can ask us to delete them at any time.
       </p>
     </form>
