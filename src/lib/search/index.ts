@@ -1,4 +1,9 @@
 import { CITIES, STATES, cityPath, statePath } from '@/lib/locations';
+import {
+  NEIGHBOURHOODS,
+  neighbourhoodPath,
+} from '@/lib/locations/neighbourhoods';
+import { DISTRICTS, districtPath } from '@/lib/locations/districts';
 import { SERVICES, servicePath } from '@/lib/services';
 import { getAllBlogItems, articlePath } from '@/lib/blog';
 import { getLookbooks, getProjectPageLinks } from '@/lib/db/content';
@@ -6,6 +11,8 @@ import { getLookbooks, getProjectPageLinks } from '@/lib/db/content';
 export interface SearchHit {
   type:
     | 'city'
+    | 'neighbourhood'
+    | 'district'
     | 'state'
     | 'service'
     | 'article'
@@ -186,6 +193,36 @@ export async function searchSite(
         terms,
         c.name,
         `${c.state} ${(c.aka ?? []).join(' ')} ${c.localities.join(' ')} interior designer`,
+      ),
+    );
+  }
+  for (const n of NEIGHBOURHOODS) {
+    push(
+      {
+        type: 'neighbourhood',
+        title: `Interior Designers in ${n.name}, Kolkata`,
+        path: neighbourhoodPath(n),
+        snippet: `${n.zone} · ${n.landmarks.slice(0, 2).join(', ')}`,
+      },
+      score(
+        terms,
+        n.name,
+        `kolkata ${n.zone} ${n.landmarks.join(' ')} ${(n.pin ?? []).join(' ')} interior designer`,
+      ),
+    );
+  }
+  for (const d of DISTRICTS) {
+    push(
+      {
+        type: 'district',
+        title: `Interior Designers in ${d.name} District`,
+        path: districtPath(d),
+        snippet: `West Bengal · ${d.headquarters}`,
+      },
+      score(
+        terms,
+        d.name,
+        `west bengal district ${d.headquarters} ${d.towns.join(' ')} interior designer`,
       ),
     );
   }

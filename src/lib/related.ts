@@ -2,8 +2,11 @@ import { ARTICLES } from '@/lib/blog';
 import type { Article } from '@/lib/blog';
 import { SERVICES } from '@/lib/services';
 import type { ServiceData } from '@/lib/services';
-import { CITIES } from '@/lib/locations';
+import { CITIES, CITY_BY_SLUG } from '@/lib/locations';
 import type { CityData } from '@/lib/locations';
+import { NEIGHBOURHOODS } from '@/lib/locations/neighbourhoods';
+import type { NeighbourhoodData } from '@/lib/locations/neighbourhoods';
+import { neighbourhoodsByZone } from '@/lib/locations/neighbourhoods/content';
 
 /**
  * Cross-links between the three content layers — services, cities and the
@@ -68,6 +71,40 @@ export function articlesForCity(city: CityData, limit = 3): Article[] {
   })
     .sort((a, b) => a.title.localeCompare(b.title))
     .slice(0, limit);
+}
+
+/** Zone-balanced default for a Kolkata guide: the first neighbourhoods of each zone. */
+function leadNeighbourhoods(limit: number): NeighbourhoodData[] {
+  const groups = neighbourhoodsByZone('kolkata').map((g) => g.items);
+  const out: NeighbourhoodData[] = [];
+  for (let i = 0; out.length < limit && groups.some((g) => g[i]); i++)
+    for (const g of groups) if (g[i] && out.length < limit) out.push(g[i]);
+  return out;
+}
+
+/**
+ * Kolkata neighbourhood pages an article should point to: those it names in
+ * its title, slug or tags first; then, for a Kolkata city guide, a
+ * zone-balanced selection. Other articles get none, so the links are never
+ * padding on an unrelated page.
+ */
+export function neighbourhoodsForArticle(
+  a: Article,
+  limit = 6,
+): NeighbourhoodData[] {
+  const text = articleTerms(a).join(' ');
+  const named = NEIGHBOURHOODS.filter((n) => {
+    const name = norm(n.name.replace(/\s*\(.*\)\s*$/, ''));
+    return text.includes(name);
+  });
+  const isKolkataGuide =
+    a.category === 'city-guides' &&
+    cityTerms(CITY_BY_SLUG['kolkata']).some((t) => text.includes(t));
+  const picked = [...named];
+  if (isKolkataGuide)
+    for (const n of leadNeighbourhoods(limit))
+      if (!picked.some((p) => p.slug === n.slug)) picked.push(n);
+  return picked.slice(0, limit);
 }
 
 /** Services an article should point readers at. */
