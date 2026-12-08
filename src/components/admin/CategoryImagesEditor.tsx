@@ -1,5 +1,6 @@
 'use client';
 
+import { uploadFromBrowser } from '@/lib/storage/limits';
 import React, { useRef, useState } from 'react';
 
 export interface EditorCategoryImage {
@@ -66,17 +67,8 @@ export default function CategoryImagesEditor({
         },
       ]);
       try {
-        const body = new FormData();
-        body.append('file', file);
-        body.append('kind', 'image');
-        const res = await fetch('/api/admin/upload', {
-          method: 'POST',
-          body,
-        });
-        const data = (await res.json()) as { url?: string; error?: string };
-        if (!res.ok || !data.url)
-          throw new Error(data.error ?? 'Upload failed.');
-        patch(key, { imageUrl: data.url, uploading: false });
+        const url = await uploadFromBrowser(file, 'image');
+        patch(key, { imageUrl: url, uploading: false });
       } catch (err) {
         // A failed upload drops its row rather than leaving an empty card
         // that would silently vanish on save.

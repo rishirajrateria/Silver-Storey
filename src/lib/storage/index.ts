@@ -3,20 +3,14 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, writeFile, unlink } from 'node:fs/promises';
 import path from 'node:path';
 
-export const MAX_IMAGE_BYTES = 8 * 1024 * 1024; // 8 MB
-export const MAX_FILE_BYTES = 25 * 1024 * 1024; // 25 MB (brochure PDFs)
+import {
+  ALLOWED_FILE_TYPES,
+  ALLOWED_IMAGE_TYPES,
+  sizeProblem,
+  type UploadKind,
+} from './limits';
 
-export const ALLOWED_IMAGE_TYPES = [
-  'image/jpeg',
-  'image/png',
-  'image/webp',
-  'image/avif',
-  'image/gif',
-] as const;
-
-export const ALLOWED_FILE_TYPES = ['application/pdf'] as const;
-
-export type UploadKind = 'image' | 'file';
+export * from './limits';
 
 /**
  * Largest dimension kept for uploaded images. Sanity's CDN used to resize on
@@ -90,16 +84,12 @@ export function validateUpload(
 ): string | null {
   const allowed: readonly string[] =
     kind === 'image' ? ALLOWED_IMAGE_TYPES : ALLOWED_FILE_TYPES;
-  const max = kind === 'image' ? MAX_IMAGE_BYTES : MAX_FILE_BYTES;
 
   if (!allowed.includes(file.type)) {
     return `Unsupported file type "${file.type || 'unknown'}". Allowed: ${allowed.join(', ')}.`;
   }
-  if (file.size > max) {
-    return `File is too large (${(file.size / 1024 / 1024).toFixed(1)} MB). Maximum is ${max / 1024 / 1024} MB.`;
-  }
   if (file.size === 0) return 'File is empty.';
-  return null;
+  return sizeProblem(file, kind);
 }
 
 /**
