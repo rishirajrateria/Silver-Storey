@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import PageShell from '@/components/seo/PageShell';
 import Breadcrumbs, { type Crumb } from '@/components/seo/Breadcrumbs';
 import { SITE } from '@/lib/seo/site';
@@ -51,6 +52,31 @@ export default function TermsConditionsPage({
         <div>
           <section className="mx-auto max-w-4xl px-6 pb-24 sm:px-10 sm:pb-32 lg:px-8">
             <Breadcrumbs items={crumbs} />
+
+            {/* ══ Payments ══ */}
+            <div className="mb-12 rounded-2xl border border-black/15 p-5 sm:mb-16 sm:p-6">
+              <h2 className="mb-3 text-base font-bold text-black sm:text-lg">
+                Payments, cancellation and refunds
+              </h2>
+              <p className="mb-3 text-sm leading-relaxed text-black sm:text-base">
+                This page sets out warranty and service conditions only. It does
+                not set payment amounts, cancellation terms or refund terms. The
+                payment stages for a project are explained on our{' '}
+                <Link
+                  href="/pricing-structure"
+                  className="underline underline-offset-2"
+                >
+                  pricing structure
+                </Link>{' '}
+                page.
+              </p>
+              <p className="text-sm leading-relaxed text-black sm:text-base">
+                For cancellation and refund terms, including whether the booking
+                token is refundable, please ask us for them in writing before
+                you pay anything. You can reach us on {SITE.phoneDisplay} or at{' '}
+                {SITE.email}.
+              </p>
+            </div>
 
             {/* ══ Modular Systems ══ */}
             <div className="mb-12 sm:mb-16">
