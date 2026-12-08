@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { SITE, absoluteUrl } from './site';
+import { IS_INDEXABLE_DEPLOY, SITE, absoluteUrl } from './site';
 
 export { SITE };
 
@@ -172,19 +172,21 @@ export function buildMetadata(input: BuildMetadataInput): Metadata {
       description: desc,
       images: [ogImage],
     },
-    robots: noIndex
-      ? // Unindexed pages still pass link equity to what they link to.
-        { index: false, follow: true }
-      : {
-          index: true,
-          follow: true,
-          googleBot: {
+    robots: !IS_INDEXABLE_DEPLOY
+      ? { index: false, follow: false }
+      : noIndex
+        ? // Unindexed pages still pass link equity to what they link to.
+          { index: false, follow: true }
+        : {
             index: true,
             follow: true,
-            'max-video-preview': -1,
-            'max-image-preview': 'large',
-            'max-snippet': -1,
+            googleBot: {
+              index: true,
+              follow: true,
+              'max-video-preview': -1,
+              'max-image-preview': 'large',
+              'max-snippet': -1,
+            },
           },
-        },
   };
 }

@@ -10,6 +10,15 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.silverstorey.com'
 ).replace(/\/+$/, '');
 
+/**
+ * False on Vercel preview and development deployments (VERCEL_ENV set to
+ * anything but "production"). Those hosts must never be indexed: robots.txt
+ * disallows everything and pages carry noindex. Local dev and self-hosted
+ * builds have no VERCEL_ENV and stay indexable-by-default.
+ */
+export const IS_INDEXABLE_DEPLOY =
+  !process.env.VERCEL_ENV || process.env.VERCEL_ENV === 'production';
+
 export const SITE = {
   name: 'Silver Storey',
   legalName: 'Silver Storey',
