@@ -26,7 +26,7 @@ export interface DistrictData {
   briefs: string[];
   /** The design sensibility that suits the district (local heritage, crafts, climate). 30–55 words. */
   style: string;
-  /** 2–4 real landmarks or heritage sites. */
+  /** 1–4 real landmarks or heritage sites. Never pad. */
   landmarks: string[];
   /** Slugs of 2–4 EXISTING city pages (see src/lib/locations/cities/east.ts) that are nearby. */
   nearbyCities: string[];

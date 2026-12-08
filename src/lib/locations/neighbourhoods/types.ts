@@ -41,7 +41,7 @@ export interface NeighbourhoodData {
   access: string;
   /** The design sensibility that suits the area. 30–60 words. */
   style: string;
-  /** 2–5 real, well-known landmarks in or beside the area. */
+  /** 1–5 real, well-known landmarks in or beside the area. Never pad. */
   landmarks: string[];
   /** Slugs of 3–5 neighbouring neighbourhoods that exist in the plan. */
   nearby: string[];

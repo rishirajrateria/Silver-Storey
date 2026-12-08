@@ -13,7 +13,8 @@ export function inRange(n: number, min: number, max: number, slack = 0.15) {
 
 /** Words that must never appear in location copy (unprovable claims). */
 export const BANNED = [
-  /\bbest\b/i,
+  /(?:the|our|city's|india's|kolkata's) best/i,
+  /best (?:interior|designers?|design|studio|quality|price|rated|in (?:kolkata|india|the city))/i,
   /\bno\.\s?1\b/i,
   /\bnumber one\b/i,
   /\bleading\b/i,

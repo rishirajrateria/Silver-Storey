@@ -721,7 +721,7 @@ export const PROCESS_PLANNING_ARTICLES: Article[] = [
     slug: 'first-time-home-buyer-interior-faq',
     title: 'First-Time Home Buyer Interior FAQ: 15 Questions Answered',
     description:
-      'Fifteen plain answers to questions first-time flat owners commonly ask on budget, timeline, materials, warranty and hiring a designer, with indicative baselines.',
+      'Fifteen plain answers to what first-time flat owners ask about budget, timeline, materials, warranty and hiring a designer, with indicative baselines.',
     category: 'planning-process',
     tags: [
       'first time home buyer',

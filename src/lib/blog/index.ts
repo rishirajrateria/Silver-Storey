@@ -3,6 +3,9 @@ import type { Article, BlogListItem } from './types';
 import { COST_GUIDE_ARTICLES } from './articles/cost-guides';
 import { MATERIALS_DESIGN_ARTICLES } from './articles/materials-design';
 import { PLANNING_CITY_ARTICLES } from './articles/planning-city';
+import { KOLKATA_COST_ARTICLES } from './articles/kolkata-cost';
+import { KOLKATA_LIVING_ARTICLES } from './articles/kolkata-living';
+import { PROCESS_PLANNING_ARTICLES } from './articles/process-planning';
 import { getBlogPosts, type BlogPostSummary } from '@/lib/db/content';
 import { CATEGORY_BY_SLUG } from './categories';
 
@@ -13,6 +16,9 @@ export const ARTICLES: Article[] = [
   ...COST_GUIDE_ARTICLES,
   ...MATERIALS_DESIGN_ARTICLES,
   ...PLANNING_CITY_ARTICLES,
+  ...KOLKATA_COST_ARTICLES,
+  ...KOLKATA_LIVING_ARTICLES,
+  ...PROCESS_PLANNING_ARTICLES,
 ].sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1));
 
 export const ARTICLE_BY_SLUG: Record<string, Article> = Object.fromEntries(

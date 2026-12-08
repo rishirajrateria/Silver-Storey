@@ -47,6 +47,9 @@ export const NEIGHBOURHOOD_PLAN: PlannedNeighbourhood[] = [
     ['patuli', 'Patuli'],
     ['narendrapur', 'Narendrapur'],
     ['anandapur', 'Anandapur'],
+  ]),
+  // Behala side: grouped with the south-east file but placed in the south zone.
+  ...p('south-east', 'South Kolkata', [
     ['barisha', 'Barisha'],
     ['parnasree', 'Parnasree'],
   ]),

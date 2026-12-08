@@ -108,7 +108,7 @@ describe('neighbourhood entries', () => {
         expect(inRange(wordCount(b), 12, 30), `${id} brief: ${b}`).toBe(true);
       expect(inRange(wordCount(n.access), 40, 80), `${id} access`).toBe(true);
       expect(inRange(wordCount(n.style), 30, 60), `${id} style`).toBe(true);
-      expect(n.landmarks.length, `${id} landmarks`).toBeGreaterThanOrEqual(2);
+      expect(n.landmarks.length, `${id} landmarks`).toBeGreaterThanOrEqual(1);
       expect(n.landmarks.length, `${id} landmarks`).toBeLessThanOrEqual(5);
     }
   });

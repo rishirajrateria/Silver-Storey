@@ -1,4 +1,6 @@
 import type { FAQ } from '@/lib/seo/schema';
+import { EXTRA_FAQS_A } from './extra-faqs-a';
+import { EXTRA_FAQS_B } from './extra-faqs-b';
 
 export type ServiceCategory =
   | 'package'
@@ -27,7 +29,7 @@ export interface ServiceData {
   cityPages: boolean;
 }
 
-export const SERVICES: ServiceData[] = [
+const BASE_SERVICES: ServiceData[] = [
   {
     slug: 'full-home-interiors',
     name: 'Full Home Interior Design',
@@ -1180,6 +1182,14 @@ export const SERVICES: ServiceData[] = [
     cityPages: false,
   },
 ];
+
+const EXTRA_FAQS: Record<string, FAQ[]> = { ...EXTRA_FAQS_A, ...EXTRA_FAQS_B };
+
+/** Each service's own FAQs followed by the additional ones written for it. */
+export const SERVICES: ServiceData[] = BASE_SERVICES.map((s) => ({
+  ...s,
+  faqs: [...s.faqs, ...(EXTRA_FAQS[s.slug] ?? [])],
+}));
 
 export const SERVICE_BY_SLUG: Record<string, ServiceData> = Object.fromEntries(
   SERVICES.map((s) => [s.slug, s]),

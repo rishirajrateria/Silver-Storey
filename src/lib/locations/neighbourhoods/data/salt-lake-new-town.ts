@@ -424,7 +424,7 @@ export const SALT_LAKE_NEW_TOWN_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'A shared bedroom for two children with two desks, bunk storage and room to play.',
     ],
     access:
-      'Kestopur’s main road is busy, and some lanes leading to older houses are narrow. During heavy rain, low-lying streets can get waterlogged, which may delay deliveries, so we keep a little slack in the schedule in monsoon. Ask your building about lifts, parking space for a delivery vehicle and any rules on working hours.',
+      'Kestopur’s main road is busy, and some lanes that reach older houses are narrow. During heavy rain, low-lying streets can get waterlogged, which may delay deliveries, so we keep a little slack in the schedule in monsoon. Ask your building about lifts, parking space for a delivery vehicle and any rules on working hours.',
     style:
       'Practical, moisture-aware interiors suit Kestopur. Water-resistant boards for kitchens, bathrooms and lower floors, light colours and simple fitted storage keep homes comfortable. Newer flats can take a more contemporary look, while family houses are better served by durable, easy-care finishes.',
     landmarks: ['Kestopur canal', 'Prafullakanan', 'VIP Road'],

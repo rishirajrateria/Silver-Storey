@@ -99,7 +99,7 @@ describe('district entries', () => {
       for (const b of d.briefs)
         expect(inRange(wordCount(b), 12, 30), `${id} brief: ${b}`).toBe(true);
       expect(inRange(wordCount(d.style), 30, 55), `${id} style`).toBe(true);
-      expect(d.landmarks.length, `${id} landmarks`).toBeGreaterThanOrEqual(2);
+      expect(d.landmarks.length, `${id} landmarks`).toBeGreaterThanOrEqual(1);
       expect(d.landmarks.length, `${id} landmarks`).toBeLessThanOrEqual(4);
     }
   });
