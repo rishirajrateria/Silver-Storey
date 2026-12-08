@@ -225,7 +225,7 @@ export default function ContactForm() {
         }),
       });
       if (!res.ok) {
-        const data = (await res.json()) as { error?: string };
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
         throw new Error(data.error ?? 'Something went wrong.');
       }
       toast.success("We'll be in touch soon!", {
@@ -262,7 +262,7 @@ export default function ContactForm() {
             href="https://calendly.com/silverstorey/30min"
             target="_blank"
             rel="noopener noreferrer"
-            className="mb-16 animate-bounce rounded-full border border-black bg-transparent px-8 py-2.5 text-sm font-medium transition-colors [animation-duration:1.8s] [animation-timing-function:ease-in-out] hover:bg-black hover:text-white"
+            className="mb-16 inline-block animate-bounce rounded-full border border-black bg-transparent px-8 py-2.5 text-sm font-medium transition-colors [animation-duration:1.8s] [animation-timing-function:ease-in-out] hover:bg-black hover:text-white"
           >
             Book Now
           </a>
@@ -350,7 +350,7 @@ export default function ContactForm() {
             <div className="grid grid-cols-1 gap-10 sm:grid-cols-2">
               <div>
                 <label className="mb-3 block text-sm font-medium text-black">
-                  Single choice
+                  Project type
                 </label>
                 <div className="space-y-3">
                   {(['Residential', 'Commercial'] as const).map((type) => (

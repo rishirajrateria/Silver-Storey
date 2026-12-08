@@ -1,12 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma, isDatabaseConfigured } from '@/lib/db/client';
+import { escapeHtml, getMailer } from '@/lib/mail';
 import {
   checkFormRateLimit,
   clean,
   clientIp,
+  contactRecipient,
   isHoneypotTripped,
+  normalisePhone,
   validEmail,
-  validPhone,
 } from '@/lib/auth/form-guard';
 
 /** Unlocks a lookbook PDF in exchange for contact details (Lead kind "lookbook"). */
@@ -24,7 +26,7 @@ export async function POST(req: NextRequest) {
     if (limited) return NextResponse.json({ error: limited }, { status: 429 });
 
     const name = clean(body.name, 120);
-    const phone = clean(body.phone, 40);
+    const phone = normalisePhone(clean(body.phone, 40));
     const email = clean(body.email, 254);
     const slug = clean(body.slug, 120);
 
@@ -33,7 +35,7 @@ export async function POST(req: NextRequest) {
         { error: 'Please enter your name.' },
         { status: 400 },
       );
-    if (!validPhone(phone))
+    if (!phone)
       return NextResponse.json(
         { error: 'Please enter a valid phone number.' },
         { status: 400 },
@@ -75,6 +77,27 @@ export async function POST(req: NextRequest) {
         data: { downloads: { increment: 1 } },
       }),
     ]);
+
+    // Tell the studio, like the other lead routes. The lead is already saved,
+    // so a mail failure never blocks the visitor's download.
+    const transporter = getMailer('lookbook');
+    if (transporter) {
+      try {
+        await transporter.sendMail({
+          from: `"Silver Storey" <${process.env.SMTP_USER}>`,
+          to: contactRecipient(),
+          replyTo: email,
+          subject: `Lookbook download: ${lookbook.title} (${name})`,
+          html: `<div style="font-family:sans-serif;font-size:15px">
+            <p><strong>${escapeHtml(name)}</strong> downloaded the lookbook <strong>${escapeHtml(lookbook.title)}</strong>.</p>
+            <p>Phone: ${escapeHtml(phone)}<br/>Email: ${escapeHtml(email)}</p>
+            <p style="color:#555">Saved under Enquiries in the admin panel.</p>
+          </div>`,
+        });
+      } catch (mailError) {
+        console.error('[lookbook] email failed:', mailError);
+      }
+    }
 
     return NextResponse.json({ success: true, fileUrl: lookbook.fileUrl });
   } catch (err) {

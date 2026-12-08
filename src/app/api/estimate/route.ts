@@ -1,14 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
-import nodemailer from 'nodemailer';
 import { prisma, isDatabaseConfigured } from '@/lib/db/client';
+import { getMailer } from '@/lib/mail';
 import {
   checkFormRateLimit,
   clean,
   clientIp,
   contactRecipient,
   isHoneypotTripped,
+  normalisePhone,
   validEmail,
-  validPhone,
 } from '@/lib/auth/form-guard';
 import { computeEstimate, formatIndian, type FinishKey } from '@/lib/estimate';
 import { getCity } from '@/lib/locations';
@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
     if (limited) return NextResponse.json({ error: limited }, { status: 429 });
 
     const name = clean(body.name, 120);
-    const phone = clean(body.phone, 40);
+    const phone = normalisePhone(clean(body.phone, 40));
     const email = clean(body.email, 254);
     const citySlug = clean(body.city, 80);
     const scope = clean(body.scope, 20);
@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
         { error: 'Please enter your name.' },
         { status: 400 },
       );
-    if (!validPhone(phone))
+    if (!phone)
       return NextResponse.json(
         { error: 'Please enter a valid phone number.' },
         { status: 400 },
@@ -102,7 +102,10 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    if (process.env.SMTP_USER && process.env.SMTP_PASS) {
+    // True only once both emails were actually handed to the mail server.
+    let emailed = false;
+    const transporter = getMailer('estimate');
+    if (transporter) {
       const esc = (v: string) =>
         v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       const rows = result.breakdown
@@ -120,10 +123,6 @@ export async function POST(req: NextRequest) {
           </table>
           <p style="font-size:13px;color:#666">This is an indicative range. Consultation, site measurement and 3D visualisation are complimentary; your itemised quote will be exact. Call or WhatsApp ${SITE.phoneDisplay} to book.</p>
         </div>`;
-      const transporter = nodemailer.createTransport({
-        service: 'gmail',
-        auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
-      });
       try {
         await transporter.sendMail({
           from: `"Silver Storey" <${process.env.SMTP_USER}>`,
@@ -137,6 +136,7 @@ export async function POST(req: NextRequest) {
           subject: `Estimate request from ${name} (${city?.name ?? 'city not chosen'})`,
           html: `${summary}<p style="font-family:sans-serif;font-size:13px">Phone: ${esc(phone)} · Email: ${esc(email)}${stored ? ' · saved under Enquiries' : ''}</p>`,
         });
+        emailed = true;
       } catch (mailError) {
         console.error('[estimate] email failed:', mailError);
         if (!stored) throw mailError;
@@ -150,7 +150,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      emailed: Boolean(process.env.SMTP_USER),
+      emailed,
     });
   } catch (err) {
     console.error('[estimate] failed:', err);
