@@ -1,0 +1,47 @@
+import type { DistrictData } from './types';
+import { DISTRICTS, districtPath } from './index';
+import { CITY_BY_SLUG, cityForDistrict, cityPath } from '../index';
+
+export const DISTRICT_STATE_SLUG = 'west-bengal';
+
+export function districtTitle(d: DistrictData): string {
+  return `Interior Designers in ${d.name} District, West Bengal`;
+}
+
+export function districtMetaTitle(d: DistrictData): string {
+  return `${districtTitle(d)} | Silver Storey`;
+}
+
+/** The entry's own summary, never a swapped template. */
+export function districtMetaDescription(d: DistrictData): string {
+  return d.summary;
+}
+
+/** Existing city entries a district entry points to, in the order written. */
+export function nearbyCityEntries(d: DistrictData) {
+  return d.nearbyCities
+    .map((s) => CITY_BY_SLUG[s])
+    .filter((c): c is NonNullable<typeof c> => Boolean(c));
+}
+
+/**
+ * Where a West Bengal district listed on the state page should link:
+ * its own district page, else the city page that serves it, else nothing.
+ * Purba Bardhaman resolves to the Bardhaman city page; Paschim Bardhaman
+ * resolves to the city that declares it (Asansol, Durgapur) because the
+ * town of Bardhaman is not in that district.
+ */
+export function districtLink(
+  stateSlug: string,
+  districtName: string,
+): { path: string; kind: 'district' | 'city' } | undefined {
+  if (stateSlug === DISTRICT_STATE_SLUG) {
+    const d = DISTRICTS.find((x) => x.name === districtName);
+    if (d) return { path: districtPath(d), kind: 'district' };
+  }
+  const city = cityForDistrict(stateSlug, districtName);
+  if (city) return { path: cityPath(city), kind: 'city' };
+  if (/bardhaman/i.test(districtName) && CITY_BY_SLUG['bardhaman'])
+    return { path: cityPath(CITY_BY_SLUG['bardhaman']), kind: 'city' };
+  return undefined;
+}

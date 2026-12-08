@@ -183,10 +183,57 @@ export type AreaServed =
       geo?: { lat: number; lng: number };
     }
   | { type: 'State'; name: string }
-  | { type: 'Country'; name: string };
+  | { type: 'Country'; name: string }
+  | {
+      /** A neighbourhood inside a city: a Place contained in that City. */
+      type: 'Neighbourhood';
+      name: string;
+      city: string;
+      region?: string;
+      geo?: { lat: number; lng: number };
+    }
+  | {
+      /** An administrative district contained in a State. */
+      type: 'District';
+      name: string;
+      region: string;
+      geo?: { lat: number; lng: number };
+    };
+
+function geoNode(geo?: { lat: number; lng: number }): Schema {
+  return geo
+    ? {
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: geo.lat,
+          longitude: geo.lng,
+        },
+      }
+    : {};
+}
 
 /** A City/State/Country node for areaServed, with geo when the dataset has it. */
 export function placeNode(a: AreaServed): Schema {
+  if (a.type === 'Neighbourhood') {
+    return {
+      '@type': 'Place',
+      name: a.name,
+      containedInPlace: placeNode({
+        type: 'City',
+        name: a.city,
+        region: a.region,
+      }),
+      ...geoNode(a.geo),
+    };
+  }
+  if (a.type === 'District') {
+    return {
+      '@type': 'AdministrativeArea',
+      name: a.name,
+      containedInPlace: placeNode({ type: 'State', name: a.region }),
+      ...geoNode(a.geo),
+    };
+  }
   if (a.type === 'City') {
     return {
       '@type': 'City',
@@ -228,6 +275,34 @@ export function cityArea(city: CityData, state?: StateData): AreaServed {
     name: city.name,
     region: state?.name,
     geo: city.geo,
+  };
+}
+
+/** A neighbourhood as an AreaServed entry, contained in its city. */
+export function neighbourhoodArea(
+  n: { name: string; geo?: { lat: number; lng: number } },
+  city: CityData,
+  state?: StateData,
+): AreaServed {
+  return {
+    type: 'Neighbourhood',
+    name: n.name,
+    city: city.name,
+    region: state?.name,
+    geo: n.geo,
+  };
+}
+
+/** A district as an AreaServed entry, contained in its state. */
+export function districtArea(
+  d: { name: string; geo?: { lat: number; lng: number } },
+  state: StateData,
+): AreaServed {
+  return {
+    type: 'District',
+    name: `${d.name} district`,
+    region: state.name,
+    geo: d.geo,
   };
 }
 
