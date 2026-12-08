@@ -4,7 +4,7 @@ import { SITE } from '@/lib/seo/site';
 // Keyed by founder slug so a renamed constant can never orphan a biography.
 const bios: Record<string, string> = {
   'palak-singhania':
-    'She holds a degree from the J.D Birla Institute and creates bespoke designs. Known for her sophisticated use of natural light, innovative space planning and unique designing emphasizing sustainable and timeless design principles. Artist and designer Palak Singhania has professionally transformed a variety of spaces, including residential and commercial. She loves how, ‘No two projects are the same’. She is a distinguished Interior Designer known for her unique blend of modern minimalism and classic elegance.',
+    'She holds a degree from the J.D. Birla Institute and creates bespoke designs. Known for her sophisticated use of natural light, innovative space planning and unique designing emphasizing sustainable and timeless design principles. Artist and designer Palak Singhania has professionally transformed a variety of spaces, including residential and commercial. She loves how, ‘No two projects are the same’. She is a distinguished Interior Designer known for her unique blend of modern minimalism and classic elegance.',
   'subham-bhattacharya':
     'Subham Bhattacharya, a distinguished Civil Engineer and seasoned entrepreneur, has carved a remarkable niche in the realms of construction. His journey is characterised by a blend of technical expertise, leadership acumen, and entrepreneurial spirit. Upon graduation, Subham embarked on his professional journey, initially gaining practical experience with leading construction firms. His roles exposed him to diverse facets of project execution to site management, fostering a deep understanding of the industry.',
 };

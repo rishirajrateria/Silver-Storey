@@ -32,7 +32,7 @@ export default function ShareButton({ title }: { title: string }) {
   return (
     <button
       type="button"
-      className="flex items-center gap-1.5 text-sm text-black/45 transition-colors hover:text-black"
+      className="flex items-center gap-1.5 text-sm text-black/60 transition-colors hover:text-black"
       onClick={() => {
         if (navigator.share) {
           void navigator.share({ title, url: window.location.href });

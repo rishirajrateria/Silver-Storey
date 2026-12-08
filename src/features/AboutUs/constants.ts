@@ -3,7 +3,7 @@ import { PROCESS_STEPS } from '@/lib/seo/process';
 import { SITE } from '@/lib/seo/site';
 
 export const QUOTE =
-  'Our advice to those who have never worked with a designer, “We are here to make the process fun and simple for you! There is easy access these days to design tips and ideas, which is wonderful, but it can be stressful to try to incorporate that into your own space. Let the designer do that work and iron out details which you might not consider. We are happy to create space that are a reflection of you, forming comforting sentiments and place for the best memories to be made”';
+  'Our advice to those who have never worked with a designer, “We are here to make the process fun and simple for you! There is easy access these days to design tips and ideas, which is wonderful, but it can be stressful to try to incorporate that into your own space. Let the designer do that work and iron out details which you might not consider. We are happy to create spaces that are a reflection of you, forming comforting sentiments and places for the best memories to be made”';
 
 // The same figures the schema and llms.txt publish, so the page never drifts.
 export const stats: Stat[] = [

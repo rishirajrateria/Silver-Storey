@@ -23,7 +23,7 @@ export default function WarrantySection() {
       {/* Features & Warranty Section */}
       <div className="mx-auto mt-16 max-w-360 px-6 pt-16 pb-8 text-center hover:cursor-default sm:pt-20 sm:pb-10">
         <h2 className="mb-6 text-4xl font-bold tracking-tight sm:text-5xl">
-          10 Years of Warranty !
+          10 Years of Warranty
         </h2>
         <Link
           href="/how-it-works"
@@ -38,20 +38,20 @@ export default function WarrantySection() {
         <div className="flex w-full flex-col justify-center gap-24 text-center lg:w-1/3 lg:py-0 lg:text-center">
           <div>
             <h3 className="mb-3 text-lg font-semibold tracking-wide">
-              Experience 3D Visualization
+              Experience 3D Visualisation
             </h3>
             <p className="text-sm font-medium text-black/70">
-              Experience 3D visualization of your <br /> project before it
+              Experience 3D visualisation of your <br /> project before it
               begins.
             </p>
           </div>
           <div>
             <h3 className="mb-3 text-lg font-semibold tracking-wide">
-              Guarantee 45 Days Delivery
+              45 Days Delivery
             </h3>
             <p className="text-sm font-medium text-black/70">
-              We ensure your order is delivered within <br />
-              45 days period.**
+              Delivery within 45 days <br />
+              of design sign-off.**
             </p>
           </div>
         </div>
@@ -77,11 +77,11 @@ export default function WarrantySection() {
         <div className="flex w-full flex-col justify-center gap-24 text-center lg:w-1/3 lg:py-0 lg:text-center">
           <div>
             <h3 className="mb-3 text-lg font-semibold tracking-wide">
-              Price Match Guarantee
+              Fixed, Itemised Quote
             </h3>
             <p className="text-sm font-medium text-black/70">
-              At the end of your Project , You pay exactly <br />
-              what we quote initially**
+              You get an itemised estimate <br />
+              before the project begins.**
             </p>
           </div>
           <div>
@@ -97,7 +97,7 @@ export default function WarrantySection() {
       </div>
 
       {/* The ** above promise a footnote; this is it. */}
-      <p className="mx-auto mt-12 max-w-3xl px-6 text-center text-xs leading-relaxed text-black/55">
+      <p className="mx-auto mt-12 max-w-3xl px-6 text-center text-xs leading-relaxed text-black/60">
         ** Delivery counted from final design approval and site readiness; the
         quote is fixed once you approve the design and scope — changes you
         request are quoted separately. See the{' '}
