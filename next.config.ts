@@ -27,6 +27,13 @@ const nextConfig: NextConfig = {
         destination: '/sitemap-index.xml',
         permanent: true,
       },
+      // District pages live under /districts/<slug>; the bare folder has no
+      // page of its own, so send it to the state hub that lists them all.
+      {
+        source: '/interior-designers/:state/districts',
+        destination: '/interior-designers/:state',
+        permanent: true,
+      },
       {
         source: '/residential-projects',
         destination: '/gallery',

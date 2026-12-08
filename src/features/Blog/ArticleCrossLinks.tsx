@@ -5,6 +5,8 @@ import { servicePath } from '@/lib/services';
 import type { CityData } from '@/lib/locations';
 import { cityPath } from '@/lib/locations';
 import { formatINR } from '@/lib/locations/content';
+import type { NeighbourhoodData } from '@/lib/locations/neighbourhoods';
+import { neighbourhoodPath } from '@/lib/locations/neighbourhoods';
 
 function columnsFor(count: number): 2 | 3 | 4 {
   return count > 3 ? 4 : count === 1 ? 2 : 3;
@@ -19,11 +21,13 @@ function columnsFor(count: number): 2 | 3 | 4 {
 export default function ArticleCrossLinks({
   services,
   cities,
+  neighbourhoods = [],
 }: {
   services: ServiceData[];
   cities: CityData[];
+  neighbourhoods?: NeighbourhoodData[];
 }) {
-  if (!services.length && !cities.length) return null;
+  if (!services.length && !cities.length && !neighbourhoods.length) return null;
   return (
     <>
       <LinkGrid
@@ -46,6 +50,16 @@ export default function ArticleCrossLinks({
         items={cities.map((c) => ({
           name: `Interior Designers in ${c.name}`,
           path: cityPath(c),
+        }))}
+      />
+      <LinkGrid
+        id="related-neighbourhoods"
+        title="Kolkata neighbourhood guides"
+        description="Housing types, access notes and local questions for individual Kolkata neighbourhoods."
+        columns={columnsFor(neighbourhoods.length)}
+        items={neighbourhoods.map((n) => ({
+          name: `Interior Designers in ${n.name}`,
+          path: neighbourhoodPath(n),
         }))}
       />
     </>

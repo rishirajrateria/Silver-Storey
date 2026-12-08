@@ -225,6 +225,17 @@ the rest are `noindex, follow`. The 159 city pages and 36 state hubs stay
 indexed (except state hubs with no city beneath them, and room galleries with
 no photographs yet).
 
+Neighbourhood pages (`/interior-designers/west-bengal/kolkata/<area>`) and
+West Bengal district pages (`/interior-designers/west-bengal/districts/<slug>`)
+follow the same policy. Each carries its own written content (housing, access,
+style, FAQs), lives in `src/lib/locations/neighbourhoods/data` or
+`src/lib/locations/districts/data`, and is listed in `sitemap/1.xml`,
+`llms.txt` and `llms-full.txt` only while its state is in the indexed set; the
+tests in `src/__tests__/neighbourhood-pages.test.ts` and
+`district-pages.test.ts` fail if an entry is missing, too thin, or reads like
+another entry. Never add a place by swapping a name into existing text, and
+never add projects or testimonials that are not real.
+
 To index more states as projects are delivered there, set
 `NEXT_PUBLIC_INDEXED_SERVICE_CITY_STATES=west-bengal,maharashtra,karnataka`
 and redeploy — the pages, sitemaps and robots directives follow it.

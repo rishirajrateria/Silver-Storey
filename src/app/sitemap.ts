@@ -4,7 +4,14 @@ import {
   isGalleryCategoryIndexable,
   isServiceCityIndexable,
   isStateIndexable,
+  isNeighbourhoodIndexable,
+  isDistrictIndexable,
 } from '@/lib/seo/indexing';
+import {
+  NEIGHBOURHOODS,
+  neighbourhoodPath,
+} from '@/lib/locations/neighbourhoods';
+import { DISTRICTS, districtPath } from '@/lib/locations/districts';
 import {
   STATES,
   CITIES,
@@ -36,7 +43,7 @@ import {
 /**
  * Split sitemaps:
  *   /sitemap/0.xml — core pages, services, CMS projects, lookbooks, galleries
- *   /sitemap/1.xml — states and cities
+ *   /sitemap/1.xml — states, cities, Kolkata neighbourhoods, WB districts
  *   /sitemap/2.xml — service × city pages (indexable states only)
  *   /sitemap/3.xml — blog posts and categories
  * An index is served at /sitemap-index.xml (and /sitemap.xml redirects to it).
@@ -192,6 +199,20 @@ export default async function sitemap(props: {
           url: absoluteUrl(cityPath(c)),
           changeFrequency: 'monthly',
           priority: c.tier === 1 ? 0.9 : c.tier === 2 ? 0.8 : 0.7,
+        }),
+      ),
+      ...NEIGHBOURHOODS.filter(isNeighbourhoodIndexable).map(
+        (n): Entry => ({
+          url: absoluteUrl(neighbourhoodPath(n)),
+          changeFrequency: 'monthly',
+          priority: 0.6,
+        }),
+      ),
+      ...(isDistrictIndexable() ? DISTRICTS : []).map(
+        (d): Entry => ({
+          url: absoluteUrl(districtPath(d)),
+          changeFrequency: 'monthly',
+          priority: 0.6,
         }),
       ),
     ];

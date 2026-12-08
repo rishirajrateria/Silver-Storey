@@ -44,6 +44,22 @@ export function isCityIndexable(): boolean {
   return true;
 }
 
+/**
+ * Neighbourhood and district pages carry their own written content, but they
+ * follow the same policy as the service × city pages: they are submitted for
+ * indexing only in the states where the studio has real presence (default
+ * West Bengal, overridable with NEXT_PUBLIC_INDEXED_SERVICE_CITY_STATES).
+ */
+export function isNeighbourhoodIndexable(n: { city: 'kolkata' }): boolean {
+  // Neighbourhood pages exist for Kolkata only, which is in West Bengal.
+  return n.city === 'kolkata' && INDEXED_SERVICE_CITY_STATES.has('west-bengal');
+}
+
+/** District pages exist for West Bengal only; indexed while that state is. */
+export function isDistrictIndexable(stateSlug = 'west-bengal'): boolean {
+  return INDEXED_SERVICE_CITY_STATES.has(stateSlug);
+}
+
 /** A state hub with no city beneath it is a stub; keep it out of the index. */
 export function isStateIndexable(cityCount: number): boolean {
   return cityCount > 0;

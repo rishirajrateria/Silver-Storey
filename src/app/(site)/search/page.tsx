@@ -20,6 +20,8 @@ export const metadata: Metadata = {
 
 const TYPE_LABELS: Record<SearchHit['type'], string> = {
   city: 'City',
+  neighbourhood: 'Neighbourhood',
+  district: 'District',
   state: 'State',
   service: 'Service',
   article: 'Article',

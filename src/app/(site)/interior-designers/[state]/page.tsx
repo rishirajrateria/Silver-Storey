@@ -25,8 +25,8 @@ import {
   citiesInState,
   cityPath,
   statePath,
-  cityForDistrict,
 } from '@/lib/locations';
+import { districtLink } from '@/lib/locations/districts/content';
 import {
   stateFaqs,
   stateHowWeWork,
@@ -183,18 +183,18 @@ export default async function StatePage({ params }: Props) {
         </h2>
         <p className="mb-8 max-w-2xl text-sm text-black/55 sm:text-base">
           {cities.length
-            ? `We take up residential and commercial interior projects across the ${state.districts.length} districts of ${state.name}. Districts with a dedicated city page are linked.`
+            ? `We take up residential and commercial interior projects across the ${state.districts.length} districts of ${state.name}. Each district links to its own page, or to the city page that serves it, where one exists.`
             : state.districts.length === 1
               ? `We take up projects in ${state.name} on request; there is no dedicated city page yet.`
               : `We take up projects in ${state.name} on request, in any of its ${state.districts.length} districts; there is no dedicated city page yet.`}
         </p>
         <ul className="flex flex-wrap gap-2">
           {state.districts.map((d) => {
-            const city = cityForDistrict(state.slug, d);
-            return city ? (
+            const link = districtLink(state.slug, d);
+            return link ? (
               <li key={d}>
                 <Link
-                  href={cityPath(city)}
+                  href={link.path}
                   className="inline-block rounded-full bg-black px-4 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-80 sm:text-sm"
                 >
                   {d}
