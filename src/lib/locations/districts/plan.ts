@@ -35,4 +35,13 @@ export const DISTRICT_PLAN: PlannedDistrict[] = [
       ['kalimpong', 'Kalimpong'],
     ] as const
   ).map(([slug, name]) => ({ slug, name, batch: 'c' })),
+  ...(
+    [
+      ['howrah', 'Howrah'],
+      ['darjeeling', 'Darjeeling'],
+      ['jalpaiguri', 'Jalpaiguri'],
+      ['purba-bardhaman', 'Purba Bardhaman'],
+      ['paschim-bardhaman', 'Paschim Bardhaman'],
+    ] as const
+  ).map(([slug, name]) => ({ slug, name, batch: 'd' })),
 ];
