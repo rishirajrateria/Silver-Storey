@@ -5,9 +5,10 @@ const AUTHOR = 'Silver Storey';
 export const PLANNING_CITY_ARTICLES: Article[] = [
   {
     slug: 'how-to-choose-an-interior-designer-in-india',
-    title: 'How to Choose an Interior Designer in India: A 10-Point Checklist',
+    title:
+      'How to Choose an Interior Designer in Kolkata: A 10-Point Checklist',
     description:
-      'The questions to ask, the red flags to avoid and the documents to insist on before hiring an interior designer or design-build firm in India.',
+      'The questions to ask, the red flags to avoid and the documents to insist on before hiring an interior designer or design-build firm in Kolkata or elsewhere in West Bengal.',
     category: 'planning-process',
     tags: [
       'how to choose interior designer',
@@ -88,7 +89,7 @@ export const PLANNING_CITY_ARTICLES: Article[] = [
     ],
     faqs: [
       {
-        question: 'How much does an interior designer charge in India?',
+        question: 'How much does an interior designer charge in Kolkata?',
         answer:
           'Freelancers typically charge ₹50–150 per sq ft or 8–12% of project cost as a design fee; design-build firms like Silver Storey often include design free and charge only for execution.',
       },
@@ -108,7 +109,7 @@ export const PLANNING_CITY_ARTICLES: Article[] = [
     slug: 'how-to-read-an-interior-design-quote',
     title: 'How to Read an Interior Design Quote (and Compare Two Fairly)',
     description:
-      'A line-by-line guide to interior design quotes in India: what each section means, the specifications that must be present, common hidden costs and a template for comparing quotes.',
+      'A line-by-line guide to interior design quotes in Kolkata: what each section means, the specifications that must be present, common hidden costs and a template for comparing quotes.',
     category: 'planning-process',
     tags: [
       'interior design quote',
@@ -291,28 +292,28 @@ export const PLANNING_CITY_ARTICLES: Article[] = [
   {
     slug: 'interior-design-for-humid-coastal-cities',
     title:
-      'Interior Design for Humid and Coastal Cities: Kolkata, Mumbai, Chennai, Kochi and Goa',
+      'Interior Design for Humid Kolkata and Coastal West Bengal: What to Specify',
     description:
-      'Why interiors fail in humid Indian cities and how to specify them right — boards, hardware, finishes, ventilation and paint — with city-specific notes for Kolkata, Mumbai, Chennai, Kochi, Goa and Vizag.',
+      'Why interiors fail in Kolkata’s humid climate and how to specify them right — boards, hardware, finishes, ventilation and paint — with notes for old south Kolkata flats, new-town apartments and coastal or delta districts of West Bengal.',
     category: 'city-guides',
     tags: [
       'humid climate interiors',
       'coastal home interior',
       'Kolkata interior design',
-      'Mumbai interior design',
-      'Chennai interior design',
+      'West Bengal interior design',
+      'monsoon proof interiors',
     ],
     publishedAt: '2026-07-08',
     author: AUTHOR,
     keyTakeaways: [
-      'Moisture is the number one cause of interior failure in coastal India — swollen boards, rusted hinges, peeling laminates and fungal growth.',
-      'BWP plywood, SS-304 hardware, sealed edges and ventilated cabinetry are non-negotiable in these cities.',
+      'Moisture is a leading cause of interior failure in Kolkata’s climate — swollen boards, rusted hinges, peeling laminates and fungal growth.',
+      'BWP plywood, SS-304 hardware, sealed edges and ventilated cabinetry are sensible defaults in a humid city like Kolkata.',
       'Paint and plaster should breathe: lime-based or breathable emulsions on external walls, anti-fungal primers behind wardrobes.',
     ],
     sections: [
       {
         paragraphs: [
-          'Half of Silver Storey’s projects are in humid cities — our home base of Kolkata, and Mumbai, Chennai, Kochi, Goa, Vizag and Guwahati. The failures we are called to fix are always the same, and always avoidable. Here is how we specify interiors that still look new after ten monsoons.',
+          'Kolkata is our home base, with the workshop in Tangra, and its long, humid monsoon is the climate we specify for first. The failures people call us about are usually the same few, and usually avoidable. Here is how we specify interiors for that climate, and for the damper corners of West Bengal.',
         ],
       },
       {
@@ -340,17 +341,16 @@ export const PLANNING_CITY_ARTICLES: Article[] = [
         ],
       },
       {
-        heading: 'City notes',
+        heading: 'Place notes for Kolkata and West Bengal',
         bullets: [
-          'Kolkata: long monsoon plus salt from the Hooghly estuary. Old south-Kolkata flats have damp walls — treat before building wardrobes. Our head office is in Tangra; we have seen every version of this problem.',
-          'Mumbai and Thane: salt air year-round in coastal wards; redevelopment flats are compact, so ventilated full-height storage matters even more.',
-          'Chennai: heat plus humidity; light palettes and BWP boards, with extra attention to sea-facing balconies on ECR.',
-          'Kochi and Kerala: 3,000 mm of rain. Lime plaster, terracotta, teak and ventilated cabinetry are the tradition for a reason.',
-          'Goa: monsoon and salt; Indo-Portuguese houses use laterite and lime that breathe — do not seal them with cement plaster.',
-          'Visakhapatnam and Kakinada: cyclone exposure; corrosion-resistant hardware and secure fixings.',
+          'Old south and north Kolkata flats: many are in older buildings, and damp walls are common. Treat them before building wardrobes against them.',
+          'Newer apartments in Salt Lake, New Town and along the Bypass: construction is more recent, but external walls and bathrooms still need the same sealing and ventilation.',
+          'Ground-floor and lower-floor flats: moisture rises from below and air moves less, so ventilated plinths and raised cabinet bases help.',
+          'Coastal and delta districts such as South 24 Parganas and Purba Medinipur: salt in the air is likely to corrode ordinary hardware, so stainless steel fittings matter more.',
+          'North Bengal hill towns: cool, damp weather rather than heat. Wood and wardrobe backs still need protection from condensation.',
         ],
         callout:
-          'Silver Storey specifications for humid cities default to BWP plywood, sealed edges and SS-304 hardware — and are backed by a 10-year warranty precisely because we are confident they last.',
+          'Silver Storey specifications for Kolkata’s climate default to BWP plywood, sealed edges and SS-304 hardware — and are backed by a 10-year warranty precisely because we are confident they last.',
       },
     ],
     faqs: [
@@ -461,7 +461,7 @@ export const PLANNING_CITY_ARTICLES: Article[] = [
   {
     slug: 'office-interior-design-guide',
     title:
-      'Office Interior Design in India: Layouts, Costs per Sq Ft and a Fit-Out Timeline',
+      'Office Interior Design in Kolkata: Layouts, Costs per Sq Ft and a Fit-Out Timeline',
     description:
       'A practical guide to office fit-outs — space planning ratios, workstation density, cabins and meeting rooms, acoustics, cost per sq ft and a realistic 6–10 week timeline.',
     category: 'commercial',
@@ -474,7 +474,7 @@ export const PLANNING_CITY_ARTICLES: Article[] = [
     publishedAt: '2026-08-26',
     author: AUTHOR,
     keyTakeaways: [
-      'Office fit-outs in India cost ₹1,200–3,500 per sq ft depending on density, finish and MEP scope.',
+      'Office fit-outs in Kolkata cost ₹1,200–3,500 per sq ft depending on density, finish and MEP scope.',
       'Plan 60–80 sq ft per workstation in open areas, 100–150 sq ft for cabins, and 10–15% of area for meeting rooms.',
       'A 2,000–5,000 sq ft office takes 6–10 weeks from design approval when the schedule is planned around IT and lease dates.',
     ],

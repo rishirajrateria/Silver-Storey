@@ -47,7 +47,7 @@ describe('titles keep the brand', () => {
 
   it('never cuts mid-word when there is no brand suffix', () => {
     const t = fitTitle(
-      'Interior Design Cost in India (2026): Room-by-Room Price Guide for Every Home',
+      'Interior Design Cost in Kolkata (2026): Room-by-Room Price Guide for Every Home',
     );
     expect(t.length).toBeLessThanOrEqual(65);
     expect(t).not.toMatch(/\s$/);

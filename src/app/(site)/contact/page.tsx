@@ -14,7 +14,7 @@ import { SITE } from '@/lib/seo/site';
 const PATH = '/contact';
 const TITLE =
   'Contact Silver Storey | Book a Free Interior Design Consultation';
-const DESCRIPTION = `Call ${SITE.phoneDisplay}, WhatsApp, email ${SITE.email} or book a free 30-minute consultation. Head office: ${SITE.address.street}, Kolkata ${SITE.address.postalCode}. Projects across India.`;
+const DESCRIPTION = `Call ${SITE.phoneDisplay}, WhatsApp, email ${SITE.email} or book a free 30-minute consultation. Head office: ${SITE.address.street}, Kolkata ${SITE.address.postalCode}. Serving Kolkata and West Bengal.`;
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,

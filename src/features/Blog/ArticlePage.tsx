@@ -234,8 +234,8 @@ export default function ArticlePage({
             — the designers, project managers and workshop team behind Silver
             Storey, a {SITE.address.city}-headquartered interior design studio
             founded in {SITE.foundingYear}, with {SITE.stats.yearsExperience}{' '}
-            years of experience and {SITE.stats.sqftTransformed} sq ft delivered
-            across India.
+            years of experience and {SITE.stats.sqftTransformed} sq ft
+            delivered.
           </p>
         </div>
       </div>

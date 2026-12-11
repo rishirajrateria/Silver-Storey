@@ -16,7 +16,7 @@ export const revalidate = 300;
 const PATH = '/gallery';
 const TITLE = 'Interior Design Gallery — Room by Room | Silver Storey';
 const DESCRIPTION =
-  'Browse finished Silver Storey interiors room by room — bedrooms, kitchens, living rooms, bathrooms and more — each with starting prices, from our projects across India.';
+  'Browse finished Silver Storey interiors room by room — bedrooms, kitchens, living rooms, bathrooms and more — each with starting prices, from our Kolkata studio, for homes in Kolkata and West Bengal.';
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
@@ -24,7 +24,7 @@ export const metadata: Metadata = buildMetadata({
   path: PATH,
   keywords: [
     'interior design gallery',
-    'home interior photos india',
+    'home interior photos Kolkata',
     'bedroom interior design images',
     'modular kitchen gallery',
     'living room design gallery',

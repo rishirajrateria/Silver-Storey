@@ -80,7 +80,7 @@ const ROWS = [
   },
   {
     what: 'Local presence',
-    us: `Head office and workshop in ${SITE.address.locality}, ${SITE.address.city}; site visits and showroom appointments across Kolkata and West Bengal; outstation projects supervised with weekly reports.`,
+    us: `Head office and workshop in ${SITE.address.locality}, ${SITE.address.city}; site visits and showroom appointments across Kolkata and West Bengal; projects elsewhere in India are considered on request.`,
     ask: 'Is there a studio or workshop I can visit near me, and who will I meet in person?',
   },
   {
@@ -109,8 +109,8 @@ const FAQS: FAQ[] = [
       'Because a quote is only comparable when the scope, materials, hardware brands, warranty and timeline behind it are the same. Two quotes that differ by a lakh may differ by far more once you add a design fee, a shorter warranty or extras that appear during execution.',
   },
   {
-    question: 'Does Silver Storey work in the cities the online brands cover?',
-    answer: SITE.serviceModel.outstation,
+    question: 'Does Silver Storey work in every city the online brands cover?',
+    answer: `${SITE.serviceModel.westBengal} ${SITE.serviceModel.outstation}`,
   },
   {
     question: 'How do I compare quotes fairly?',

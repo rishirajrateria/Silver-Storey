@@ -5,7 +5,7 @@ import { SITE } from '@/lib/seo/site';
 export function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const title = (
-    searchParams.get('title') ?? 'Premium Interior Designers in India'
+    searchParams.get('title') ?? 'Interior Designers in Kolkata & West Bengal'
   ).slice(0, 90);
   const subtitle = (
     searchParams.get('subtitle') ??

@@ -36,8 +36,8 @@ import { formatINR } from '@/lib/locations/content';
 export const revalidate = 3600;
 
 const HOME_TITLE =
-  'Interior Designers in Kolkata & Across India | Silver Storey';
-const HOME_DESCRIPTION = `Turnkey interior designers headquartered in Kolkata, working across India. Free 3D visualisation, itemised pricing, ${SITE.stats.deliveryDays}-day delivery, ${SITE.warranty.termYears}-year warranty.`;
+  'Interior Designers in Kolkata & West Bengal | Silver Storey';
+const HOME_DESCRIPTION = `Turnkey interior designers with a head office and workshop in Tangra, Kolkata, serving Kolkata and West Bengal. Free 3D visualisation, itemised pricing, ${SITE.stats.deliveryDays}-day delivery, ${SITE.warranty.termYears}-year warranty.`;
 
 export const metadata: Metadata = buildMetadata({
   title: HOME_TITLE,
@@ -59,8 +59,8 @@ const HOME_FAQS = [
     answer: `Every project gets four things: complimentary 3D visualisation so you see the design before it is built, itemised pricing you approve before work begins, delivery within ${SITE.stats.deliveryDays} days of design approval from our own Kolkata workshop, and a ${SITE.warranty.termYears}-year warranty on modular components and workmanship.`,
   },
   {
-    question: 'Where is Silver Storey located and which cities do you serve?',
-    answer: `Our head office and manufacturing workshop are at ${SITE.address.street}, ${SITE.address.city} ${SITE.address.postalCode}, ${SITE.address.region}. Kolkata and West Bengal are our home market, with site visits and showroom appointments. ${SITE.serviceModel.outstation}`,
+    question: 'Where is Silver Storey located and which areas do you serve?',
+    answer: `Our head office and manufacturing workshop are at ${SITE.address.street}, ${SITE.address.city} ${SITE.address.postalCode}, ${SITE.address.region}. Kolkata and West Bengal are our home market, with site visits and showroom appointments. ${SITE.serviceModel.westBengal} ${SITE.serviceModel.outstation}`,
   },
   {
     question: 'How much does interior design cost with Silver Storey?',

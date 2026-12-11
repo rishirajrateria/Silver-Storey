@@ -129,7 +129,7 @@ export function organizationSchema(): Schema {
     email: SITE.email,
     telephone: SITE.phoneE164,
     address: postalAddress(),
-    areaServed: { '@type': 'Country', name: 'India' },
+    areaServed: defaultAreaServed(),
     knowsAbout: [
       'Interior design',
       'Modular kitchen design',
@@ -210,6 +210,25 @@ function geoNode(geo?: { lat: number; lng: number }): Schema {
         },
       }
     : {};
+}
+
+/**
+ * Default service area: Kolkata (City) and West Bengal (AdministrativeArea).
+ * The studio is Kolkata-based and serves West Bengal; it is not claimed as
+ * nationwide.
+ */
+export function defaultAreaServed(): Schema[] {
+  return [
+    {
+      '@type': 'City',
+      name: SITE.address.city,
+      containedInPlace: {
+        '@type': 'AdministrativeArea',
+        name: SITE.address.region,
+      },
+    },
+    { '@type': 'AdministrativeArea', name: SITE.address.region },
+  ];
 }
 
 /** A City/State/Country node for areaServed, with geo when the dataset has it. */
@@ -345,9 +364,9 @@ export function localBusinessSchema(opts?: {
       `Silver Storey ${SITE.address.street} ${SITE.address.city} ${SITE.address.postalCode}`,
     )}`,
     openingHoursSpecification: openingHoursSpecification(),
-    areaServed: (opts?.areaServed ?? [{ type: 'Country', name: 'India' }]).map(
-      placeNode,
-    ),
+    areaServed: opts?.areaServed
+      ? opts.areaServed.map(placeNode)
+      : defaultAreaServed(),
     parentOrganization: { '@id': ORG_ID },
     founder: SITE.founders.map((f) => ({ '@id': founderId(f) })),
     foundingDate: String(SITE.foundingYear),
@@ -411,9 +430,9 @@ export function serviceSchema(opts: {
     provider: { '@id': ORG_ID },
     brand: { '@id': ORG_ID },
     ...(opts.image ? { image: absoluteUrl(opts.image) } : {}),
-    areaServed: (opts.areaServed ?? [{ type: 'Country', name: 'India' }]).map(
-      placeNode,
-    ),
+    areaServed: opts.areaServed
+      ? opts.areaServed.map(placeNode)
+      : defaultAreaServed(),
     ...(opts.startingPriceINR
       ? {
           offers: {

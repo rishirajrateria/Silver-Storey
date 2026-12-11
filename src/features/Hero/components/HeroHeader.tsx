@@ -73,7 +73,7 @@ export default function HeroHeader() {
 
         <h1 className="font-regular max-w-4xl text-3xl leading-[1.08] tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
           Interior Designers in Kolkata{' '}
-          <span className="block">&amp; Across India</span>
+          <span className="block">&amp; West Bengal</span>
         </h1>
 
         <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">

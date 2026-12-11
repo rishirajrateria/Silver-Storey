@@ -5,9 +5,10 @@ const AUTHOR = 'Silver Storey';
 export const COST_GUIDE_ARTICLES: Article[] = [
   {
     slug: 'interior-design-cost-in-india',
-    title: 'Interior Design Cost in India (2026): Room-by-Room Price Guide',
+    title:
+      'Interior Design Cost in Kolkata & West Bengal (2026): Room-by-Room Price Guide',
     description:
-      'What interior design really costs in India in 2026 — modular kitchens, wardrobes, living rooms, 1/2/3/4 BHK packages and villas — with the factors that move the price and how to read a quote.',
+      'What interior design really costs in Kolkata and across West Bengal in 2026 — modular kitchens, wardrobes, living rooms, 1/2/3/4 BHK packages and villas — with the factors that move the price and how to read a quote.',
     category: 'cost-guides',
     tags: [
       'interior design cost',
@@ -20,7 +21,7 @@ export const COST_GUIDE_ARTICLES: Article[] = [
     updatedAt: '2026-08-20',
     author: AUTHOR,
     keyTakeaways: [
-      'A complete 2BHK interior in India typically costs ₹5.5–12 lakh; a 3BHK ₹8–18 lakh; a 4BHK or duplex ₹14–35 lakh.',
+      'A complete 2BHK interior in Kolkata typically costs ₹5.5–12 lakh; a 3BHK ₹8–18 lakh; a 4BHK or duplex ₹14–35 lakh.',
       'Modular kitchens start around ₹1.4 lakh and wardrobes around ₹65,000 — these two items usually make up 40–50% of a home’s budget.',
       'Finish grade (laminate → acrylic → PU → veneer) is the biggest lever on price after carpet area.',
       'A good quote is itemised per unit with material specifications; a lump-sum “per sq ft” number hides more than it reveals.',
@@ -28,7 +29,7 @@ export const COST_GUIDE_ARTICLES: Article[] = [
     sections: [
       {
         paragraphs: [
-          'The most common question we get — before anyone has seen a single 3D render — is “how much will it cost?”. It is a fair question with a frustrating answer: it depends. But “it depends” is not useful, so this guide breaks down what interior design actually costs in India in 2026, room by room and home by home, using the same numbers we quote to Silver Storey clients.',
+          'The most common question we get — before anyone has seen a single 3D render — is “how much will it cost?”. It is a fair question with a frustrating answer: it depends. But “it depends” is not useful, so this guide breaks down what interior design actually costs in Kolkata in 2026, room by room and home by home, using the same Kolkata baseline we quote to Silver Storey clients and also use across West Bengal.',
           'All prices below are for turnkey execution (materials, manufacturing, installation and site work). At Silver Storey the design itself — consultation, measurement and 3D visualisation — is complimentary, so these figures are what you would pay end to end.',
         ],
       },
@@ -85,10 +86,10 @@ export const COST_GUIDE_ARTICLES: Article[] = [
         numbered: [
           'Carpet area and number of units — more square feet means more wardrobes, more ceiling, more paint. This is the baseline.',
           'Finish grade — laminate is the most economical; acrylic and PU add 30–60%; natural veneer and solid wood can double a unit’s cost.',
-          'Carcass material — BWP plywood costs more than MR plywood or HDHMR but is the right choice for kitchens and humid cities.',
+          'Carcass material — BWP plywood costs more than MR plywood or HDHMR but is the right choice for kitchens in a humid city like Kolkata.',
           'Hardware — soft-close Hettich or Ebco hardware versus local fittings is a difference of a few thousand rupees per unit, and a difference of a decade in lifespan.',
           'Loose furniture and décor — sofas, dining sets, rugs and art are often quoted separately; budget 10–20% of the modular cost for them.',
-          'City — labour, transport and site logistics vary. Mumbai, Gurugram and Bengaluru run 10–20% above the national baseline; tier-2 cities 5–15% below.',
+          'Site conditions — the figures here are the Kolkata baseline, which we also use across West Bengal. A top-floor flat without a lift, a narrow lane for the delivery vehicle or a society that limits working hours can add time and cost, and we check these at site measurement.',
         ],
       },
       {
@@ -121,12 +122,12 @@ export const COST_GUIDE_ARTICLES: Article[] = [
     faqs: [
       {
         question:
-          'What is the average cost of interior design for a 2BHK in India?',
+          'What is the average cost of interior design for a 2BHK in Kolkata?',
         answer:
           'Between ₹5.5 and 12 lakh for a complete turnkey package including modular kitchen, two wardrobes, living room units, false ceilings, lighting and painting. Laminate finishes sit at the lower end; acrylic, PU and veneer at the upper end.',
       },
       {
-        question: 'Do interior designers charge a design fee in India?',
+        question: 'Do interior designers in Kolkata charge a design fee?',
         answer:
           'Many do — typically ₹50–150 per sq ft or 8–12% of project value. Silver Storey does not charge a design fee for residential projects: consultation, measurement and 3D visualisation are complimentary and you pay only for execution.',
       },
@@ -150,7 +151,7 @@ export const COST_GUIDE_ARTICLES: Article[] = [
   },
   {
     slug: 'modular-kitchen-cost-guide',
-    title: 'Modular Kitchen Cost in India: Complete 2026 Price Breakdown',
+    title: 'Modular Kitchen Cost in Kolkata: Complete 2026 Price Breakdown',
     description:
       'Modular kitchen prices explained — by layout (L, U, parallel, island), by material (plywood, HDHMR, MDF), by finish (laminate, acrylic, PU) and by accessories — with real starting prices.',
     category: 'modular-kitchen',
@@ -172,7 +173,7 @@ export const COST_GUIDE_ARTICLES: Article[] = [
     sections: [
       {
         paragraphs: [
-          'The modular kitchen is the single most valuable interior investment in an Indian home and the one where bad decisions hurt most — a swollen cabinet or a sagging drawer is something you live with every day. This guide lays out exactly what drives modular kitchen cost so you can compare quotes on like-for-like terms.',
+          'The modular kitchen is the single most valuable interior investment in a Kolkata home and the one where bad decisions hurt most — a swollen cabinet or a sagging drawer is something you live with every day. This guide lays out exactly what drives modular kitchen cost so you can compare quotes on like-for-like terms.',
         ],
       },
       {
@@ -255,7 +256,7 @@ export const COST_GUIDE_ARTICLES: Article[] = [
     ],
     faqs: [
       {
-        question: 'What is the minimum cost of a modular kitchen in India?',
+        question: 'What is the minimum cost of a modular kitchen in Kolkata?',
         answer:
           'Around ₹1.2–1.4 lakh for a compact 8 ft straight or L-shaped kitchen in laminate with branded hardware. Anything much cheaper usually means particle board or unbranded hinges.',
       },
@@ -299,7 +300,7 @@ export const COST_GUIDE_ARTICLES: Article[] = [
     sections: [
       {
         paragraphs: [
-          'The 2BHK is the most common home in India, and every week we quote dozens of them. Because the floor plans are so similar across townships — a living-dining, a kitchen, two bedrooms, two bathrooms — 2BHK budgets are unusually predictable. Here is what different budgets actually include.',
+          'The 2BHK is among the most common homes in Kolkata, and we quote many of them. Because the floor plans are so similar across apartment blocks — a living-dining, a kitchen, two bedrooms, two bathrooms — 2BHK budgets are unusually predictable. Here is what different budgets actually include.',
         ],
       },
       {
@@ -387,9 +388,9 @@ export const COST_GUIDE_ARTICLES: Article[] = [
   },
   {
     slug: '3bhk-interior-design-cost',
-    title: '3BHK Interior Design Cost in India: Detailed Budget Guide (2026)',
+    title: '3BHK Interior Design Cost in Kolkata: Detailed Budget Guide (2026)',
     description:
-      'How much a 3BHK interior costs in 2026 — ₹8 to ₹18 lakh explained room by room, with sample budgets for Kolkata, Mumbai, Bengaluru, Delhi NCR and Hyderabad.',
+      'How much a 3BHK interior costs in 2026 — ₹8 to ₹18 lakh explained room by room, with what changes a 3BHK quote in Kolkata flats.',
     category: 'cost-guides',
     tags: [
       '3BHK interior cost',
@@ -402,12 +403,12 @@ export const COST_GUIDE_ARTICLES: Article[] = [
     keyTakeaways: [
       'A complete 3BHK interior costs ₹8–18 lakh depending on carpet area and finish grade.',
       'Three wardrobes and the kitchen make up about 45% of the budget; false ceilings and lighting about 12%.',
-      'City matters: expect Mumbai and Gurugram to run 10–20% above Kolkata or Hyderabad for the same specification.',
+      'Site conditions matter: lift access, floor and society working hours can change a quote for the same specification, so we confirm them at measurement.',
     ],
     sections: [
       {
         paragraphs: [
-          'A 3BHK is where families settle for the long term, and the brief usually includes a master suite, a kids’ room, a guest-cum-study room, a proper living-dining, a pooja unit and — in most cities — a utility area that needs cabinets. This guide walks through what a complete 3BHK costs and how the budget splits.',
+          'A 3BHK is where families settle for the long term, and the brief usually includes a master suite, a kids’ room, a guest-cum-study room, a proper living-dining, a pooja unit and — in most Kolkata flats — a utility area that needs cabinets. This guide walks through what a complete 3BHK costs and how the budget splits.',
         ],
       },
       {
@@ -440,21 +441,29 @@ export const COST_GUIDE_ARTICLES: Article[] = [
         },
       },
       {
-        heading: 'Sample 3BHK budgets by city',
+        heading: 'What changes a 3BHK quote in Kolkata',
         paragraphs: [
-          'Labour, logistics and site conditions vary by city. For a mid-range 1,400 sq ft 3BHK in mixed acrylic/laminate finishes, these are typical Silver Storey totals:',
+          'The figures above are the Kolkata baseline. For the same finish grade, these are the things that most often move a 3BHK quote up or down once we have measured the flat:',
         ],
         table: {
-          headers: ['City', 'Indicative total'],
+          headers: ['Factor', 'Why it matters'],
           rows: [
-            ['Kolkata', '₹11 lakh'],
-            ['Hyderabad', '₹11.5 lakh'],
-            ['Pune', '₹11.9 lakh'],
-            ['Bengaluru', '₹12.1 lakh'],
-            ['Chennai', '₹11.6 lakh'],
-            ['Delhi', '₹12.7 lakh'],
-            ['Gurugram / Noida', '₹12.1 – 13.2 lakh'],
-            ['Mumbai / Thane', '₹12.1 – 13.2 lakh'],
+            [
+              'Floor and lift',
+              'Carrying plywood sheets and finished units up stairs takes longer and is planned before work starts.',
+            ],
+            [
+              'Society rules',
+              'Working hours and delivery windows in apartment complexes decide how many days site work takes.',
+            ],
+            [
+              'Damp walls',
+              'Older buildings with seepage need treatment before wardrobes go against the wall.',
+            ],
+            [
+              'Number of wardrobes and kitchen size',
+              'Wardrobes and the kitchen are the largest share of the budget, so each extra unit shows up quickly.',
+            ],
           ],
         },
       },

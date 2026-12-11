@@ -38,7 +38,7 @@ export const metadata: Metadata = buildMetadata({
     '3D interior design rendering',
     'free 3D home design',
     '3D kitchen design',
-    'interior design render India',
+    'interior design render Kolkata',
   ],
 });
 

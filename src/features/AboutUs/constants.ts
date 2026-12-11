@@ -112,7 +112,7 @@ const executionSteps: ProcessStep[] = [
     items: [
       {
         bold: 'You see every stage:',
-        text: 'Your project manager sends weekly photo and video progress reports, so you follow the work whether you live next door or in another city.',
+        text: 'Your project manager sends weekly photo and video progress reports, so you follow the work whether you live next door or in another part of West Bengal.',
       },
       {
         bold: 'Supervised execution:',

@@ -6,9 +6,9 @@ export const MATERIALS_DESIGN_ARTICLES: Article[] = [
   {
     slug: 'plywood-vs-hdhmr-vs-mdf',
     title:
-      'Plywood vs HDHMR vs MDF vs Particle Board: Which Is Best for Indian Homes?',
+      'Plywood vs HDHMR vs MDF vs Particle Board: Which Is Best for Kolkata Homes?',
     description:
-      'An honest comparison of plywood (MR, BWR, BWP), HDHMR, MDF and particle board for kitchens, wardrobes and humid Indian cities — with costs, strengths, weaknesses and our recommendations.',
+      'An honest comparison of plywood (MR, BWR, BWP), HDHMR, MDF and particle board for kitchens, wardrobes and humid Kolkata flats — with costs, strengths, weaknesses and our recommendations.',
     category: 'materials-finishes',
     tags: [
       'plywood vs MDF',
@@ -23,7 +23,7 @@ export const MATERIALS_DESIGN_ARTICLES: Article[] = [
     keyTakeaways: [
       'Use BWP (boiling water proof) plywood for kitchens, bathrooms and any home in a humid or coastal city.',
       'HDHMR is an excellent, cost-effective choice for shutters and dry-area cabinets, and holds a painted or laminate finish beautifully.',
-      'MR plywood is fine for wardrobes and lofts in dry climates; particle board should be avoided in Indian conditions.',
+      'MR plywood is fine for wardrobes and lofts in dry climates; particle board should be avoided in Kolkata’s humid conditions.',
       'The grade stamp on the board (IS:303 MR, IS:303 BWR, IS:710 BWP) tells you what you are actually buying — ask to see it.',
     ],
     sections: [
@@ -116,12 +116,11 @@ export const MATERIALS_DESIGN_ARTICLES: Article[] = [
         },
       },
       {
-        heading: 'What we specify, city by city',
+        heading: 'What we specify in Kolkata and across West Bengal',
         bullets: [
-          'Kolkata, Mumbai, Chennai, Kochi, Goa, Guwahati (humid / coastal): BWP plywood carcasses everywhere; HDHMR or BWP shutters; SS-304 hardware.',
-          'Bengaluru, Pune, Hyderabad (moderate / composite): BWP in kitchen and bathrooms, MR or BWR plywood elsewhere, HDHMR shutters.',
-          'Delhi NCR, Jaipur, Ahmedabad, Indore (hot / dry): BWP in kitchen, MR plywood or HDHMR elsewhere; heat-stable PU or acrylic finishes.',
-          'Shimla, Dehradun, Gangtok (cold hill): kiln-dried plywood or HDHMR to avoid seasonal movement; solid deodar or pine for feature elements.',
+          'Kolkata and the humid south and delta districts: BWP plywood carcasses everywhere; HDHMR or BWP shutters; SS-304 hardware.',
+          'Western plateau districts such as Purulia and Bankura, with hotter and drier summers: BWP in the kitchen and bathrooms, MR or BWR plywood elsewhere, and heat-stable PU or acrylic finishes.',
+          'Hill towns such as Darjeeling and Kalimpong: kiln-dried plywood or HDHMR to limit seasonal movement, and solid wood for feature elements.',
         ],
         callout:
           'Every Silver Storey quote names the board grade for each unit. If a quote you receive elsewhere just says “plywood”, ask which grade — the price difference between MR and BWP is real, and so is the difference in lifespan.',
@@ -155,7 +154,7 @@ export const MATERIALS_DESIGN_ARTICLES: Article[] = [
     title:
       'Laminate vs Acrylic vs PU vs Veneer: Choosing Finishes for Kitchens and Wardrobes',
     description:
-      'Compare laminate, acrylic, PU paint, natural veneer, membrane and glass finishes on cost, durability, maintenance and look — and learn where each belongs in an Indian home.',
+      'Compare laminate, acrylic, PU paint, natural veneer, membrane and glass finishes on cost, durability, maintenance and look — and learn where each belongs in a Kolkata home.',
     category: 'materials-finishes',
     tags: [
       'laminate vs acrylic',
@@ -204,7 +203,7 @@ export const MATERIALS_DESIGN_ARTICLES: Article[] = [
       {
         heading: 'Membrane, glass and other finishes',
         paragraphs: [
-          'PVC membrane (thermofoil) wraps a moulded shutter and gives grooved “shaker” profiles cheaply, but can peel in heat — avoid it in kitchens. Back-painted or fluted glass adds lightness to wall units and wardrobes. Lacquered glass on wardrobe shutters is popular in Delhi NCR and Punjab. Solid wood (teak, sheesham) is beautiful but expensive and prone to movement; we use it for frames and feature pieces, not full carcasses.',
+          'PVC membrane (thermofoil) wraps a moulded shutter and gives grooved “shaker” profiles cheaply, but can peel in heat — avoid it in kitchens. Back-painted or fluted glass adds lightness to wall units and wardrobes. Lacquered glass on wardrobe shutters suits rooms with good light. Solid wood (teak, sheesham) is beautiful but expensive and prone to movement; we use it for frames and feature pieces, not full carcasses.',
         ],
       },
       {
@@ -271,7 +270,7 @@ export const MATERIALS_DESIGN_ARTICLES: Article[] = [
     ],
     faqs: [
       {
-        question: 'Which finish is best for a modular kitchen in India?',
+        question: 'Which finish is best for a modular kitchen in Kolkata?',
         answer:
           'Laminate for base units (durability, easy cleaning) with acrylic or PU wall units for visual impact. Avoid membrane in kitchens because heat from the hob can cause peeling.',
       },
@@ -289,7 +288,7 @@ export const MATERIALS_DESIGN_ARTICLES: Article[] = [
   },
   {
     slug: 'living-room-design-ideas',
-    title: '12 Living Room Design Ideas for Indian Homes That Actually Work',
+    title: '12 Living Room Design Ideas for Kolkata Homes That Actually Work',
     description:
       'Twelve living room ideas we use in real projects — fluted panelling, stone TV walls, cove ceilings, open-plan zoning, curved sofas and more — with practical notes on cost and execution.',
     category: 'design-ideas',
@@ -371,7 +370,7 @@ export const MATERIALS_DESIGN_ARTICLES: Article[] = [
       {
         heading: '11. A gallery ledge instead of hung frames',
         paragraphs: [
-          'A 4-inch picture ledge lets you swap art and photographs without new holes in the wall — practical for Indian homes where families change their mind often.',
+          'A 4-inch picture ledge lets you swap art and photographs without new holes in the wall — practical for homes where families change their mind often.',
         ],
       },
       {
@@ -385,7 +384,7 @@ export const MATERIALS_DESIGN_ARTICLES: Article[] = [
     ],
     faqs: [
       {
-        question: 'What colours are trending for living rooms in India?',
+        question: 'What colours are trending for living rooms in Kolkata?',
         answer:
           'Warm neutrals — sand, greige, off-white — with one deep accent such as terracotta, olive green or oxblood. Wood tones in walnut and oak are replacing the darker wenge of previous years.',
       },
@@ -527,13 +526,13 @@ export const MATERIALS_DESIGN_ARTICLES: Article[] = [
       {
         heading: 'L-shaped kitchen',
         paragraphs: [
-          'Two adjacent walls. The most common Indian layout — works from 8 × 8 ft upward, gives a natural work triangle and leaves room for a small dining table or breakfast counter. The corner is the challenge: use a carousel or magic corner. ₹1.4–2.4 lakh in laminate.',
+          'Two adjacent walls. A common layout in Kolkata flats — works from 8 × 8 ft upward, gives a natural work triangle and leaves room for a small dining table or breakfast counter. The corner is the challenge: use a carousel or magic corner. ₹1.4–2.4 lakh in laminate.',
         ],
       },
       {
         heading: 'Parallel (galley) kitchen',
         paragraphs: [
-          'Two facing walls with a 4–5 ft aisle. Extremely efficient for serious cooks — hob on one side, sink and prep on the other. Common in Mumbai and older Kolkata flats. Needs at least 8 ft width including the aisle. ₹1.8–2.8 lakh.',
+          'Two facing walls with a 4–5 ft aisle. Extremely efficient for serious cooks — hob on one side, sink and prep on the other. Common in older Kolkata flats. Needs at least 8 ft width including the aisle. ₹1.8–2.8 lakh.',
         ],
       },
       {

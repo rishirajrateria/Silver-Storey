@@ -16,15 +16,16 @@ import {
   type FAQ,
 } from '@/lib/seo/schema';
 import { getProjectPageLinks } from '@/lib/db/content';
-import { CITIES, TIER1_CITIES, cityPath } from '@/lib/locations';
+import { CITIES, cityPath } from '@/lib/locations';
 import { SERVICES, servicePath } from '@/lib/services';
 
 export const revalidate = 3600;
 
 const PATH = '/estimate';
-const TITLE = 'Interior Design Cost Calculator India | Silver Storey';
+const LINK_CITIES = ['kolkata', 'howrah', 'siliguri', 'durgapur', 'asansol'];
+const TITLE = 'Interior Design Cost Calculator Kolkata | Silver Storey';
 const DESCRIPTION =
-  'Estimate your home interior cost in 60 seconds. Pick your city, home size and finish level for an instant ₹ range with EMI, based on Silver Storey’s published price book — free 3D design and itemised quote to follow.';
+  'Estimate your home interior cost in 60 seconds. Pick your home size and finish level for an instant ₹ range with EMI, based on Silver Storey’s published price book — free 3D design and itemised quote to follow.';
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
@@ -33,7 +34,8 @@ export const metadata: Metadata = buildMetadata({
   keywords: [
     'interior design cost calculator',
     'home interior cost estimate',
-    'interior design budget calculator India',
+    'interior design budget calculator Kolkata',
+    'interior design cost West Bengal',
     '2BHK interior cost',
     '3BHK interior cost',
     'interior design EMI',
@@ -44,7 +46,7 @@ const FAQS: FAQ[] = [
   {
     question: 'How accurate is this estimate?',
     answer:
-      'It is an indicative range built from our real price book — the same starting prices published on every service and city page — adjusted for your city and finish level. The exact figure comes from a site measurement and an itemised quote, both of which are free.',
+      'It is an indicative range built from our real price book — the same starting prices published on every service and city page — adjusted for your finish level and add-ons. The exact figure comes from a site measurement and an itemised quote, both of which are free.',
   },
   {
     question: 'What does a "full home" estimate include?',
@@ -52,9 +54,10 @@ const FAQS: FAQ[] = [
       'Modular kitchen, wardrobes in every bedroom, TV and storage units, false ceiling with lighting in the living and bedrooms, and wall paint. Loose furniture, civil changes and electrical rework are optional add-ons because not every home needs them.',
   },
   {
-    question: 'Why does the price change with the city?',
+    question:
+      'Is the price different in Howrah, Siliguri or other West Bengal towns?',
     answer:
-      'Skilled labour rates, transport of modular units from our Kolkata workshop, local material markets and society working-hour rules all vary. We index each city against the Kolkata baseline so the estimate is realistic wherever you are.',
+      'The calculator uses the Kolkata baseline for every city and town in West Bengal, because the modular units are made in our Tangra workshop. Delivery distance, access to the building and your society’s working-hour rules can still move the final quote, which is why the itemised estimate after site measurement is the figure to rely on.',
   },
   {
     question: 'Can I pay for my interiors in EMI?',
@@ -108,11 +111,10 @@ export default async function EstimatePage() {
             Every Silver Storey quote is itemised, so we know what each scope of
             work costs at each finish level. The calculator starts from our
             Kolkata price book — for example a 2BHK full home from ₹5.5 lakh and
-            a modular kitchen from ₹1.4 lakh — scales it by your city’s cost
-            index, and then places the estimate within the band according to the
-            finish you choose. Add-ons such as civil work or loose furniture are
-            added as a share of the base, which is how they typically land on
-            real projects.
+            a modular kitchen from ₹1.4 lakh — and then places the estimate
+            within the band according to the finish you choose. Add-ons such as
+            civil work or loose furniture are added as a share of the base,
+            which is how they typically land on real projects.
           </p>
           <p>
             The result is deliberately shown as a range. Two 3BHKs of the same
@@ -134,9 +136,9 @@ export default async function EstimatePage() {
       />
       <LinkGrid
         id="cities"
-        title="Interior design prices by city"
+        title="Interior designers in Kolkata and West Bengal"
         columns={4}
-        items={TIER1_CITIES.map((c) => ({
+        items={CITIES.filter((c) => LINK_CITIES.includes(c.slug)).map((c) => ({
           name: `Interior Designers in ${c.name}`,
           path: cityPath(c),
         }))}

@@ -215,12 +215,12 @@ export default async function AdminDashboard({
           </Card>
         </div>
 
-        {/* Where in India the demand is */}
+        {/* Where visitors come from */}
         <div className="mb-8 grid gap-6 lg:grid-cols-2">
           <Card>
             <h2 className="mb-1 text-lg font-bold text-black">States</h2>
             <p className="mb-5 text-sm text-black/50">
-              Which markets the pan-India pages are actually reaching, beyond
+              Which states visitors come from, including interest from outside
               West Bengal.
             </p>
             <BarList
