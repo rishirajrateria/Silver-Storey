@@ -7,7 +7,7 @@ export default function Breadcrumbs({ items }: { items: Crumb[] }) {
   return (
     <nav
       aria-label="Breadcrumb"
-      className="mb-6 text-xs text-black/50 sm:text-sm"
+      className="mb-6 text-xs text-black/60 sm:text-sm"
     >
       <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
         {items.map((item, i) => {

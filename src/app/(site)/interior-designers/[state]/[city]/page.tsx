@@ -16,6 +16,7 @@ import {
   faqSchema,
   graph,
   howToSchema,
+  itemListSchema,
   localBusinessSchema,
   serviceSchema,
   webPageSchema,
@@ -49,6 +50,9 @@ import {
   studioMapUrl,
 } from '@/lib/locations/content';
 import { SERVICES, servicePath, serviceCityPath } from '@/lib/services';
+import { neighbourhoodPath } from '@/lib/locations/neighbourhoods';
+import { neighbourhoodsByZone } from '@/lib/locations/neighbourhoods/content';
+import ProcessSection from '@/components/seo/ProcessSection';
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -91,6 +95,7 @@ export default async function CityPage({ params }: Props) {
     )
     .slice(0, 8);
   const guides = articlesForCity(city);
+  const zones = neighbourhoodsByZone(city.slug);
   const hasServiceCityPages = city.tier <= 2;
 
   const crumbs = [
@@ -132,6 +137,16 @@ export default async function CityPage({ params }: Props) {
       steps: PROCESS_STEPS,
       totalTime: 'P45D',
     }),
+    zones.length > 0 &&
+      itemListSchema({
+        name: `Interior designers in ${city.name} by neighbourhood`,
+        items: zones.flatMap((g) =>
+          g.items.map((n) => ({
+            name: `Interior Designers in ${n.name}, ${city.name}`,
+            path: neighbourhoodPath(n),
+          })),
+        ),
+      }),
     faqSchema(faqs),
   );
 
@@ -378,60 +393,81 @@ export default async function CityPage({ params }: Props) {
         </div>
       </section>
 
-      {/* Localities */}
-      <section
-        id="areas"
-        className="mx-auto max-w-6xl px-6 py-14 sm:py-20"
-        aria-labelledby="areas-title"
-      >
-        <h2
-          id="areas-title"
-          className="mb-3 text-2xl font-bold tracking-tight text-black sm:text-3xl"
+      {/* Localities: a page per neighbourhood where one has been written. */}
+      {zones.length > 0 && (
+        <section
+          id="neighbourhoods"
+          className="mx-auto max-w-6xl px-6 py-14 sm:py-20"
+          aria-labelledby="neighbourhoods-title"
         >
-          Areas we serve in {city.name}
-        </h2>
-        <p className="mb-6 max-w-2xl text-sm text-black/55 sm:text-base">
-          We take up projects across these {city.name} neighbourhoods
-          {city.landmarks?.length
-            ? ` — from ${city.landmarks.slice(0, 2).join(' to ')} and everywhere in between`
-            : ''}
-          .
-        </p>
-        <ul className="flex flex-wrap gap-2">
-          {city.localities.map((l) => (
-            <li
-              key={l}
-              className="glass-panel inline-block rounded-full px-4 py-1.5 text-xs font-medium text-black/80 sm:text-sm"
-            >
-              {l}
-            </li>
-          ))}
-        </ul>
-      </section>
+          <h2
+            id="neighbourhoods-title"
+            className="mb-3 text-2xl font-bold tracking-tight text-black sm:text-3xl"
+          >
+            Browse by neighbourhood
+          </h2>
+          <p className="mb-8 max-w-2xl text-sm text-black/55 sm:text-base">
+            Each {city.name} neighbourhood has its own page covering the homes
+            found there, access and planning notes, and the questions residents
+            ask.
+          </p>
+          <div className="space-y-8">
+            {zones.map((g) => (
+              <div key={g.zone}>
+                <h3 className="mb-3 text-lg font-bold text-black">{g.zone}</h3>
+                <ul className="flex flex-wrap gap-2">
+                  {g.items.map((n) => (
+                    <li key={n.slug}>
+                      <Link
+                        href={neighbourhoodPath(n)}
+                        className="inline-block rounded-full bg-black px-4 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-80 sm:text-sm"
+                      >
+                        {n.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+      {zones.length === 0 && (
+        <section
+          id="areas"
+          className="mx-auto max-w-6xl px-6 py-14 sm:py-20"
+          aria-labelledby="areas-title"
+        >
+          <h2
+            id="areas-title"
+            className="mb-3 text-2xl font-bold tracking-tight text-black sm:text-3xl"
+          >
+            Areas we serve in {city.name}
+          </h2>
+          <p className="mb-6 max-w-2xl text-sm text-black/55 sm:text-base">
+            We take up projects across these {city.name} neighbourhoods
+            {city.landmarks?.length
+              ? ` — from ${city.landmarks.slice(0, 2).join(' to ')} and everywhere in between`
+              : ''}
+            .
+          </p>
+          <ul className="flex flex-wrap gap-2">
+            {city.localities.map((l) => (
+              <li
+                key={l}
+                className="glass-panel inline-block rounded-full px-4 py-1.5 text-xs font-medium text-black/80 sm:text-sm"
+              >
+                {l}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* Process */}
-      <section
-        className="mx-auto max-w-6xl px-6 py-14 sm:py-20"
-        aria-labelledby="process-title"
-      >
-        <h2
-          id="process-title"
-          className="mb-8 text-2xl font-bold tracking-tight text-black sm:text-3xl"
-        >
-          How to get your {city.name} home designed by Silver Storey
-        </h2>
-        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {PROCESS_STEPS.map((st, i) => (
-            <li key={st.name} className="glass-panel rounded-xl p-6">
-              <span className="mb-2 block text-xs font-semibold tracking-[0.2em] text-[#6b1a1a]">
-                STEP {String(i + 1).padStart(2, '0')}
-              </span>
-              <h3 className="mb-2 text-lg font-bold text-black">{st.name}</h3>
-              <p className="text-sm text-black/65">{st.text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <ProcessSection
+        title={`How to get your ${city.name} home designed by Silver Storey`}
+      />
 
       <FAQSection
         faqs={faqs}

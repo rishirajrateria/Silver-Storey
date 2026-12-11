@@ -86,14 +86,14 @@ export default function TrackForm() {
                   className={`relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
                     reached
                       ? 'bg-[#6b1a1a] text-white'
-                      : 'border border-black/15 bg-white text-black/40'
+                      : 'border border-black/15 bg-white text-black/60'
                   } ${current ? 'ring-4 ring-[#6b1a1a]/20' : ''}`}
                 >
                   {reached && !current ? '✓' : s.step}
                 </span>
                 <div>
                   <p
-                    className={`font-semibold ${reached ? 'text-black' : 'text-black/45'}`}
+                    className={`font-semibold ${reached ? 'text-black' : 'text-black/60'}`}
                   >
                     {s.name}
                     {current && (
@@ -102,7 +102,7 @@ export default function TrackForm() {
                       </span>
                     )}
                   </p>
-                  <p className="mt-0.5 text-sm text-black/55">{s.text}</p>
+                  <p className="mt-0.5 text-sm text-black/60">{s.text}</p>
                 </div>
               </li>
             );
@@ -111,7 +111,7 @@ export default function TrackForm() {
 
         {p.notes && (
           <div className="glass-panel rounded-2xl p-6">
-            <p className="mb-1 text-xs font-semibold tracking-[0.2em] text-black/50 uppercase">
+            <p className="mb-1 text-xs font-semibold tracking-[0.2em] text-black/60 uppercase">
               Note from your team
             </p>
             <p className="text-sm text-black/75">{p.notes}</p>
@@ -121,7 +121,7 @@ export default function TrackForm() {
         <div>
           <h3 className="mb-4 text-lg font-bold text-black">Updates</h3>
           {p.updates.length === 0 ? (
-            <p className="glass-panel rounded-2xl p-6 text-sm text-black/55">
+            <p className="glass-panel rounded-2xl p-6 text-sm text-black/60">
               No updates posted yet — your project manager will add photos and
               notes as work progresses.
             </p>
@@ -142,7 +142,7 @@ export default function TrackForm() {
                     />
                   )}
                   <div className="p-5">
-                    <p className="text-xs text-black/45">
+                    <p className="text-xs text-black/60">
                       {dayjs(u.createdAt).format('D MMM YYYY, h:mm A')}
                       {u.step &&
                         ` · ${TRACK_STEPS[u.step - 1]?.name ?? `Step ${u.step}`}`}
@@ -160,7 +160,7 @@ export default function TrackForm() {
           )}
         </div>
 
-        <p className="text-sm text-black/55">
+        <p className="text-sm text-black/60">
           Questions? Call or WhatsApp {SITE.phoneDisplay} — quote your project
           code.
         </p>
@@ -183,7 +183,7 @@ export default function TrackForm() {
             autoComplete="off"
             className={`${field} font-mono tracking-widest uppercase`}
           />
-          <span className="mt-1.5 block text-xs text-black/45">
+          <span className="mt-1.5 block text-xs text-black/60">
             From your welcome message or your project manager.
           </span>
         </label>
@@ -201,7 +201,7 @@ export default function TrackForm() {
             autoComplete="off"
             className={`${field} font-mono tracking-widest`}
           />
-          <span className="mt-1.5 block text-xs text-black/45">
+          <span className="mt-1.5 block text-xs text-black/60">
             The number registered on your project.
           </span>
         </label>

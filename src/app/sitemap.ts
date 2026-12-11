@@ -4,7 +4,14 @@ import {
   isGalleryCategoryIndexable,
   isServiceCityIndexable,
   isStateIndexable,
+  isNeighbourhoodIndexable,
+  isDistrictIndexable,
 } from '@/lib/seo/indexing';
+import {
+  NEIGHBOURHOODS,
+  neighbourhoodPath,
+} from '@/lib/locations/neighbourhoods';
+import { DISTRICTS, districtPath } from '@/lib/locations/districts';
 import {
   STATES,
   CITIES,
@@ -30,13 +37,17 @@ import {
   getAllProjectSlugs,
   getCategoriesWithImages,
   getLookbooks,
+  getTestimonials,
   RESERVED_PROJECT_SLUGS,
 } from '@/lib/db/content';
+
+/** Re-read the database hourly so projects and lookbooks added in /admin reach the sitemap without a redeploy. */
+export const revalidate = 3600;
 
 /**
  * Split sitemaps:
  *   /sitemap/0.xml — core pages, services, CMS projects, lookbooks, galleries
- *   /sitemap/1.xml — states and cities
+ *   /sitemap/1.xml — states, cities, Kolkata neighbourhoods, WB districts
  *   /sitemap/2.xml — service × city pages (indexable states only)
  *   /sitemap/3.xml — blog posts and categories
  * An index is served at /sitemap-index.xml (and /sitemap.xml redirects to it).
@@ -112,11 +123,6 @@ export default async function sitemap(props: {
         priority: 0.7,
       },
       {
-        url: absoluteUrl('/reviews'),
-        changeFrequency: 'weekly',
-        priority: 0.7,
-      },
-      {
         url: absoluteUrl('/turnkey-interiors'),
         changeFrequency: 'monthly',
         priority: 0.7,
@@ -147,6 +153,15 @@ export default async function sitemap(props: {
         priority: 0.3,
       },
     ];
+    // /reviews is noindex until the admin panel has a review, so it only
+    // belongs in the sitemap once there is one.
+    if ((await getTestimonials()).length > 0) {
+      core.push({
+        url: absoluteUrl('/reviews'),
+        changeFrequency: 'weekly',
+        priority: 0.7,
+      });
+    }
     const services: Entry[] = SERVICES.map((s) => ({
       url: absoluteUrl(servicePath(s)),
       changeFrequency: 'monthly',
@@ -192,6 +207,20 @@ export default async function sitemap(props: {
           url: absoluteUrl(cityPath(c)),
           changeFrequency: 'monthly',
           priority: c.tier === 1 ? 0.9 : c.tier === 2 ? 0.8 : 0.7,
+        }),
+      ),
+      ...NEIGHBOURHOODS.filter(isNeighbourhoodIndexable).map(
+        (n): Entry => ({
+          url: absoluteUrl(neighbourhoodPath(n)),
+          changeFrequency: 'monthly',
+          priority: 0.6,
+        }),
+      ),
+      ...(isDistrictIndexable() ? DISTRICTS : []).map(
+        (d): Entry => ({
+          url: absoluteUrl(districtPath(d)),
+          changeFrequency: 'monthly',
+          priority: 0.6,
         }),
       ),
     ];

@@ -8,7 +8,7 @@ import { SITE } from '@/lib/seo/site';
 
 const PATH = '/terms-conditions';
 const TITLE = 'Terms & Conditions | Warranty and Service Terms – Silver Storey';
-const DESCRIPTION = `Silver Storey’s terms of service, ${SITE.warranty.termYears}-year warranty conditions, payment schedule and project policies for residential and commercial interior design.`;
+const DESCRIPTION = `Silver Storey’s terms of service, ${SITE.warranty.termYears}-year warranty conditions and service terms for residential and commercial interior design. Payment stages are set out on the pricing structure page.`;
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,

@@ -14,6 +14,13 @@ import { SCOPES } from '@/lib/estimate';
 import { BLOG_CATEGORIES, categoryPath } from '@/lib/blog/categories';
 import { ARTICLES, articlePath } from '@/lib/blog';
 import type { Article } from '@/lib/blog';
+import { isDistrictIndexable, isNeighbourhoodIndexable } from './indexing';
+import {
+  NEIGHBOURHOODS,
+  neighbourhoodPath,
+} from '@/lib/locations/neighbourhoods';
+import { neighbourhoodsByZone } from '@/lib/locations/neighbourhoods/content';
+import { DISTRICTS, districtPath } from '@/lib/locations/districts';
 
 /**
  * llms.txt — a concise, LLM-friendly summary of the business following the
@@ -88,6 +95,32 @@ export function buildLlmsTxt(now = new Date()): string {
     `- States and union territories: ${STATES.map((s) => `[${s.name}](${absoluteUrl(statePath(s))})`).join(', ')}`,
   );
   lines.push('');
+  const zones = neighbourhoodsByZone('kolkata').map((g) => ({
+    zone: g.zone,
+    items: g.items.filter(isNeighbourhoodIndexable),
+  }));
+  if (zones.some((g) => g.items.length)) {
+    lines.push('## Kolkata neighbourhoods');
+    lines.push(
+      `Each neighbourhood has its own page: the homes found there, typical flat sizes, access and planning notes, and local questions answered.`,
+    );
+    for (const g of zones)
+      if (g.items.length)
+        lines.push(
+          `- ${g.zone}: ${g.items.map((n) => `[${n.name}](${absoluteUrl(neighbourhoodPath(n))})`).join(', ')}`,
+        );
+    lines.push('');
+  }
+  if (isDistrictIndexable() && DISTRICTS.length) {
+    lines.push('## West Bengal districts');
+    lines.push(
+      `Districts served from the Kolkata workshop, each with its own page on housing, site conditions and how projects are run there.`,
+    );
+    lines.push(
+      `- ${DISTRICTS.map((d) => `[${d.name}](${absoluteUrl(districtPath(d))})`).join(', ')}`,
+    );
+    lines.push('');
+  }
   lines.push('## Blog');
   lines.push(`- [Blog home](${absoluteUrl('/blog')})`);
   for (const c of BLOG_CATEGORIES)
@@ -250,6 +283,49 @@ export function buildLlmsFullTxt(now = new Date()): string {
         );
     }
     lines.push('');
+  }
+
+  const hoods = NEIGHBOURHOODS.filter(isNeighbourhoodIndexable);
+  if (hoods.length) {
+    lines.push('# Kolkata neighbourhoods', '');
+    for (const n of hoods) {
+      lines.push(`## ${n.name}, Kolkata (${n.zone})`);
+      lines.push(`URL: ${absoluteUrl(neighbourhoodPath(n))}`);
+      lines.push(n.summary, '');
+      lines.push(n.housingStock, '');
+      lines.push('Home types:');
+      for (const h of n.homes) lines.push(`- ${h.type} (${h.size}): ${h.note}`);
+      lines.push('', 'Typical briefs:');
+      for (const b of n.briefs) lines.push(`- ${b}`);
+      lines.push('', `Access and planning: ${n.access}`);
+      lines.push(`Style: ${n.style}`);
+      lines.push(`Landmarks: ${n.landmarks.join(', ')}`, '');
+      lines.push('FAQs:');
+      for (const f of n.faqs)
+        lines.push(`- Q: ${f.question}`, `  A: ${f.answer}`);
+      lines.push('');
+    }
+  }
+
+  if (isDistrictIndexable() && DISTRICTS.length) {
+    lines.push('# West Bengal districts', '');
+    for (const d of DISTRICTS) {
+      lines.push(`## ${d.name} district (headquarters ${d.headquarters})`);
+      lines.push(`URL: ${absoluteUrl(districtPath(d))}`);
+      lines.push(d.summary, '');
+      lines.push(`Housing: ${d.housing}`);
+      lines.push(`Site conditions: ${d.conditions}`);
+      lines.push(`Serving it from Kolkata: ${d.logistics}`);
+      lines.push(`Towns: ${d.towns.join(', ')}`);
+      lines.push(`Style: ${d.style}`);
+      lines.push(`Landmarks: ${d.landmarks.join(', ')}`, '');
+      lines.push('Typical briefs:');
+      for (const b of d.briefs) lines.push(`- ${b}`);
+      lines.push('', 'FAQs:');
+      for (const f of d.faqs)
+        lines.push(`- Q: ${f.question}`, `  A: ${f.answer}`);
+      lines.push('');
+    }
   }
 
   lines.push('# Articles', '');

@@ -1,5 +1,6 @@
 'use client';
 
+import { sizeProblem, uploadFromBrowser } from '@/lib/storage/limits';
 import React, { useCallback, useState } from 'react';
 import { ROOM_TYPES } from '@/lib/rooms';
 
@@ -91,6 +92,11 @@ export default function GalleryEditor({
 
   async function uploadInto(sectionKey: string, files: FileList) {
     for (const file of Array.from(files)) {
+      const tooBig = sizeProblem(file, 'image');
+      if (tooBig) {
+        window.alert(tooBig);
+        continue;
+      }
       const key = newKey();
       setSections((prev) =>
         prev.map((s) =>
@@ -112,15 +118,10 @@ export default function GalleryEditor({
         ),
       );
       try {
-        const body = new FormData();
-        body.append('file', file);
-        body.append('kind', 'image');
-        const res = await fetch('/api/admin/upload', { method: 'POST', body });
-        const data = (await res.json()) as { url?: string; error?: string };
-        if (!res.ok || !data.url)
-          throw new Error(data.error ?? 'Upload failed');
-        updateImage(sectionKey, key, { imageUrl: data.url });
-      } catch {
+        const url = await uploadFromBrowser(file, 'image');
+        updateImage(sectionKey, key, { imageUrl: url });
+      } catch (err) {
+        window.alert(err instanceof Error ? err.message : 'Upload failed.');
         // Drop the placeholder if its upload failed.
         setSections((prev) =>
           prev.map((s) =>

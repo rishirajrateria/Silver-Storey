@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
-import nodemailer from 'nodemailer';
 import { prisma, isDatabaseConfigured } from '@/lib/db/client';
+import { getMailer } from '@/lib/mail';
 import {
   checkFormRateLimit,
   clean,
   clientIp,
   contactRecipient,
   isHoneypotTripped,
-  validPhone,
+  normalisePhone,
 } from '@/lib/auth/form-guard';
 
 /**
@@ -29,8 +29,8 @@ export async function POST(req: NextRequest) {
     const limited = checkFormRateLimit(clientIp(req));
     if (limited) return NextResponse.json({ error: limited }, { status: 429 });
 
-    const phone = clean(body.phone, 40);
-    if (!validPhone(phone)) {
+    const phone = normalisePhone(clean(body.phone, 40));
+    if (!phone) {
       return NextResponse.json(
         { error: 'Please enter a valid phone number.' },
         { status: 400 },
@@ -51,13 +51,10 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    if (process.env.SMTP_USER && process.env.SMTP_PASS) {
+    const transporter = getMailer('callback');
+    if (transporter) {
       const esc = (v: string) =>
         v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      const transporter = nodemailer.createTransport({
-        service: 'gmail',
-        auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
-      });
       try {
         await transporter.sendMail({
           from: `"Silver Storey" <${process.env.SMTP_USER}>`,

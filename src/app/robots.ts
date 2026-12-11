@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { SITE_URL } from '@/lib/seo/site';
+import { IS_INDEXABLE_DEPLOY, SITE_URL } from '@/lib/seo/site';
 
 /**
  * Explicitly welcomes search engines AND AI/LLM crawlers so the site is
@@ -11,6 +11,12 @@ import { SITE_URL } from '@/lib/seo/site';
  * pages, so it is allowed explicitly ahead of the /api/ rule.
  */
 export default function robots(): MetadataRoute.Robots {
+  // Preview and development deployments on Vercel must stay out of every
+  // index, search or AI. Production on the vercel.app alias is unaffected:
+  // its canonicals point at NEXT_PUBLIC_SITE_URL.
+  if (!IS_INDEXABLE_DEPLOY) {
+    return { rules: [{ userAgent: '*', disallow: '/' }] };
+  }
   const allow = ['/', '/api/og'];
   const disallow = ['/api/', '/admin/', '/search', '/track'];
   const aiBots = [

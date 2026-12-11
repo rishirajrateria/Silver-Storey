@@ -178,7 +178,11 @@ export default function SiteFooter({
             <ul>
               {SERVICES.map((s) => (
                 <li key={s.slug}>
-                  <Link href={servicePath(s)} className={linkCls}>
+                  <Link
+                    href={servicePath(s)}
+                    prefetch={false}
+                    className={linkCls}
+                  >
                     {s.name}
                   </Link>
                 </li>
@@ -189,7 +193,7 @@ export default function SiteFooter({
             <ul>
               {popularCities.map((c) => (
                 <li key={c.slug}>
-                  <Link href={cityPath(c)} className={linkCls}>
+                  <Link href={cityPath(c)} prefetch={false} className={linkCls}>
                     Interior Designers in {c.name}
                   </Link>
                 </li>
@@ -238,7 +242,11 @@ export default function SiteFooter({
             <ul>
               {BLOG_CATEGORIES.map((c) => (
                 <li key={c.slug}>
-                  <Link href={categoryPath(c.slug)} className={linkCls}>
+                  <Link
+                    href={categoryPath(c.slug)}
+                    prefetch={false}
+                    className={linkCls}
+                  >
                     {c.name}
                   </Link>
                 </li>
@@ -263,7 +271,11 @@ export default function SiteFooter({
           <p className="text-sm leading-7 text-white/70">
             {STATES.map((s, i) => (
               <React.Fragment key={s.slug}>
-                <Link href={statePath(s)} className="hover:text-white">
+                <Link
+                  href={statePath(s)}
+                  prefetch={false}
+                  className="hover:text-white"
+                >
                   {s.name}
                 </Link>
                 {i < STATES.length - 1 && (

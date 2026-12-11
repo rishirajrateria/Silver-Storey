@@ -23,6 +23,12 @@ export function clientIp(request: NextRequest): string {
 /** Returns a reason string when the request should be rejected. */
 export function checkFormRateLimit(ip: string): string | null {
   const now = Date.now();
+  // The Map is per instance and would otherwise only ever grow.
+  if (hits.size > 5000) {
+    for (const [key, value] of hits) {
+      if (now > value.resetAt) hits.delete(key);
+    }
+  }
   const entry = hits.get(ip);
   if (!entry || now > entry.resetAt) {
     hits.set(ip, { count: 1, resetAt: now + WINDOW_MS });
@@ -46,11 +52,38 @@ export function isHoneypotTripped(body: Record<string, unknown>): boolean {
   return typeof value === 'string' && value.trim() !== '';
 }
 
-const PHONE_RE = /^\+?[0-9 ()-]{7,20}$/;
+const PHONE_CHARS_RE = /^\+?[0-9 ()-]+$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+/**
+ * Normalises a phone number to a dialable form, or returns null when it is not
+ * plausible. Indian numbers (the default) become "+91XXXXXXXXXX"; a number
+ * with another explicit country code is kept as "+<digits>" (8 to 15 digits).
+ * Accepts the usual typing styles: "98300 12345", "098300-12345",
+ * "+91 (98300) 12345", "919830012345".
+ */
+export function normalisePhone(raw: string): string | null {
+  const input = raw.trim();
+  if (!PHONE_CHARS_RE.test(input)) return null;
+  const hasPlus = input.startsWith('+');
+  let digits = input.replace(/\D/g, '');
+
+  if (hasPlus && !digits.startsWith('91')) {
+    return digits.length >= 8 && digits.length <= 15 ? `+${digits}` : null;
+  }
+  if (digits.startsWith('91') && digits.length === 12) digits = digits.slice(2);
+  else if (digits.startsWith('0') && digits.length === 11)
+    digits = digits.slice(1);
+
+  // Ten digits, first digit 2-9 (mobiles start 6-9, landlines 2-8 once the
+  // STD zero is dropped), and not one repeated digit such as 9999999999.
+  if (!/^[2-9][0-9]{9}$/.test(digits)) return null;
+  if (/^(\d)\1+$/.test(digits)) return null;
+  return `+91${digits}`;
+}
+
 export function validPhone(phone: string): boolean {
-  return PHONE_RE.test(phone) && phone.replace(/\D/g, '').length >= 7;
+  return normalisePhone(phone) !== null;
 }
 
 export function validEmail(email: string): boolean {

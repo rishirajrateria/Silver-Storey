@@ -15,12 +15,12 @@
 import { PrismaClient } from '@prisma/client';
 
 const CATEGORIES = [
-  { name: 'Bedroom', price: '2.1 L', order: 0 },
-  { name: 'Dining', price: '1 L', order: 1 },
-  { name: 'Kitchen', price: '1.4 L', order: 2 },
-  { name: 'Bathroom', price: '1.8 L', order: 3 },
-  { name: 'Living Room', price: '2.4 L', order: 4 },
-  { name: 'Office', price: '2 L', order: 5 },
+  { name: 'Bedroom', slug: 'bedroom', price: '2.1 L', order: 0 },
+  { name: 'Dining', slug: 'dining', price: '1 L', order: 1 },
+  { name: 'Kitchen', slug: 'kitchen', price: '1.4 L', order: 2 },
+  { name: 'Bathroom', slug: 'bathroom', price: '1.8 L', order: 3 },
+  { name: 'Living Room', slug: 'living-room', price: '2.4 L', order: 4 },
+  { name: 'Office', slug: 'office', price: '2 L', order: 5 },
 ];
 
 const force = process.argv.includes('--force');

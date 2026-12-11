@@ -1,5 +1,6 @@
 'use client';
 
+import { uploadFromBrowser } from '@/lib/storage/limits';
 import React, { useRef, useState } from 'react';
 
 /**
@@ -22,6 +23,7 @@ export default function ImageField({
   required?: boolean;
 }) {
   const [url, setUrl] = useState(defaultValue);
+  const [link, setLink] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -30,13 +32,7 @@ export default function ImageField({
     setBusy(true);
     setError(null);
     try {
-      const body = new FormData();
-      body.append('file', file);
-      body.append('kind', kind);
-      const res = await fetch('/api/admin/upload', { method: 'POST', body });
-      const data = (await res.json()) as { url?: string; error?: string };
-      if (!res.ok || !data.url) throw new Error(data.error ?? 'Upload failed.');
-      setUrl(data.url);
+      setUrl(await uploadFromBrowser(file, kind));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Upload failed.');
     } finally {
@@ -99,6 +95,29 @@ export default function ImageField({
             </button>
           )}
           {error && <span className="text-xs text-red-700">{error}</span>}
+          {kind === 'file' && !busy && (
+            <label className="block text-xs text-black/55">
+              Or paste a public link to a PDF that is larger than the upload
+              limit (for example from Google Drive or Dropbox, set to "anyone
+              with the link"):
+              <input
+                type="url"
+                inputMode="url"
+                placeholder="https://…"
+                value={link}
+                onChange={(e) => {
+                  const next = e.target.value.trim();
+                  setLink(next);
+                  const valid = /^https:\/\/[^\s]+$/.test(next);
+                  setError(
+                    next && !valid ? 'The link must start with https://' : null,
+                  );
+                  if (valid) setUrl(next);
+                }}
+                className="mt-1 block w-full rounded-lg border border-black/15 px-3 py-2 text-sm text-black"
+              />
+            </label>
+          )}
         </div>
       </div>
 

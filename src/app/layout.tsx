@@ -10,7 +10,7 @@ import {
   organizationSchema,
   websiteSchema,
 } from '@/lib/seo/schema';
-import { SITE, SITE_URL } from '@/lib/seo/site';
+import { IS_INDEXABLE_DEPLOY, SITE, SITE_URL } from '@/lib/seo/site';
 
 const spaceGrotesk = Space_Grotesk({
   variable: '--font-space-grotesk',
@@ -65,17 +65,19 @@ export const metadata: Metadata = {
     description: SITE.shortDescription,
     images: ['/opengraph-image'],
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
+  robots: IS_INDEXABLE_DEPLOY
+    ? {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          'max-video-preview': -1,
+          'max-image-preview': 'large',
+          'max-snippet': -1,
+        },
+      }
+    : { index: false, follow: false },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
     yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION,

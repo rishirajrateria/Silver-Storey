@@ -121,11 +121,23 @@ function CountryDropdown({
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-1.5 pr-2 text-sm"
+        aria-label={`Country code, ${selected.name} ${selected.code}`}
+        aria-expanded={open}
+        aria-haspopup="true"
+        onKeyDown={(e) => {
+          if (e.key === 'Escape' && open) {
+            e.stopPropagation();
+            setOpen(false);
+            setSearch('');
+          }
+        }}
+        className="flex min-h-6 items-center gap-1.5 pr-2 text-sm"
       >
         <span className="text-base leading-none">{selected.flag}</span>
         <span className="text-black/70">{selected.code}</span>
-        <span className="text-[10px] text-black/40">{open ? '▲' : '▾'}</span>
+        <span aria-hidden="true" className="text-[10px] text-black/60">
+          {open ? '▲' : '▾'}
+        </span>
       </button>
 
       {open && (
@@ -146,10 +158,11 @@ function CountryDropdown({
               <input
                 autoFocus
                 type="text"
+                aria-label="Search countries"
                 placeholder="Search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="flex-1 bg-transparent text-sm outline-none placeholder:text-black/40"
+                className="flex-1 bg-transparent text-sm outline-none placeholder:text-black/60"
               />
             </div>
           </div>
@@ -170,11 +183,11 @@ function CountryDropdown({
                 >
                   <span className="text-base">{c.flag}</span>
                   <span className="flex-1 text-black">{c.name}</span>
-                  <span className="text-black/45">{c.code}</span>
+                  <span className="text-black/60">{c.code}</span>
                 </button>
               ))
             ) : (
-              <p className="px-4 py-3 text-sm text-black/40">No results</p>
+              <p className="px-4 py-3 text-sm text-black/60">No results</p>
             )}
           </div>
         </div>
@@ -199,6 +212,15 @@ export default function ContactForm() {
   const [budget, setBudget] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const [loading, setLoading] = useState(false);
+  const [errors, setErrors] = useState<{ name?: string; phone?: string }>({});
+  const summaryRef = useRef<HTMLDivElement>(null);
+  const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (submitted && Object.keys(errors).length > 0) {
+      summaryRef.current?.focus();
+    }
+  }, [submitted, errors]);
 
   const numbersOnly = (e: React.FormEvent<HTMLInputElement>) => {
     e.currentTarget.value = e.currentTarget.value.replace(/\D/g, '');
@@ -206,10 +228,15 @@ export default function ContactForm() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!name.trim() || !phone.trim()) {
-      toast.error('Name and phone are required.');
+    const next: { name?: string; phone?: string } = {};
+    if (!name.trim()) next.name = 'Enter your name.';
+    if (!phone.trim()) next.phone = 'Enter your phone number.';
+    setErrors(next);
+    if (Object.keys(next).length > 0) {
+      setSubmitted(true);
       return;
     }
+    setSubmitted(false);
     setLoading(true);
     try {
       const res = await fetch('/api/contact', {
@@ -225,7 +252,7 @@ export default function ContactForm() {
         }),
       });
       if (!res.ok) {
-        const data = (await res.json()) as { error?: string };
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
         throw new Error(data.error ?? 'Something went wrong.');
       }
       toast.success("We'll be in touch soon!", {
@@ -262,7 +289,7 @@ export default function ContactForm() {
             href="https://calendly.com/silverstorey/30min"
             target="_blank"
             rel="noopener noreferrer"
-            className="mb-16 animate-bounce rounded-full border border-black bg-transparent px-8 py-2.5 text-sm font-medium transition-colors [animation-duration:1.8s] [animation-timing-function:ease-in-out] hover:bg-black hover:text-white"
+            className="mb-16 inline-block animate-bounce rounded-full border border-black bg-transparent px-8 py-2.5 text-sm font-medium transition-colors [animation-duration:1.8s] [animation-timing-function:ease-in-out] hover:bg-black hover:text-white motion-reduce:animate-none"
           >
             Book Now
           </a>
@@ -270,7 +297,38 @@ export default function ContactForm() {
 
         {/* Form */}
         <div className="mx-auto max-w-4xl">
-          <form className="space-y-6" onSubmit={handleSubmit}>
+          <form
+            className="space-y-6"
+            onSubmit={handleSubmit}
+            noValidate
+            aria-label="Consultation request"
+          >
+            {submitted && Object.keys(errors).length > 0 && (
+              <div
+                ref={summaryRef}
+                tabIndex={-1}
+                role="alert"
+                className="rounded-md border border-red-700 p-4 text-sm text-red-800 outline-none"
+              >
+                <p className="font-medium">Please fix the following:</p>
+                <ul className="mt-1 list-disc pl-5">
+                  {errors.name && (
+                    <li>
+                      <a className="underline" href="#contact-name">
+                        {errors.name}
+                      </a>
+                    </li>
+                  )}
+                  {errors.phone && (
+                    <li>
+                      <a className="underline" href="#contact-phone">
+                        {errors.phone}
+                      </a>
+                    </li>
+                  )}
+                </ul>
+              </div>
+            )}
             {/* Honeypot — hidden from people, filled in by bots */}
             <div
               aria-hidden="true"
@@ -298,21 +356,46 @@ export default function ContactForm() {
             {/* Name + Phone */}
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div>
-                <label className="mb-2 block text-sm font-medium text-black">
-                  Name
+                <label
+                  htmlFor="contact-name"
+                  className="mb-2 block text-sm font-medium text-black"
+                >
+                  Name <span aria-hidden="true">*</span>
+                  <span className="sr-only">(required)</span>
                 </label>
                 <input
+                  id="contact-name"
+                  name="name"
                   type="text"
-                  placeholder="First name"
+                  autoComplete="name"
+                  required
+                  aria-required="true"
+                  aria-invalid={errors.name ? true : undefined}
+                  aria-describedby={
+                    errors.name ? 'contact-name-error' : undefined
+                  }
+                  placeholder="Your name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   className={boxInput}
                 />
+                {errors.name && (
+                  <p
+                    id="contact-name-error"
+                    className="mt-1 text-sm text-red-800"
+                  >
+                    {errors.name}
+                  </p>
+                )}
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-medium text-black">
-                  Phone
+                <label
+                  htmlFor="contact-phone"
+                  className="mb-2 block text-sm font-medium text-black"
+                >
+                  Phone <span aria-hidden="true">*</span>
+                  <span className="sr-only">(required)</span>
                 </label>
                 <div className="flex items-center gap-2 rounded-md border border-black/20 px-4 py-3 transition focus-within:border-black/60">
                   <CountryDropdown
@@ -321,37 +404,62 @@ export default function ContactForm() {
                   />
                   <div className="h-4 w-px shrink-0 bg-black/20" />
                   <input
+                    id="contact-phone"
+                    name="phone"
                     type="tel"
+                    autoComplete="tel-national"
+                    required
+                    aria-required="true"
+                    aria-invalid={errors.phone ? true : undefined}
+                    aria-describedby={
+                      errors.phone ? 'contact-phone-error' : undefined
+                    }
                     inputMode="numeric"
                     placeholder="Phone"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     onInput={numbersOnly}
-                    className="flex-1 bg-transparent text-sm outline-none placeholder:text-black/35"
+                    className="flex-1 bg-transparent text-sm outline-none placeholder:text-black/60"
                   />
                 </div>
+                {errors.phone && (
+                  <p
+                    id="contact-phone-error"
+                    className="mt-1 text-sm text-red-800"
+                  >
+                    {errors.phone}
+                  </p>
+                )}
               </div>
             </div>
 
             {/* Address */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-black">
-                Address
+              <label
+                htmlFor="contact-address"
+                className="mb-2 block text-sm font-medium text-black"
+              >
+                Address{' '}
+                <span className="font-normal text-black/60">(optional)</span>
               </label>
               <input
+                id="contact-address"
+                name="address"
                 type="text"
+                autoComplete="street-address"
+                placeholder="Site address or area"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 className={boxInput}
               />
             </div>
 
-            {/* Single choice + Budget */}
+            {/* Project type + Budget */}
             <div className="grid grid-cols-1 gap-10 sm:grid-cols-2">
-              <div>
-                <label className="mb-3 block text-sm font-medium text-black">
-                  Single choice
-                </label>
+              <fieldset>
+                <legend className="mb-3 block text-sm font-medium text-black">
+                  Project type
+                </legend>
                 <div className="space-y-3">
                   {(['Residential', 'Commercial'] as const).map((type) => (
                     <label
@@ -370,13 +478,20 @@ export default function ContactForm() {
                     </label>
                   ))}
                 </div>
-              </div>
+              </fieldset>
 
               <div>
-                <label className="mb-2 block text-sm font-medium text-black">
-                  Budget
+                <label
+                  htmlFor="contact-budget"
+                  className="mb-2 block text-sm font-medium text-black"
+                >
+                  Budget in rupees{' '}
+                  <span className="font-normal text-black/60">(optional)</span>
                 </label>
                 <input
+                  id="contact-budget"
+                  name="budget"
+                  autoComplete="off"
                   type="text"
                   inputMode="numeric"
                   placeholder="e.g. 500000"
@@ -388,8 +503,17 @@ export default function ContactForm() {
               </div>
             </div>
 
+            <p className="text-center text-xs text-black/60">
+              By submitting you agree that we may call you about this request.
+              See our{' '}
+              <a className="underline" href="/privacy-policy">
+                Privacy Policy
+              </a>
+              .
+            </p>
+
             {/* Submit */}
-            <div className="flex justify-center pt-8">
+            <div className="flex justify-center pt-2">
               <button
                 type="submit"
                 disabled={loading}

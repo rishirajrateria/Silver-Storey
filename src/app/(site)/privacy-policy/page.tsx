@@ -54,7 +54,7 @@ export default async function PrivacyPolicyPage() {
         </PageHero>
 
         <section className="mx-auto max-w-4xl px-6 pb-20">
-          <p className="mb-8 text-sm text-black/50">
+          <p className="mb-8 text-sm text-black/60">
             Effective from{' '}
             <time dateTime={EFFECTIVE_DATE}>{EFFECTIVE_DATE}</time>. If we
             change how we handle your data, we update this page and this date.

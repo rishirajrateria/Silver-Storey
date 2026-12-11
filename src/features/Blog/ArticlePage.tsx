@@ -3,7 +3,11 @@ import Link from 'next/link';
 import type { Article } from '@/lib/blog/types';
 import { CATEGORY_BY_SLUG, categoryPath } from '@/lib/blog/categories';
 import { articlePath, articleReadMinutes, relatedArticles } from '@/lib/blog';
-import { citiesForArticle, servicesForArticle } from '@/lib/related';
+import {
+  citiesForArticle,
+  neighbourhoodsForArticle,
+  servicesForArticle,
+} from '@/lib/related';
 import PageShell from '@/components/seo/PageShell';
 import Breadcrumbs, { type Crumb } from '@/components/seo/Breadcrumbs';
 import FAQSection from '@/components/seo/FAQSection';
@@ -38,6 +42,7 @@ export default function ArticlePage({
   const related = relatedArticles(article, 3);
   const services = servicesForArticle(article);
   const cities = citiesForArticle(article);
+  const neighbourhoods = neighbourhoodsForArticle(article);
   const toc = article.sections
     .filter((s) => s.heading && (s.level ?? 2) === 2)
     .map((s) => ({ id: slugify(s.heading!), text: s.heading! }));
@@ -239,7 +244,11 @@ export default function ArticlePage({
         <FAQSection faqs={article.faqs} title="Frequently asked questions" />
       )}
 
-      <ArticleCrossLinks services={services} cities={cities} />
+      <ArticleCrossLinks
+        services={services}
+        cities={cities}
+        neighbourhoods={neighbourhoods}
+      />
 
       {related.length > 0 && (
         <section

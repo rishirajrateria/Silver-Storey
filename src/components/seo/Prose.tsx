@@ -60,7 +60,7 @@ export function StatsRow() {
       <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {stats.map((s) => (
           <div key={s.label} className="glass-panel rounded-xl px-5 py-5">
-            <dt className="order-2 text-xs tracking-wide text-black/50 uppercase">
+            <dt className="order-2 text-xs tracking-wide text-black/60 uppercase">
               {s.label}
             </dt>
             <dd className="order-1 text-2xl font-bold text-black sm:text-3xl">
