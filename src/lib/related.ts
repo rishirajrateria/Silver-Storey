@@ -18,6 +18,16 @@ import { neighbourhoodsByZone } from '@/lib/locations/neighbourhoods/content';
 
 const norm = (s: string) => s.toLowerCase();
 
+/**
+ * Whole-word match. Town names are short ("Suri", "Adra", "Bally"), and a
+ * plain substring test finds them inside "measuring", "quadrant" and
+ * "Ballygunge".
+ */
+function hasTerm(text: string, term: string): boolean {
+  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`).test(text);
+}
+
 /** Blog category that speaks to each service category. */
 const CATEGORY_FOR_SERVICE: Record<ServiceData['category'], string[]> = {
   package: ['cost-guides', 'planning-process'],
@@ -67,7 +77,7 @@ export function articlesForCity(city: CityData, limit = 3): Article[] {
   const terms = cityTerms(city);
   return ARTICLES.filter((a) => {
     const text = articleTerms(a).join(' ');
-    return terms.some((t) => text.includes(t));
+    return terms.some((t) => hasTerm(text, t));
   })
     .sort((a, b) => a.title.localeCompare(b.title))
     .slice(0, limit);
@@ -95,11 +105,11 @@ export function neighbourhoodsForArticle(
   const text = articleTerms(a).join(' ');
   const named = NEIGHBOURHOODS.filter((n) => {
     const name = norm(n.name.replace(/\s*\(.*\)\s*$/, ''));
-    return text.includes(name);
+    return hasTerm(text, name);
   });
   const isKolkataGuide =
     a.category === 'city-guides' &&
-    cityTerms(CITY_BY_SLUG['kolkata']).some((t) => text.includes(t));
+    cityTerms(CITY_BY_SLUG['kolkata']).some((t) => hasTerm(text, t));
   const picked = [...named];
   if (isKolkataGuide)
     for (const n of leadNeighbourhoods(limit))
@@ -129,7 +139,7 @@ export function servicesForArticle(a: Article, limit = 4): ServiceData[] {
 /** Cities an article names — its natural local landing pages. */
 export function citiesForArticle(a: Article, limit = 4): CityData[] {
   const text = articleTerms(a).join(' ');
-  return CITIES.filter((c) => cityTerms(c).some((t) => text.includes(t)))
+  return CITIES.filter((c) => cityTerms(c).some((t) => hasTerm(text, t)))
     .sort((x, y) => x.tier - y.tier || x.name.localeCompare(y.name))
     .slice(0, limit);
 }

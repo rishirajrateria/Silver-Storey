@@ -206,49 +206,46 @@ that is how you override a built-in article.
 
 ## Environment variables reference
 
-| Variable                                  | Required    | Purpose                                                                                                             |
-| ----------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------- |
-| `DATABASE_URL`                            | yes         | Postgres connection string. A production build fails if it is missing or the migrations fail                        |
-| `DIRECT_DATABASE_URL`                     | no          | Non-pooled connection, used by migrations                                                                           |
-| `ADMIN_EMAIL`                             | yes         | The login email                                                                                                     |
-| `ADMIN_PASSWORD_HASH`                     | yes         | bcrypt hash from `scripts/hash-password.mjs`                                                                        |
-| `ADMIN_SESSION_SECRET`                    | yes         | Random string, 32+ characters, signs session cookies                                                                |
-| `BLOB_READ_WRITE_TOKEN`                   | on Vercel   | Vercel Blob storage for uploads                                                                                     |
-| `NEXT_PUBLIC_SITE_URL`                    | yes (prod)  | Exact public origin, e.g. `https://www.example.com`. A Vercel production build fails if it is unset                 |
-| `REVALIDATE_SECRET`                       | no          | Lets scripts call `/api/revalidate?secret=…`                                                                        |
-| `SMTP_USER` / `SMTP_PASS`                 | yes         | Gmail address and a Gmail **app password**. Without them leads are still saved but nobody is emailed (see below)    |
-| `CONTACT_TO_EMAIL`                        | recommended | Where enquiry emails go (defaults to care@silverstorey.com)                                                         |
-| `NEXT_PUBLIC_SOCIAL_INSTAGRAM` etc.       | recommended | Social profile URLs (`_FACEBOOK`, `_LINKEDIN`, `_YOUTUBE`, `_PINTEREST`). Icons only render for networks with a URL |
-| `NEXT_PUBLIC_GOOGLE_BUSINESS_URL`         | recommended | Your Google Business Profile link. Shown on the contact, reviews and Kolkata pages and emitted as `sameAs`          |
-| `NEXT_PUBLIC_GSTIN` / `_CIN` / `_UDYAM`   | no          | Statutory identifiers. Shown on the About page and in Organization schema only when set                             |
-| `NEXT_PUBLIC_INDEXED_SERVICE_CITY_STATES` | no          | Comma-separated state slugs whose service × city pages are indexable (default `west-bengal`); see below             |
-| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`    | recommended | Search Console verification token (also `_BING_VERIFICATION`, `_YANDEX_VERIFICATION`)                               |
+| Variable                                | Required    | Purpose                                                                                                             |
+| --------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`                          | yes         | Postgres connection string. A production build fails if it is missing or the migrations fail                        |
+| `DIRECT_DATABASE_URL`                   | no          | Non-pooled connection, used by migrations                                                                           |
+| `ADMIN_EMAIL`                           | yes         | The login email                                                                                                     |
+| `ADMIN_PASSWORD_HASH`                   | yes         | bcrypt hash from `scripts/hash-password.mjs`                                                                        |
+| `ADMIN_SESSION_SECRET`                  | yes         | Random string, 32+ characters, signs session cookies                                                                |
+| `BLOB_READ_WRITE_TOKEN`                 | on Vercel   | Vercel Blob storage for uploads                                                                                     |
+| `NEXT_PUBLIC_SITE_URL`                  | yes (prod)  | Exact public origin, e.g. `https://www.example.com`. A Vercel production build fails if it is unset                 |
+| `REVALIDATE_SECRET`                     | no          | Lets scripts call `/api/revalidate?secret=…`                                                                        |
+| `SMTP_USER` / `SMTP_PASS`               | yes         | Gmail address and a Gmail **app password**. Without them leads are still saved but nobody is emailed (see below)    |
+| `CONTACT_TO_EMAIL`                      | recommended | Where enquiry emails go (defaults to care@silverstorey.com)                                                         |
+| `NEXT_PUBLIC_SOCIAL_INSTAGRAM` etc.     | recommended | Social profile URLs (`_FACEBOOK`, `_LINKEDIN`, `_YOUTUBE`, `_PINTEREST`). Icons only render for networks with a URL |
+| `NEXT_PUBLIC_GOOGLE_BUSINESS_URL`       | recommended | Your Google Business Profile link. Shown on the contact, reviews and Kolkata pages and emitted as `sameAs`          |
+| `NEXT_PUBLIC_GSTIN` / `_CIN` / `_UDYAM` | no          | Statutory identifiers. Shown on the About page and in Organization schema only when set                             |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`  | recommended | Search Console verification token (also `_BING_VERIFICATION`, `_YANDEX_VERIFICATION`)                               |
 
 ## Search indexing policy
 
-The site generates a page for every service in every tier-1/2 city — about
-950 of them — that share most of their text. Google treats that scale of
-near-duplicate, location-swapped content as "doorway pages" and the penalty
-lands on the whole domain. So those pages stay live and useful, but only the
-ones in states where the studio has real presence are submitted for indexing;
-the rest are `noindex, follow`. The 159 city pages and 36 state hubs stay
-indexed (except state hubs with no city beneath them, and room galleries with
-no photographs yet).
+The site covers Kolkata and the rest of West Bengal only, and every location
+page carries its own written content, so every one of them is indexable and
+listed in the sitemaps, `llms.txt` and `llms-full.txt`: the West Bengal hub,
+the Kolkata page and its neighbourhood pages, the city and town pages, the
+district pages and the 21 Kolkata service pages
+(`/services/<service>/kolkata`). There is no environment switch for this any
+more; the old `NEXT_PUBLIC_INDEXED_SERVICE_CITY_STATES` variable is ignored.
+Only empty pages are kept out of the index: a room gallery with no
+photographs yet.
 
-Neighbourhood pages (`/interior-designers/west-bengal/kolkata/<area>`) and
-West Bengal district pages (`/interior-designers/west-bengal/districts/<slug>`)
-follow the same policy. Each carries its own written content (housing, access,
-style, FAQs), lives in `src/lib/locations/neighbourhoods/data` or
-`src/lib/locations/districts/data`, and is listed in `sitemap/1.xml`,
-`llms.txt` and `llms-full.txt` only while its state is in the indexed set; the
-tests in `src/__tests__/neighbourhood-pages.test.ts` and
-`district-pages.test.ts` fail if an entry is missing, too thin, or reads like
-another entry. Never add a place by swapping a name into existing text, and
-never add projects or testimonials that are not real.
+Content lives in `src/lib/locations/neighbourhoods/data`,
+`src/lib/locations/towns/data`, `src/lib/locations/districts/data`,
+`src/lib/locations/cities/profiles` and `src/lib/services/kolkata/data`. The
+tests in `src/__tests__` (neighbourhood, town, district, profile and Kolkata
+service tests) fail if an entry is missing, too thin, uses a banned claim or
+reads like another entry. Never add a place by swapping a name into existing
+text, and never add projects, clients, prices per place or testimonials that
+are not real.
 
-To index more states as projects are delivered there, set
-`NEXT_PUBLIC_INDEXED_SERVICE_CITY_STATES=west-bengal,maharashtra,karnataka`
-and redeploy — the pages, sitemaps and robots directives follow it.
+Old URLs for states, cities and service pages outside West Bengal and Kolkata
+redirect permanently (see `redirects()` in `next.config.ts`).
 
 ## Facts every page relies on
 
