@@ -6,22 +6,13 @@ import {
   neighbourhoodPath,
 } from '@/lib/locations/neighbourhoods';
 import type { NeighbourhoodData } from '@/lib/locations/neighbourhoods';
-import { SOUTH_1_NEIGHBOURHOODS } from '@/lib/locations/neighbourhoods/data/south-1';
-import { SOUTH_2_NEIGHBOURHOODS } from '@/lib/locations/neighbourhoods/data/south-2';
-import { SOUTH_EAST_NEIGHBOURHOODS } from '@/lib/locations/neighbourhoods/data/south-east';
-import { CENTRAL_NEIGHBOURHOODS } from '@/lib/locations/neighbourhoods/data/central';
-import { SALT_LAKE_NEW_TOWN_NEIGHBOURHOODS } from '@/lib/locations/neighbourhoods/data/salt-lake-new-town';
-import { NORTH_NEIGHBOURHOODS } from '@/lib/locations/neighbourhoods/data/north';
 import {
   neighbourhoodsByZone,
   nearbyNeighbourhoods,
   neighbourhoodMetaDescription,
   neighbourhoodMetaTitle,
 } from '@/lib/locations/neighbourhoods/content';
-import {
-  isNeighbourhoodIndexable,
-  isDistrictIndexable,
-} from '@/lib/seo/indexing';
+import { isGalleryCategoryIndexable, isHubIndexable } from '@/lib/seo/indexing';
 import { fitDescription, fitTitle } from '@/lib/seo/metadata';
 import { placeNode, neighbourhoodArea, districtArea } from '@/lib/seo/schema';
 import { CITY_BY_SLUG, STATE_BY_SLUG } from '@/lib/locations';
@@ -31,15 +22,9 @@ import {
   wordCount,
   worstOverlap,
 } from './helpers/content-checks';
+import { neighbourhoodBatches } from './helpers/batches';
 
-const BATCHES: Record<string, NeighbourhoodData[]> = {
-  'south-1': SOUTH_1_NEIGHBOURHOODS,
-  'south-2': SOUTH_2_NEIGHBOURHOODS,
-  'south-east': SOUTH_EAST_NEIGHBOURHOODS,
-  central: CENTRAL_NEIGHBOURHOODS,
-  'salt-lake-new-town': SALT_LAKE_NEW_TOWN_NEIGHBOURHOODS,
-  north: NORTH_NEIGHBOURHOODS,
-};
+const BATCHES = neighbourhoodBatches<NeighbourhoodData>();
 
 const PLAN_SLUGS = new Set(NEIGHBOURHOOD_PLAN.map((p) => p.slug));
 
@@ -57,6 +42,11 @@ function uniqueText(n: NeighbourhoodData): string {
 }
 
 describe('neighbourhood plan coverage', () => {
+  it('plan covers every neighbourhood data file and nothing else', () => {
+    const planned = new Set(NEIGHBOURHOOD_PLAN.map((p) => p.batch));
+    expect([...planned].sort()).toEqual(Object.keys(BATCHES).sort());
+  });
+
   it('plan slugs are unique and every batch is a known file', () => {
     expect(PLAN_SLUGS.size).toBe(NEIGHBOURHOOD_PLAN.length);
     for (const p of NEIGHBOURHOOD_PLAN)
@@ -197,7 +187,7 @@ describe('neighbourhood page helpers', () => {
   });
 
   it('only resolve a neighbourhood under its own city', () => {
-    expect(getNeighbourhood('mumbai', 'ballygunge')).toBeUndefined();
+    expect(getNeighbourhood('howrah', 'ballygunge')).toBeUndefined();
     expect(getNeighbourhood('kolkata', 'no-such-area')).toBeUndefined();
   });
 
@@ -226,14 +216,14 @@ describe('neighbourhood page helpers', () => {
     ];
     expect(zones).toEqual(order.filter((z) => zones.includes(z as never)));
     for (const g of groups) expect(g.items.length).toBeGreaterThan(0);
-    expect(neighbourhoodsByZone('mumbai')).toEqual([]);
+    expect(neighbourhoodsByZone('howrah')).toEqual([]);
     expect(nearbyNeighbourhoods(sample)).toEqual([]);
   });
 
-  it('are indexable only while West Bengal is an indexed state', () => {
-    expect(isNeighbourhoodIndexable({ city: 'kolkata' })).toBe(true);
-    expect(isDistrictIndexable()).toBe(true);
-    expect(isDistrictIndexable('maharashtra')).toBe(false);
+  it('keeps only empty pages out of the index', () => {
+    expect(isHubIndexable(3)).toBe(true);
+    expect(isHubIndexable(0)).toBe(false);
+    expect(isGalleryCategoryIndexable(0)).toBe(false);
   });
 
   it('emit a Place contained in the City for areaServed', () => {
