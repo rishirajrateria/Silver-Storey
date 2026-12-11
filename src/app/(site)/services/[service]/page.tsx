@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import PageShell from '@/components/seo/PageShell';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import FAQSection from '@/components/seo/FAQSection';
 import CTASection from '@/components/seo/CTASection';
 import LinkGrid from '@/components/seo/LinkGrid';
-import { PageHero, Prose, StatsRow, FeatureList } from '@/components/seo/Prose';
+import { PageHero, Prose, FeatureList } from '@/components/seo/Prose';
 import JsonLd from '@/lib/seo/JsonLd';
 import { buildMetadata } from '@/lib/seo/metadata';
 import {
@@ -24,9 +25,9 @@ import {
   SERVICES,
   getService,
   servicePath,
-  serviceCityPath,
+  serviceKolkataPath,
 } from '@/lib/services';
-import { SERVICE_CITIES, TIER1_CITIES, cityPath } from '@/lib/locations';
+import { cityPath, CITY_BY_SLUG } from '@/lib/locations';
 import { formatINR, lowerName } from '@/lib/locations/content';
 
 export const revalidate = 3600;
@@ -105,7 +106,43 @@ export default async function ServicePage({ params }: Props) {
       >
         <Breadcrumbs items={crumbs} />
       </PageHero>
-      <StatsRow />
+      <section
+        id="kolkata"
+        className="mx-auto max-w-4xl px-6 py-6"
+        aria-labelledby="kolkata-title"
+      >
+        <div className="glass-panel rounded-xl p-6 sm:p-8">
+          <h2
+            id="kolkata-title"
+            className="mb-2 text-xl font-bold tracking-tight text-black sm:text-2xl"
+          >
+            {s.shortName} in Kolkata
+          </h2>
+          <p className="mb-4 text-sm text-black/65 sm:text-base">
+            Our head office and workshop are in Tangra, Kolkata. The Kolkata
+            page for this service covers the briefs, specification and questions
+            that are particular to Kolkata homes and offices.
+          </p>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-black">
+            <li>
+              <Link
+                href={serviceKolkataPath(s)}
+                className="underline underline-offset-2"
+              >
+                {s.shortName} in Kolkata
+              </Link>
+            </li>
+            <li>
+              <Link
+                href={cityPath(CITY_BY_SLUG['kolkata'])}
+                className="underline underline-offset-2"
+              >
+                Interior designers in Kolkata
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </section>
 
       <section className="mx-auto max-w-4xl px-6 py-10">
         <Prose>
@@ -186,29 +223,6 @@ export default async function ServicePage({ params }: Props) {
           items={guides.map((a) => ({
             name: a.title,
             path: articlePath(a.slug),
-          }))}
-        />
-      )}
-
-      {s.cityPages ? (
-        <LinkGrid
-          id="cities"
-          title={`${s.shortName} by city`}
-          description="City-specific pricing, materials guidance and neighbourhoods served."
-          columns={4}
-          items={SERVICE_CITIES.map((c) => ({
-            name: `${s.shortName} in ${c.name}`,
-            path: serviceCityPath(s, c.slug),
-          }))}
-        />
-      ) : (
-        <LinkGrid
-          id="cities"
-          title="Interior designers by city"
-          columns={4}
-          items={TIER1_CITIES.map((c) => ({
-            name: `Interior Designers in ${c.name}`,
-            path: cityPath(c),
           }))}
         />
       )}

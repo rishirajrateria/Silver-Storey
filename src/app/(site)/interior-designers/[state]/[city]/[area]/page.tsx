@@ -12,7 +12,6 @@ import ProcessSection from '@/components/seo/ProcessSection';
 import { PageHero, FeatureList } from '@/components/seo/Prose';
 import JsonLd from '@/lib/seo/JsonLd';
 import { buildMetadata } from '@/lib/seo/metadata';
-import { isNeighbourhoodIndexable } from '@/lib/seo/indexing';
 import {
   breadcrumbSchema,
   faqSchema,
@@ -36,7 +35,7 @@ import {
   neighbourhoodPricingNote,
   neighbourhoodTitle,
 } from '@/lib/locations/neighbourhoods/content';
-import { SERVICES_WITH_CITY_PAGES, serviceCityPath } from '@/lib/services';
+import { SERVICES, serviceKolkataPath } from '@/lib/services';
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -70,7 +69,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: neighbourhoodMetaTitle(hit.n),
     description: neighbourhoodMetaDescription(hit.n),
     path: neighbourhoodPath(hit.n),
-    noIndex: !isNeighbourhoodIndexable(hit.n),
   });
 }
 
@@ -87,8 +85,7 @@ export default async function NeighbourhoodPage({ params }: Props) {
 
   const crumbs = [
     { name: 'Home', path: '/' },
-    { name: 'Interior Designers in India', path: '/interior-designers' },
-    { name: state.name, path: statePath(state) },
+    { name: `Interior Designers in ${state.name}`, path: statePath(state) },
     { name: city.name, path: cityPath(city) },
     { name: n.name, path },
   ];
@@ -199,8 +196,8 @@ export default async function NeighbourhoodPage({ params }: Props) {
 
       <PricingTable
         title={`What a project costs in ${n.name}`}
-        rows={cityPricing(city)}
-        note={neighbourhoodPricingNote(n, city)}
+        rows={cityPricing()}
+        note={neighbourhoodPricingNote(n)}
       />
 
       <ProcessSection title={`How a ${n.name} project runs`} />
@@ -210,9 +207,9 @@ export default async function NeighbourhoodPage({ params }: Props) {
         title={`Interior design services in ${city.name}`}
         description={`Each of these has its own ${city.name} page with starting prices and what is included.`}
         columns={3}
-        items={SERVICES_WITH_CITY_PAGES.map((svc) => ({
+        items={SERVICES.map((svc) => ({
           name: `${svc.shortName} in ${city.name}`,
-          path: serviceCityPath(svc, city.slug),
+          path: serviceKolkataPath(svc),
         }))}
       />
 

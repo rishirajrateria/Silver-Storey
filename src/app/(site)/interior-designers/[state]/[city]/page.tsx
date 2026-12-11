@@ -6,8 +6,11 @@ import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import FAQSection from '@/components/seo/FAQSection';
 import CTASection from '@/components/seo/CTASection';
 import LinkGrid from '@/components/seo/LinkGrid';
+import PillLinks from '@/components/seo/PillLinks';
 import PricingTable from '@/components/seo/PricingTable';
-import { PageHero, Prose, StatsRow, FeatureList } from '@/components/seo/Prose';
+import ContentSection from '@/components/seo/ContentSection';
+import ProcessSection from '@/components/seo/ProcessSection';
+import { PageHero, FeatureList } from '@/components/seo/Prose';
 import JsonLd from '@/lib/seo/JsonLd';
 import { buildMetadata } from '@/lib/seo/metadata';
 import {
@@ -28,31 +31,27 @@ import { articlesForCity } from '@/lib/related';
 import { articlePath } from '@/lib/blog';
 import {
   CITIES,
-  getState,
   getCityInState,
   cityPath,
   statePath,
   nearbyCities,
-  citiesInState,
 } from '@/lib/locations';
 import {
   HQ_CITY_SLUG,
-  cityFaqs,
-  cityIntro,
+  cityHeroSubtitle,
   cityMetaDescription,
   cityMetaTitle,
   cityPricing,
   cityPricingNote,
   cityTitle,
-  cityWhySection,
   openingHoursLabel,
-  serviceModelFor,
   studioMapUrl,
 } from '@/lib/locations/content';
-import { SERVICES, servicePath, serviceCityPath } from '@/lib/services';
+import { cityAreaServed } from '@/lib/locations/schema';
+import { getDistrictByName, districtPath } from '@/lib/locations/districts';
+import { SERVICES, servicePath, serviceKolkataPath } from '@/lib/services';
 import { neighbourhoodPath } from '@/lib/locations/neighbourhoods';
 import { neighbourhoodsByZone } from '@/lib/locations/neighbourhoods/content';
-import ProcessSection from '@/components/seo/ProcessSection';
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -80,30 +79,36 @@ export default async function CityPage({ params }: Props) {
   const match = getCityInState(s, c);
   if (!match) notFound();
   const { state, city } = match;
+  const profile = city.profile;
 
   const projectPages = await getProjectPageLinks();
   const path = cityPath(city);
   const isHQ = city.slug === HQ_CITY_SLUG;
-  const intro = cityIntro(city, state);
-  const faqs = cityFaqs(city, state);
-  const pricing = cityPricing(city);
-  const why = cityWhySection(city);
   const nearby = nearbyCities(city, 6);
-  const others = citiesInState(city.state)
-    .filter(
-      (x) => x.slug !== city.slug && !nearby.some((n) => n.slug === x.slug),
-    )
-    .slice(0, 8);
   const guides = articlesForCity(city);
-  const zones = neighbourhoodsByZone(city.slug);
-  const hasServiceCityPages = city.tier <= 2;
+  const zones = isHQ ? neighbourhoodsByZone(city.slug) : [];
+  const district = city.district ? getDistrictByName(city.district) : undefined;
+  const faqs = profile?.faqs ?? [];
+  const subtitle = cityHeroSubtitle(city);
 
   const crumbs = [
     { name: 'Home', path: '/' },
-    { name: 'Interior Designers in India', path: '/interior-designers' },
-    { name: state.name, path: statePath(state) },
+    {
+      name: `Interior Designers in ${state.name}`,
+      path: statePath(state),
+    },
+    ...(district
+      ? [{ name: `${district.name} district`, path: districtPath(district) }]
+      : []),
     { name: city.name, path },
   ];
+
+  const service = serviceSchema({
+    name: `Interior Design Services in ${city.name}`,
+    description: subtitle,
+    path,
+    areaServed: [],
+  });
 
   const jsonLd = graph(
     webPageSchema({
@@ -117,19 +122,11 @@ export default async function CityPage({ params }: Props) {
       localBusinessSchema({
         areaServed: [
           cityArea(city, state),
-          ...nearby.map((n) => cityArea(n, getState(n.state))),
+          ...nearby.map((n) => cityArea(n, state)),
           { type: 'State', name: state.name },
         ],
       }),
-    serviceSchema({
-      name: `Interior Design Services in ${city.name}`,
-      description: intro[0],
-      path,
-      areaServed: [
-        cityArea(city, state),
-        ...nearby.slice(0, 3).map((n) => cityArea(n, getState(n.state))),
-      ],
-    }),
+    { ...service, areaServed: [cityAreaServed(city, state)] },
     howToSchema({
       name: `How to get your ${city.name} home designed by Silver Storey`,
       description:
@@ -147,7 +144,7 @@ export default async function CityPage({ params }: Props) {
           })),
         ),
       }),
-    faqSchema(faqs),
+    faqs.length > 0 && faqSchema(faqs),
   );
 
   return (
@@ -156,40 +153,80 @@ export default async function CityPage({ params }: Props) {
       <PageHero
         eyebrow={`Interior designers · ${state.name}${city.district && city.district !== city.name ? ` · ${city.district} district` : ''}`}
         title={cityTitle(city)}
-        subtitle={intro[0]}
+        subtitle={subtitle}
       >
         <Breadcrumbs items={crumbs} />
       </PageHero>
 
-      <StatsRow />
-
-      <section className="mx-auto max-w-4xl px-6 py-10">
-        <Prose>
-          <h2>Home interior design in {city.name}</h2>
-          <p>{intro[1]}</p>
-          <p>{intro[2]}</p>
-          <p>{intro[3]}</p>
-        </Prose>
-      </section>
-
-      {/* The quotable service-model sentence, in the same words on every page. */}
-      <section
-        id="how-we-work"
-        className="mx-auto max-w-4xl px-6 py-10"
-        aria-labelledby="how-we-work-title"
-      >
-        <div className="glass-panel rounded-xl p-6 sm:p-8">
-          <h2
-            id="how-we-work-title"
-            className="mb-3 text-2xl font-bold tracking-tight text-black sm:text-3xl"
-          >
-            How we work in {city.name}
-          </h2>
-          <p className="text-sm leading-relaxed text-black/70 sm:text-base">
-            {serviceModelFor(city.state)}
+      {/* Localities: Kolkata links to every neighbourhood page, by zone. */}
+      {isHQ && zones.length > 0 ? (
+        <ContentSection
+          id="neighbourhoods"
+          title={`Kolkata neighbourhoods we take up`}
+          width="max-w-6xl"
+        >
+          <p>
+            Each neighbourhood has its own page covering the homes found there,
+            access and planning notes, and the questions residents ask.
           </p>
-        </div>
-      </section>
+          <div className="space-y-6">
+            {zones.map((g) => (
+              <div key={g.zone}>
+                <h3 className="mb-3 text-lg font-bold text-black">{g.zone}</h3>
+                <PillLinks
+                  label={g.zone}
+                  items={g.items.map((n) => ({
+                    name: n.name,
+                    path: neighbourhoodPath(n),
+                  }))}
+                />
+              </div>
+            ))}
+          </div>
+        </ContentSection>
+      ) : (
+        profile && (
+          <ContentSection
+            id="localities"
+            title={`Areas of ${city.name} we take up`}
+          >
+            <p>
+              We take up projects in {city.name}, including these parts of the
+              town:
+            </p>
+            <PillLinks
+              label={`Localities in ${city.name}`}
+              items={profile.localities.map((name) => ({ name }))}
+            />
+          </ContentSection>
+        )
+      )}
+
+      {profile && (
+        <>
+          <ContentSection id="housing" title={`Homes in ${city.name}`}>
+            <p>{profile.housing}</p>
+          </ContentSection>
+
+          <ContentSection
+            id="conditions"
+            title={`What we specify in ${city.name}`}
+          >
+            <p>{profile.conditions}</p>
+          </ContentSection>
+
+          <ContentSection
+            id="how-we-work"
+            title={
+              isHQ
+                ? 'How projects run from Tangra'
+                : `How we work in ${city.name}`
+            }
+          >
+            <p>{profile.logistics}</p>
+          </ContentSection>
+        </>
+      )}
 
       {isHQ && (
         <section
@@ -204,7 +241,7 @@ export default async function CityPage({ params }: Props) {
             Our Kolkata studio
           </h2>
           <p className="mb-8 max-w-2xl text-sm text-black/55 sm:text-base">
-            Head office, design studio and manufacturing workshop — visit by
+            Head office, design studio and manufacturing workshop. Visit by
             appointment to see finishes, hardware and sample units in person.
           </p>
           <div className="glass-panel grid gap-8 rounded-xl p-6 sm:p-8 md:grid-cols-2">
@@ -304,7 +341,52 @@ export default async function CityPage({ params }: Props) {
         </section>
       )}
 
-      {/* Services in this city */}
+      {profile && (
+        <>
+          <ContentSection id="briefs" title={`Typical briefs in ${city.name}`}>
+            <FeatureList
+              title="What homeowners here commonly ask us for"
+              columns={1}
+              items={profile.briefs}
+            />
+          </ContentSection>
+
+          <ContentSection
+            id="style"
+            title={`Design style that suits ${city.name}`}
+          >
+            <p>{profile.style}</p>
+          </ContentSection>
+
+          {profile.landmarks.length > 0 && (
+            <ContentSection
+              id="landmarks"
+              title={`Landmarks in and around ${city.name}`}
+            >
+              <p>
+                Useful reference points when you tell us where your home is or
+                when we plan a site visit:
+              </p>
+              <PillLinks
+                label={`Landmarks in ${city.name}`}
+                items={profile.landmarks.map((name) => ({ name }))}
+              />
+            </ContentSection>
+          )}
+        </>
+      )}
+
+      <PricingTable
+        title={
+          isHQ
+            ? 'Interior design cost in Kolkata'
+            : `Interior design cost for ${city.name} homes`
+        }
+        rows={cityPricing()}
+        note={cityPricingNote(city)}
+      />
+
+      {/* Services: Kolkata has its own page for each; elsewhere the general service page. */}
       <section
         id="services"
         className="mx-auto max-w-6xl px-6 py-14 sm:py-20"
@@ -314,172 +396,49 @@ export default async function CityPage({ params }: Props) {
           id="svc-title"
           className="mb-3 text-2xl font-bold tracking-tight text-black sm:text-3xl"
         >
-          Interior design services in {city.name}
+          Interior design services{isHQ ? ' in Kolkata' : ` for ${city.name}`}
         </h2>
         <p className="mb-8 max-w-2xl text-sm text-black/55 sm:text-base">
-          Room-wise, BHK-wise and complete home packages, plus commercial
-          interiors — all with complimentary 3D design.
+          {isHQ
+            ? 'Each service has a Kolkata page with the briefs, specification and questions that are particular to Kolkata homes and offices.'
+            : 'Room-wise, BHK-wise and complete home packages, plus commercial interiors, all with free 3D design.'}
         </p>
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map((svc) => {
-            const href =
-              hasServiceCityPages && svc.cityPages
-                ? serviceCityPath(svc, city.slug)
-                : servicePath(svc);
-            const label =
-              hasServiceCityPages && svc.cityPages
-                ? `${svc.shortName} in ${city.name}`
-                : svc.name;
-            return (
-              <li key={svc.slug}>
-                <Link
-                  href={href}
-                  className="glass-panel glass-lift flex h-full flex-col rounded-xl px-5 py-4"
-                >
-                  <span className="text-sm font-semibold text-black">
-                    {label}
-                  </span>
-                  <span className="mt-1 line-clamp-2 text-xs text-black/50">
-                    {svc.description}
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
+          {SERVICES.map((svc) => (
+            <li key={svc.slug}>
+              <Link
+                href={isHQ ? serviceKolkataPath(svc) : servicePath(svc)}
+                className="glass-panel glass-lift flex h-full flex-col rounded-xl px-5 py-4"
+              >
+                <span className="text-sm font-semibold text-black">
+                  {isHQ ? `${svc.shortName} in Kolkata` : svc.name}
+                </span>
+                <span className="mt-1 line-clamp-2 text-xs text-black/50">
+                  {svc.description}
+                </span>
+              </Link>
+            </li>
+          ))}
         </ul>
       </section>
 
-      <PricingTable
-        title={`Interior design cost in ${city.name}`}
-        rows={pricing}
-        note={cityPricingNote(city)}
-      />
-
-      {/* Climate + housing */}
-      <section
-        className="mx-auto max-w-6xl px-6 py-14 sm:py-20"
-        aria-labelledby="why-title"
-      >
-        <h2
-          id="why-title"
-          className="mb-3 text-2xl font-bold tracking-tight text-black sm:text-3xl"
-        >
-          {why.climateTitle}
-        </h2>
-        <p className="mb-8 max-w-3xl text-sm text-black/60 sm:text-base">
-          {why.climateSummary}
-        </p>
-        <div className="glass-panel grid gap-8 rounded-xl p-6 sm:p-8 md:grid-cols-2">
-          <FeatureList
-            title={`What we specify in ${city.name}`}
-            columns={1}
-            items={why.materials}
-          />
-          <FeatureList title="What we avoid" columns={1} items={why.avoid} />
-        </div>
-
-        <h2 className="mt-14 mb-6 text-2xl font-bold tracking-tight text-black sm:text-3xl">
-          {why.housingTitle}
-        </h2>
-        <div className="grid gap-4 md:grid-cols-2">
-          {why.housing.map((h) => (
-            <div key={h.label} className="glass-panel rounded-xl p-6">
-              <h3 className="mb-2 text-lg font-bold text-black capitalize">
-                {h.label}
-              </h3>
-              <p className="text-sm text-black/65 sm:text-base">{h.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Localities: a page per neighbourhood where one has been written. */}
-      {zones.length > 0 && (
-        <section
-          id="neighbourhoods"
-          className="mx-auto max-w-6xl px-6 py-14 sm:py-20"
-          aria-labelledby="neighbourhoods-title"
-        >
-          <h2
-            id="neighbourhoods-title"
-            className="mb-3 text-2xl font-bold tracking-tight text-black sm:text-3xl"
-          >
-            Browse by neighbourhood
-          </h2>
-          <p className="mb-8 max-w-2xl text-sm text-black/55 sm:text-base">
-            Each {city.name} neighbourhood has its own page covering the homes
-            found there, access and planning notes, and the questions residents
-            ask.
-          </p>
-          <div className="space-y-8">
-            {zones.map((g) => (
-              <div key={g.zone}>
-                <h3 className="mb-3 text-lg font-bold text-black">{g.zone}</h3>
-                <ul className="flex flex-wrap gap-2">
-                  {g.items.map((n) => (
-                    <li key={n.slug}>
-                      <Link
-                        href={neighbourhoodPath(n)}
-                        className="inline-block rounded-full bg-black px-4 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-80 sm:text-sm"
-                      >
-                        {n.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-      {zones.length === 0 && (
-        <section
-          id="areas"
-          className="mx-auto max-w-6xl px-6 py-14 sm:py-20"
-          aria-labelledby="areas-title"
-        >
-          <h2
-            id="areas-title"
-            className="mb-3 text-2xl font-bold tracking-tight text-black sm:text-3xl"
-          >
-            Areas we serve in {city.name}
-          </h2>
-          <p className="mb-6 max-w-2xl text-sm text-black/55 sm:text-base">
-            We take up projects across these {city.name} neighbourhoods
-            {city.landmarks?.length
-              ? ` — from ${city.landmarks.slice(0, 2).join(' to ')} and everywhere in between`
-              : ''}
-            .
-          </p>
-          <ul className="flex flex-wrap gap-2">
-            {city.localities.map((l) => (
-              <li
-                key={l}
-                className="glass-panel inline-block rounded-full px-4 py-1.5 text-xs font-medium text-black/80 sm:text-sm"
-              >
-                {l}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {/* Process */}
       <ProcessSection
         title={`How to get your ${city.name} home designed by Silver Storey`}
       />
 
-      <FAQSection
-        faqs={faqs}
-        title={`Interior designers in ${city.name} — FAQs`}
-      />
-      <CTASection title={`Ready to design your ${city.name} home?`} />
+      {faqs.length > 0 && (
+        <FAQSection
+          faqs={faqs}
+          title={`Interior designers in ${city.name}: FAQs`}
+        />
+      )}
+      <CTASection title={`Planning a home in ${city.name}?`} />
 
       {guides.length > 0 && (
         <LinkGrid
           id="guides"
           title={`Guides for ${city.name}`}
-          description="Reading from our blog that speaks to this city — costs, materials and how to choose a designer."
+          description="Reading from our blog that speaks to this place: costs, materials and how to choose a designer."
           columns={3}
           items={guides.map((a) => ({
             name: a.title,
@@ -488,29 +447,34 @@ export default async function CityPage({ params }: Props) {
         />
       )}
 
-      <LinkGrid
-        id="nearby"
-        title={`Interior designers near ${city.name}`}
-        columns={3}
-        items={nearby.map((n) => ({
-          name: `Interior Designers in ${n.name}`,
-          path: cityPath(n),
-        }))}
-      />
-      {others.length > 0 && (
+      {nearby.length > 0 && (
         <LinkGrid
-          id="more-in-state"
-          title={`More cities in ${state.name}`}
-          columns={4}
-          items={others.map((n) => ({ name: n.name, path: cityPath(n) }))}
+          id="nearby"
+          title={`Interior designers near ${city.name}`}
+          columns={3}
+          items={nearby.map((n) => ({
+            name: `Interior Designers in ${n.name}`,
+            path: cityPath(n),
+          }))}
         />
       )}
-      <div className="mx-auto max-w-6xl px-6 pb-16 text-sm text-black/50">
+      <div className="mx-auto max-w-6xl space-x-2 px-6 pb-16 text-sm text-black/50">
+        {district && (
+          <>
+            <Link
+              href={districtPath(district)}
+              className="underline-offset-2 hover:underline"
+            >
+              More about {district.name} district
+            </Link>
+            <span aria-hidden>·</span>
+          </>
+        )}
         <Link
           href={statePath(state)}
           className="underline-offset-2 hover:underline"
         >
-          ← All interior designers in {state.name}
+          All interior designers in {state.name}
         </Link>
       </div>
     </PageShell>

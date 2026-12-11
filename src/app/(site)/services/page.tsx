@@ -5,7 +5,7 @@ import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import FAQSection from '@/components/seo/FAQSection';
 import CTASection from '@/components/seo/CTASection';
 import LinkGrid from '@/components/seo/LinkGrid';
-import { PageHero, Prose, StatsRow } from '@/components/seo/Prose';
+import { PageHero, Prose } from '@/components/seo/Prose';
 import JsonLd from '@/lib/seo/JsonLd';
 import { buildMetadata } from '@/lib/seo/metadata';
 import {
@@ -18,9 +18,13 @@ import {
 } from '@/lib/seo/schema';
 import { SITE } from '@/lib/seo/site';
 import { getProjectPageLinks } from '@/lib/db/content';
-import { SERVICES, SERVICE_CATEGORIES, servicePath } from '@/lib/services';
+import {
+  SERVICES,
+  SERVICE_CATEGORIES,
+  servicePath,
+  serviceKolkataPath,
+} from '@/lib/services';
 import { formatINR } from '@/lib/locations/content';
-import { TIER1_CITIES, cityPath } from '@/lib/locations';
 
 export const revalidate = 3600;
 
@@ -90,7 +94,6 @@ export default async function ServicesPage() {
       >
         <Breadcrumbs items={crumbs} />
       </PageHero>
-      <StatsRow />
 
       <section className="mx-auto max-w-4xl px-6 py-10">
         <Prose>
@@ -148,12 +151,13 @@ export default async function ServicesPage() {
       })}
 
       <LinkGrid
-        id="cities"
-        title="Interior design services by city"
-        columns={4}
-        items={TIER1_CITIES.map((c) => ({
-          name: `Interior Designers in ${c.name}`,
-          path: cityPath(c),
+        id="kolkata"
+        title="Every service in Kolkata"
+        description="Each service has a Kolkata page with the briefs, specification and questions that are particular to Kolkata homes and offices. Our head office and workshop are in Tangra."
+        columns={3}
+        items={SERVICES.map((s) => ({
+          name: `${s.shortName} in Kolkata`,
+          path: serviceKolkataPath(s),
         }))}
       />
 
