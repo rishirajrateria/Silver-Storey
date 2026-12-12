@@ -3,9 +3,16 @@ import {
   NEIGHBOURHOODS,
   neighbourhoodPath,
 } from '@/lib/locations/neighbourhoods';
+import { cityNameOf } from '@/lib/locations/neighbourhoods/content';
 import { DISTRICTS, districtPath } from '@/lib/locations/districts';
-import { SERVICES, servicePath, serviceKolkataPath } from '@/lib/services';
+import {
+  SERVICES,
+  servicePath,
+  serviceKolkataPath,
+  serviceSiliguriPath,
+} from '@/lib/services';
 import { KOLKATA_SERVICE_BY_SLUG } from '@/lib/services/kolkata';
+import { SILIGURI_SERVICE_BY_SLUG } from '@/lib/services/siliguri';
 import { getAllBlogItems, articlePath } from '@/lib/blog';
 import { getLookbooks, getProjectPageLinks } from '@/lib/db/content';
 
@@ -126,9 +133,9 @@ const STATIC_PAGES: {
     title: 'Interior designers in West Bengal',
     path: '/interior-designers/west-bengal',
     snippet:
-      'Kolkata, its neighbourhoods, and the towns and districts of West Bengal.',
+      'Kolkata and Siliguri with their neighbourhoods, and the towns and districts of West Bengal.',
     keywords:
-      'kolkata calcutta west bengal cities towns districts locations near me',
+      'kolkata calcutta siliguri west bengal cities towns districts locations near me',
   },
 ];
 
@@ -205,14 +212,14 @@ export async function searchSite(
     push(
       {
         type: 'neighbourhood',
-        title: `Interior Designers in ${n.name}, Kolkata`,
+        title: `Interior Designers in ${n.name}, ${cityNameOf(n)}`,
         path: neighbourhoodPath(n),
         snippet: `${n.zone} · ${n.landmarks.slice(0, 2).join(', ')}`,
       },
       score(
         terms,
         n.name,
-        `kolkata ${n.zone} ${n.landmarks.join(' ')} ${(n.pin ?? []).join(' ')} interior designer`,
+        `${n.city} ${n.zone} ${n.landmarks.join(' ')} ${(n.pin ?? []).join(' ')} interior designer`,
       ),
     );
   }
@@ -269,6 +276,21 @@ export async function searchSite(
           terms,
           `${s.shortName} in Kolkata`,
           `${s.name} kolkata calcutta ${k.summary} ${s.keywords.join(' ')}`,
+        ),
+      );
+    const sil = SILIGURI_SERVICE_BY_SLUG[s.slug];
+    if (sil)
+      push(
+        {
+          type: 'service',
+          title: `${s.shortName} in Siliguri`,
+          path: serviceSiliguriPath(s),
+          snippet: sil.summary,
+        },
+        score(
+          terms,
+          `${s.shortName} in Siliguri`,
+          `${s.name} siliguri darjeeling north bengal ${sil.summary} ${s.keywords.join(' ')}`,
         ),
       );
   }

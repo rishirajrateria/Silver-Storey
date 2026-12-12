@@ -4,10 +4,14 @@ import {
   NEIGHBOURHOOD_PLAN,
   getNeighbourhood,
   neighbourhoodPath,
+  neighbourhoodsInCity,
 } from '@/lib/locations/neighbourhoods';
 import type { NeighbourhoodData } from '@/lib/locations/neighbourhoods';
 import {
+  ZONE_ORDER_BY_CITY,
+  cityNameOf,
   neighbourhoodsByZone,
+  neighbourhoodTitle,
   nearbyNeighbourhoods,
   neighbourhoodMetaDescription,
   neighbourhoodMetaTitle,
@@ -27,6 +31,13 @@ import { neighbourhoodBatches } from './helpers/batches';
 const BATCHES = neighbourhoodBatches<NeighbourhoodData>();
 
 const PLAN_SLUGS = new Set(NEIGHBOURHOOD_PLAN.map((p) => p.slug));
+const CITY_SLUGS = ['kolkata', 'siliguri'] as const;
+
+/** Rough bounding box and PIN prefix of each city, to catch a mistyped coordinate. */
+const CITY_BOUNDS = {
+  kolkata: { lat: [22.3, 22.8], lng: [88.2, 88.6], pin: /^700\d{3}$/ },
+  siliguri: { lat: [26.6, 26.85], lng: [88.3, 88.55], pin: /^734\d{3}$/ },
+} as const;
 
 /** Every field that is written specifically for the place. */
 function uniqueText(n: NeighbourhoodData): string {
@@ -47,6 +58,30 @@ describe('neighbourhood plan coverage', () => {
     expect([...planned].sort()).toEqual(Object.keys(BATCHES).sort());
   });
 
+  it('plans every city and the plan counts match the data, city by city', () => {
+    for (const city of CITY_SLUGS) {
+      const planned = NEIGHBOURHOOD_PLAN.filter((p) => p.city === city);
+      const data = NEIGHBOURHOODS.filter((n) => n.city === city);
+      expect(planned.length, city).toBeGreaterThan(0);
+      expect(data.length, city).toBe(planned.length);
+      expect(neighbourhoodsInCity(city).length).toBe(data.length);
+    }
+    expect(NEIGHBOURHOODS.length).toBe(NEIGHBOURHOOD_PLAN.length);
+  });
+
+  it('plans each zone inside its own city and every city zone gets a page', () => {
+    for (const p of NEIGHBOURHOOD_PLAN)
+      expect(ZONE_ORDER_BY_CITY[p.city], `${p.slug} zone ${p.zone}`).toContain(
+        p.zone,
+      );
+    for (const city of CITY_SLUGS)
+      for (const zone of ZONE_ORDER_BY_CITY[city])
+        expect(
+          NEIGHBOURHOOD_PLAN.some((p) => p.city === city && p.zone === zone),
+          `${city}: ${zone}`,
+        ).toBe(true);
+  });
+
   it('plan slugs are unique and every batch is a known file', () => {
     expect(PLAN_SLUGS.size).toBe(NEIGHBOURHOOD_PLAN.length);
     for (const p of NEIGHBOURHOOD_PLAN)
@@ -59,6 +94,7 @@ describe('neighbourhood plan coverage', () => {
       expect(hits.length, `${p.slug} in ${p.batch}`).toBe(1);
       expect(hits[0].name, p.slug).toBe(p.name);
       expect(hits[0].zone, p.slug).toBe(p.zone);
+      expect(hits[0].city, p.slug).toBe(p.city);
     }
   });
 
@@ -78,7 +114,8 @@ describe('neighbourhood entries', () => {
   it('have every field and respect the word ranges', () => {
     for (const n of NEIGHBOURHOODS) {
       const id = n.slug;
-      expect(n.city, id).toBe('kolkata');
+      expect(CITY_SLUGS, id).toContain(n.city);
+      expect(ZONE_ORDER_BY_CITY[n.city], id).toContain(n.zone);
       expect(n.name.length, id).toBeGreaterThan(2);
       expect(inRange(wordCount(n.summary), 25, 45), `${id} summary`).toBe(true);
       expect(
@@ -118,7 +155,7 @@ describe('neighbourhood entries', () => {
     }
   });
 
-  it('nearby references resolve to other planned neighbourhoods', () => {
+  it('nearby references resolve to other planned neighbourhoods of the same city', () => {
     for (const n of NEIGHBOURHOODS) {
       expect(n.nearby.length, `${n.slug} nearby`).toBeGreaterThanOrEqual(3);
       expect(n.nearby.length, `${n.slug} nearby`).toBeLessThanOrEqual(5);
@@ -126,20 +163,44 @@ describe('neighbourhood entries', () => {
       for (const s of n.nearby) {
         expect(s === n.slug, `${n.slug} lists itself`).toBe(false);
         expect(PLAN_SLUGS.has(s), `${n.slug} → ${s}`).toBe(true);
+        expect(
+          NEIGHBOURHOODS.find((x) => x.slug === s)?.city,
+          `${n.slug} → ${s} is in another city`,
+        ).toBe(n.city);
       }
     }
   });
 
-  it('keep geo inside Kolkata and PIN codes well formed', () => {
+  it('keep geo inside the neighbourhood city and PIN codes well formed', () => {
     for (const n of NEIGHBOURHOODS) {
+      const b = CITY_BOUNDS[n.city];
       if (n.geo) {
-        expect(n.geo.lat, `${n.slug} lat`).toBeGreaterThan(22.3);
-        expect(n.geo.lat, `${n.slug} lat`).toBeLessThan(22.8);
-        expect(n.geo.lng, `${n.slug} lng`).toBeGreaterThan(88.2);
-        expect(n.geo.lng, `${n.slug} lng`).toBeLessThan(88.6);
+        expect(n.geo.lat, `${n.slug} lat`).toBeGreaterThan(b.lat[0]);
+        expect(n.geo.lat, `${n.slug} lat`).toBeLessThan(b.lat[1]);
+        expect(n.geo.lng, `${n.slug} lng`).toBeGreaterThan(b.lng[0]);
+        expect(n.geo.lng, `${n.slug} lng`).toBeLessThan(b.lng[1]);
       }
       for (const p of n.pin ?? [])
-        expect(/^700\d{3}$/.test(p), `${n.slug} pin ${p}`).toBe(true);
+        expect(b.pin.test(p), `${n.slug} pin ${p}`).toBe(true);
+    }
+  });
+
+  it('names the right city in every title and never another', () => {
+    for (const n of NEIGHBOURHOODS) {
+      const other = CITY_SLUGS.filter((c) => c !== n.city).map((c) =>
+        cityNameOf({ city: c }),
+      );
+      for (const text of [
+        neighbourhoodTitle(n),
+        neighbourhoodMetaTitle(n),
+        neighbourhoodMetaDescription(n),
+      ]) {
+        expect(text, n.slug).toContain(cityNameOf(n));
+        for (const o of other) expect(text, `${n.slug}: ${o}`).not.toContain(o);
+      }
+      const d = neighbourhoodMetaDescription(n);
+      expect(d.length, d).toBeGreaterThanOrEqual(120);
+      expect(d.length, d).toBeLessThanOrEqual(155);
     }
   });
 
@@ -152,7 +213,7 @@ describe('neighbourhood entries', () => {
     }
   });
 
-  it('do not read alike: under 8% shared 6-word sequences between any pair', () => {
+  it('do not read alike: under 8% shared 6-word sequences between any pair, across the whole corpus', () => {
     const worst = worstOverlap(
       NEIGHBOURHOODS.map((n) => ({ id: n.slug, text: uniqueText(n) })),
     );
@@ -160,6 +221,31 @@ describe('neighbourhood entries', () => {
       worst.score,
       `${worst.a} and ${worst.b} overlap ${(worst.score * 100).toFixed(1)}%`,
     ).toBeLessThanOrEqual(0.08);
+  });
+
+  it('do not read alike within each city either', () => {
+    for (const city of CITY_SLUGS) {
+      const worst = worstOverlap(
+        neighbourhoodsInCity(city).map((n) => ({
+          id: n.slug,
+          text: uniqueText(n),
+        })),
+      );
+      expect(
+        worst.score,
+        `${city}: ${worst.a} and ${worst.b} overlap ${(worst.score * 100).toFixed(1)}%`,
+      ).toBeLessThanOrEqual(0.08);
+    }
+  });
+
+  it('keep Kolkata out of Siliguri entries (and the reverse)', () => {
+    for (const n of neighbourhoodsInCity('siliguri'))
+      expect(
+        /\bKolkata (neighbourhood|zone)|\bSouth Kolkata\b/.test(
+          JSON.stringify({ ...n, faqs: undefined }),
+        ),
+        n.slug,
+      ).toBe(false);
   });
 });
 
@@ -210,26 +296,70 @@ describe('neighbourhood page helpers', () => {
   });
 
   it('groups by zone in display order and drops empty zones', () => {
-    const groups = neighbourhoodsByZone('kolkata');
-    const zones = groups.map((g) => g.zone);
-    const order = [
-      'South Kolkata',
-      'South-East Kolkata',
-      'Central Kolkata',
-      'East Kolkata',
-      'Salt Lake and New Town',
-      'North Kolkata',
-    ];
-    expect(zones).toEqual(order.filter((z) => zones.includes(z as never)));
-    for (const g of groups) expect(g.items.length).toBeGreaterThan(0);
+    for (const city of CITY_SLUGS) {
+      const groups = neighbourhoodsByZone(city);
+      const zones = groups.map((g) => g.zone);
+      const order = ZONE_ORDER_BY_CITY[city];
+      expect(zones).toEqual(order.filter((z) => zones.includes(z)));
+      for (const g of groups) {
+        expect(g.items.length).toBeGreaterThan(0);
+        for (const n of g.items) {
+          expect(n.city).toBe(city);
+          expect(n.zone).toBe(g.zone);
+        }
+      }
+      expect(groups.flatMap((g) => g.items).length, city).toBe(
+        neighbourhoodsInCity(city).length,
+      );
+    }
     expect(neighbourhoodsByZone('howrah')).toEqual([]);
     expect(nearbyNeighbourhoods(sample)).toEqual([]);
+  });
+
+  it('builds Siliguri titles, descriptions and paths from the city in the data', () => {
+    const sil: NeighbourhoodData = {
+      ...sample,
+      slug: 'sample-para',
+      name: 'Sample Para',
+      city: 'siliguri',
+      zone: 'Central Siliguri',
+      summary:
+        'Sample Para is a compact residential neighbourhood near the Mahananda river.',
+    };
+    expect(neighbourhoodPath(sil)).toBe(
+      '/interior-designers/west-bengal/siliguri/sample-para',
+    );
+    expect(neighbourhoodMetaTitle(sil)).toBe(
+      'Interior Designers in Sample Para, Siliguri | Silver Storey',
+    );
+    const d = neighbourhoodMetaDescription(sil);
+    expect(d).toContain('Siliguri');
+    expect(d).not.toContain('Kolkata');
+    expect(getNeighbourhood('kolkata', 'sample-para')).toBeUndefined();
   });
 
   it('keeps only empty pages out of the index', () => {
     expect(isHubIndexable(3)).toBe(true);
     expect(isHubIndexable(0)).toBe(false);
     expect(isGalleryCategoryIndexable(0)).toBe(false);
+  });
+
+  it('emit a Siliguri Place contained in the city, Darjeeling district and West Bengal', () => {
+    const node = placeNode(
+      neighbourhoodArea(
+        { name: 'Sample Para' },
+        CITY_BY_SLUG['siliguri'],
+        STATE_BY_SLUG['west-bengal'],
+      ),
+    ) as Record<string, any>;
+    expect(node.containedInPlace['@type']).toBe('City');
+    expect(node.containedInPlace.name).toBe('Siliguri');
+    expect(node.containedInPlace.containedInPlace.name).toBe(
+      'Darjeeling district',
+    );
+    expect(node.containedInPlace.containedInPlace.containedInPlace.name).toBe(
+      'West Bengal',
+    );
   });
 
   it('emit a Place contained in the City for areaServed', () => {

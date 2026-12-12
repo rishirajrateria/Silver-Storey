@@ -299,6 +299,7 @@
     "luxury-interior-design",
     "renovation-remodeling"
   ],
+  "liveServiceCities": ["kolkata", "siliguri"],
   "oldUrlCount": {
     "states": 36,
     "cities": 159,

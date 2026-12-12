@@ -42,3 +42,8 @@ export const kolkataServiceBatches = <T>() =>
   toBatches<T>(
     import.meta.glob('../../lib/services/kolkata/data/*.ts', { eager: true }),
   );
+
+export const siliguriServiceBatches = <T>() =>
+  toBatches<T>(
+    import.meta.glob('../../lib/services/siliguri/data/*.ts', { eager: true }),
+  );

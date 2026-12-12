@@ -7,7 +7,12 @@ import {
 } from '@/lib/locations/neighbourhoods';
 import { DISTRICTS, districtPath } from '@/lib/locations/districts';
 import { STATES, CITIES, cityPath, statePath } from '@/lib/locations';
-import { SERVICES, servicePath, serviceKolkataPath } from '@/lib/services';
+import {
+  SERVICES,
+  SERVICE_CITY_SLUGS,
+  servicePath,
+  serviceCityPath,
+} from '@/lib/services';
 import {
   getAllBlogItems,
   ARTICLE_BY_SLUG,
@@ -30,8 +35,8 @@ export const revalidate = 3600;
 /**
  * Split sitemaps:
  *   /sitemap/0.xml — core pages, services, CMS projects, lookbooks, galleries
- *   /sitemap/1.xml — the West Bengal hub, Kolkata, cities and towns, Kolkata neighbourhoods, districts
- *   /sitemap/2.xml — the Kolkata page of every service
+ *   /sitemap/1.xml — the West Bengal hub, Kolkata, cities and towns, Kolkata and Siliguri neighbourhoods, districts
+ *   /sitemap/2.xml — the Kolkata and Siliguri page of every service
  *   /sitemap/3.xml — blog posts and categories
  * An index is served at /sitemap-index.xml (and /sitemap.xml redirects to it).
  *
@@ -216,12 +221,14 @@ export default async function sitemap(props: {
   }
 
   if (id === 2) {
-    return SERVICES.map(
-      (s): Entry => ({
-        url: absoluteUrl(serviceKolkataPath(s)),
-        changeFrequency: 'monthly',
-        priority: 0.7,
-      }),
+    return SERVICE_CITY_SLUGS.flatMap((city) =>
+      SERVICES.map(
+        (s): Entry => ({
+          url: absoluteUrl(serviceCityPath(s, city)),
+          changeFrequency: 'monthly',
+          priority: 0.7,
+        }),
+      ),
     );
   }
 

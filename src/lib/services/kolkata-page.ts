@@ -1,5 +1,10 @@
 import type { FAQ } from '@/lib/seo/schema';
 import { formatINR } from '@/lib/locations/content';
+import {
+  DESCRIPTION_MAX,
+  DESCRIPTION_MIN,
+  placeTitle,
+} from '@/lib/locations/meta';
 import type { ServiceData } from './index';
 import type { KolkataServiceContent } from './kolkata';
 
@@ -33,7 +38,7 @@ const GENERIC_WORTH_KEEPING = [
  * takes, what the warranty covers). The rest of the generic FAQs stay on the
  * generic page, so the two pages no longer repeat each other word for word.
  */
-export function kolkataServiceFaqs(
+export function serviceCityFaqs(
   service: ServiceData,
   content: KolkataServiceContent,
 ): FAQ[] {
@@ -54,6 +59,8 @@ export function kolkataServiceFaqs(
   }
   return out;
 }
+
+export const kolkataServiceFaqs = serviceCityFaqs;
 
 /** The phrase searchers use for each service, led by the service name. */
 const TITLE_LEAD: Record<string, string> = {
@@ -126,36 +133,110 @@ export function kolkataLead(service: ServiceData): string {
   return TITLE_LEAD[service.slug] ?? service.shortName;
 }
 
-/** H1 for /services/{service}/kolkata. */
-export function kolkataHeading(service: ServiceData): string {
-  return `${kolkataLead(service)} in Kolkata`;
+/** One local specific per service for Siliguri, from site facts and hedged place facts only. */
+const DESC_HOOK_SILIGURI: Record<string, string> = {
+  'full-home-interiors': 'one team for flats and houses, led from Kolkata',
+  'modular-kitchen': 'made in our Tangra workshop for heavy monsoon rain',
+  'living-room-interiors': 'rooms planned for damp monsoons and cooler winters',
+  'bedroom-interiors': 'wardrobes and finishes for heavy monsoon rain',
+  'bathroom-interiors': 'waterproofing first, for a long wet season',
+  'dining-room-interiors': 'tables and crockery units made in Tangra',
+  'home-office-interiors': 'quiet work corners for Siliguri flats',
+  'wardrobe-design': 'damp-resistant boards, tall units anchored',
+  'false-ceiling-design': 'ceilings fixed properly in a high-seismic region',
+  '1bhk-interior-design': 'storage and ventilation for compact flats',
+  '2bhk-interior-design': 'complete packages for Siliguri 2BHK flats',
+  '3bhk-interior-design': 'complete packages for family flats',
+  '4bhk-interior-design': 'large flats and duplexes under one designer',
+  'villa-interior-design': 'independent houses, with site visits planned ahead',
+  'commercial-office-interiors': 'office fit-outs with visits planned ahead',
+  'retail-store-interiors': 'shop fit-outs for a busy trading city',
+  'restaurant-cafe-interiors': 'exhaust and licences planned in',
+  'kids-room-interiors': 'safe, shared and growing-up rooms',
+  'pooja-room-design': 'mandir units made in the Tangra workshop',
+  'luxury-interior-design': 'high-end finishes, made in Tangra and trucked in',
+  'renovation-remodeling': 'older houses, with a condition survey first',
+};
+
+export type ServiceCityKey = 'kolkata' | 'siliguri';
+
+const CITY_NAME: Record<ServiceCityKey, string> = {
+  kolkata: 'Kolkata',
+  siliguri: 'Siliguri',
+};
+
+/** H1 for /services/{service}/{city}: "Modular Kitchen Design in Siliguri". */
+export function serviceCityHeading(
+  service: ServiceData,
+  city: ServiceCityKey,
+): string {
+  return `${kolkataLead(service)} in ${CITY_NAME[city]}`;
 }
 
-/** Search title: the service and Kolkata first, brand last. */
-export function kolkataMetaTitle(service: ServiceData): string {
-  return `${kolkataHeading(service)} | Silver Storey`;
+/** Search title: the service and city first, brand last. */
+export function serviceCityMetaTitle(
+  service: ServiceData,
+  city: ServiceCityKey,
+): string {
+  return placeTitle(serviceCityHeading(service, city));
 }
 
 /**
  * Search description: service and place first, one local specific, the
- * starting price from service data and a short differentiator.
+ * starting price from service data and a short differentiator. For Siliguri
+ * the price is labelled as the Kolkata baseline.
  */
-export function kolkataMetaDescription(service: ServiceData): string {
-  const lead = kolkataHeading(service);
-  const hook = DESC_HOOK[service.slug];
+export function serviceCityMetaDescription(
+  service: ServiceData,
+  city: ServiceCityKey,
+): string {
+  const lead = serviceCityHeading(service, city);
+  const hook =
+    city === 'kolkata'
+      ? DESC_HOOK[service.slug]
+      : DESC_HOOK_SILIGURI[service.slug];
   const price = startingPriceLabel(service);
   const closer = CLOSER_BY_SLUG[service.slug] ?? CLOSER_HOME;
-  const from = price
-    ? ` From ${price.replace(/ L$/, ' lakh')}, with ${closer}.`
-    : ` With ${closer}.`;
-  return `${lead}${hook ? `: ${hook}.` : '.'}${from}`;
+  const priceText = price?.replace(/ L$/, ' lakh');
+  const baseline = city === 'siliguri' ? ' (Kolkata baseline)' : '';
+  const build = (withHook: boolean, tail: string) => {
+    const from = priceText
+      ? ` From ${priceText}${baseline}, with ${tail}.`
+      : ` With ${tail}.`;
+    return `${lead}${withHook && hook ? `: ${hook}.` : '.'}${from}`;
+  };
+  // Longest first; the first one that fits the 120-155 window wins. Kolkata's
+  // always fits the first, so only the longer Siliguri place name and the
+  // "(Kolkata baseline)" label ever reach the shorter forms.
+  const candidates = [
+    build(true, closer),
+    build(true, CLOSER_FREE),
+    ...(city === 'siliguri'
+      ? [
+          `${build(false, closer)} We serve it from Kolkata.`,
+          `${build(false, CLOSER_FREE)} We serve it from Kolkata.`,
+        ]
+      : []),
+    build(false, closer),
+    build(false, CLOSER_FREE),
+  ];
+  return (
+    candidates.find(
+      (c) => c.length >= DESCRIPTION_MIN && c.length <= DESCRIPTION_MAX,
+    ) ?? candidates[candidates.length - 1]
+  );
 }
 
 /** Eyebrow shown above the H1: price and the two facts that matter. */
-export function kolkataHeroFacts(service: ServiceData): string {
+export function serviceCityHeroFacts(
+  service: ServiceData,
+  city: ServiceCityKey,
+): string {
   const price = startingPriceLabel(service);
   const parts = [
-    price ? `From ${price.replace(/ L$/, ' lakh')}` : undefined,
+    price
+      ? `From ${price.replace(/ L$/, ' lakh')}${city === 'siliguri' ? ' (Kolkata baseline)' : ''}`
+      : undefined,
     'free 3D design',
     CLOSER_BY_SLUG[service.slug]
       ? 'itemised quote'
@@ -163,6 +244,22 @@ export function kolkataHeroFacts(service: ServiceData): string {
   ].filter(Boolean);
   return parts.join(' · ');
 }
+
+/** H1 for /services/{service}/kolkata. */
+export const kolkataHeading = (service: ServiceData) =>
+  serviceCityHeading(service, 'kolkata');
+
+/** Search title for the Kolkata page. */
+export const kolkataMetaTitle = (service: ServiceData) =>
+  serviceCityMetaTitle(service, 'kolkata');
+
+/** Search description for the Kolkata page. */
+export const kolkataMetaDescription = (service: ServiceData) =>
+  serviceCityMetaDescription(service, 'kolkata');
+
+/** Eyebrow for the Kolkata page. */
+export const kolkataHeroFacts = (service: ServiceData) =>
+  serviceCityHeroFacts(service, 'kolkata');
 
 /** Search title for /services/{service}: the service, then the market it covers. */
 export function genericMetaTitle(service: ServiceData): string {

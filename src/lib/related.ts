@@ -8,7 +8,7 @@ import { NEIGHBOURHOODS } from '@/lib/locations/neighbourhoods';
 import type { NeighbourhoodData } from '@/lib/locations/neighbourhoods';
 import { neighbourhoodsByZone } from '@/lib/locations/neighbourhoods/content';
 import { SERVICE_GUIDES } from '@/lib/blog/service-guides';
-import { placesForArticle } from '@/lib/blog/places';
+import { placesForArticle, articleBodyText } from '@/lib/blog/places';
 
 /**
  * Cross-links between the three content layers — services, cities and the
@@ -51,25 +51,79 @@ function articleTerms(a: Article): string[] {
   return [a.title, a.slug.replace(/-/g, ' '), ...a.tags].map(norm);
 }
 
+/**
+ * Which city an article is about. A guide is about a city when its title,
+ * slug, tags or description name it, or when its body names it three times or
+ * more (and more often than the other city). An article that names both
+ * cities is a comparison and suits either city's pages; one that names only
+ * Kolkata stays off Siliguri pages, and one that names only Siliguri stays
+ * off Kolkata pages.
+ */
+function mentionCount(a: Article, term: string): number {
+  return (
+    articleBodyText(a).match(
+      new RegExp(`(?:^|[^a-z0-9])${term}(?=$|[^a-z0-9])`, 'g'),
+    )?.length ?? 0
+  );
+}
+
+function aboutCity(a: Article, term: string, other: string): boolean {
+  const head = norm(`${articleTerms(a).join(' ')} ${a.description}`);
+  if (hasTerm(head, term)) return true;
+  const n = mentionCount(a, term);
+  return n >= 3 && n > mentionCount(a, other);
+}
+
+const aboutKolkata = (a: Article) => aboutCity(a, 'kolkata', 'siliguri');
+const aboutSiliguri = (a: Article) => aboutCity(a, 'siliguri', 'kolkata');
+
+/** Names Kolkata and not Siliguri: never shown on a Siliguri page. */
+export const isKolkataArticle = (a: Article) =>
+  aboutKolkata(a) && !aboutSiliguri(a);
+/** Names Siliguri: a Siliguri guide, or a comparison that includes it. */
+export const isSiliguriArticle = (a: Article) => aboutSiliguri(a);
+
+/** Guides about Siliguri, newest first. */
+export function siliguriArticles(): Article[] {
+  return ARTICLES.filter(isSiliguriArticle);
+}
+
+/** Whether an article suits a page of the given city. */
+function fitsCity(a: Article, citySlug: string): boolean {
+  if (citySlug === 'siliguri') return !isKolkataArticle(a);
+  return !(aboutSiliguri(a) && !aboutKolkata(a));
+}
+
 function cityTerms(city: CityData): string[] {
   return [city.name, ...(city.aka ?? [])].map(norm);
 }
 
 /** Articles worth reading from a service page. */
-export function articlesForService(service: ServiceData, limit = 3): Article[] {
+export function articlesForService(
+  service: ServiceData,
+  limit = 3,
+  citySlug?: string,
+): Article[] {
   const terms = serviceTerms(service);
   const cats = CATEGORY_FOR_SERVICE[service.category] ?? [];
-  return ARTICLES.map((a) => {
-    const text = articleTerms(a).join(' ');
-    let score = 0;
-    if (service.slug === 'modular-kitchen' && a.category === 'modular-kitchen')
-      score += 5;
-    if (cats.includes(a.category)) score += 2;
-    for (const t of terms) if (t.length > 3 && text.includes(t)) score += 3;
-    const chosen = (SERVICE_GUIDES[service.slug] ?? []).indexOf(a.slug);
-    if (chosen >= 0) score += 20 - chosen;
-    return { a, score };
-  })
+  return ARTICLES.filter((a) => !citySlug || fitsCity(a, citySlug))
+    .map((a) => {
+      const text = articleTerms(a).join(' ');
+      let score = 0;
+      if (
+        service.slug === 'modular-kitchen' &&
+        a.category === 'modular-kitchen'
+      )
+        score += 5;
+      if (cats.includes(a.category)) score += 2;
+      for (const t of terms) if (t.length > 3 && text.includes(t)) score += 3;
+      const chosen = (SERVICE_GUIDES[service.slug] ?? []).indexOf(a.slug);
+      if (chosen >= 0) score += 20 - chosen;
+      // On a Siliguri page, a guide about Siliguri that touches the service leads.
+      if (citySlug === 'siliguri' && isSiliguriArticle(a) && score > 0)
+        score += 15;
+      return { a, score };
+    })
     .filter((x) => x.score > 0)
     .sort((x, y) => y.score - x.score || x.a.title.localeCompare(y.a.title))
     .slice(0, limit)
@@ -109,7 +163,9 @@ export function neighbourhoodsForArticle(
   const text = articleTerms(a).join(' ');
   const named = NEIGHBOURHOODS.filter((n) => {
     const name = norm(n.name.replace(/\s*\(.*\)\s*$/, ''));
-    return hasTerm(text, name);
+    return (
+      (n.city !== 'siliguri' || isSiliguriArticle(a)) && hasTerm(text, name)
+    );
   });
   const isKolkataGuide =
     a.category === 'city-guides' &&
@@ -260,7 +316,53 @@ export function guidesForPlaceText(
   return out;
 }
 
-/** Guides for a Kolkata neighbourhood page. */
+/** Words too common to say anything about a page's topic. */
+const TOPIC_STOP = new Set(
+  'about after again also around because before being between built could every first from have home homes house houses interior interiors into their there these they this those through under what when where which while will with without your siliguri guide guides design designs'.split(
+    ' ',
+  ),
+);
+
+function topicWords(text: string): Set<string> {
+  return new Set(
+    norm(text)
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w.length >= 5 && !TOPIC_STOP.has(w)),
+  );
+}
+
+/** Generic guides that name no city, used to fill a short Siliguri list. */
+const SILIGURI_FALLBACKS = [
+  'how-to-read-an-interior-design-quote',
+  'housing-society-permission-for-interior-work',
+  'new-flat-handover-to-move-in-checklist',
+];
+
+/**
+ * Guides for a Siliguri page, chosen by content: Siliguri guides whose title,
+ * tags or slug share words with the page text come first, then the remaining
+ * Siliguri guides, then city-neutral guides. A Kolkata guide never appears.
+ */
+export function guidesForSiliguriText(text: string, limit = 3): Article[] {
+  const words = topicWords(text);
+  const scored = siliguriArticles()
+    .filter((a) => !isKolkataArticle(a))
+    .map((a) => {
+      const own = topicWords(articleTerms(a).join(' '));
+      let score = 0;
+      for (const w of own) if (words.has(w)) score++;
+      return { a, score };
+    })
+    .sort((x, y) => y.score - x.score || x.a.title.localeCompare(y.a.title));
+  const out = scored.map((x) => x.a);
+  for (const slug of SILIGURI_FALLBACKS) {
+    const a = ARTICLES.find((x) => x.slug === slug);
+    if (a && !isKolkataArticle(a) && !out.includes(a)) out.push(a);
+  }
+  return out.slice(0, limit);
+}
+
+/** Guides for a neighbourhood page of either city. */
 export function guidesForNeighbourhood(
   n: NeighbourhoodData,
   limit = 3,
@@ -273,12 +375,18 @@ export function guidesForNeighbourhood(
     ...n.briefs,
     ...n.homes.map((h) => `${h.type} ${h.note}`),
   ].join(' ');
+  if (n.city === 'siliguri') return guidesForSiliguriText(text, limit);
   return guidesForPlaceText(text, { zoneHint: n.zone, limit });
 }
 
 /** Guides for a town page: its own matches first, then those its conditions call for. */
 export function guidesForTown(city: CityData, limit = 3): Article[] {
   const p = city.profile;
+  if (city.slug === 'siliguri')
+    return guidesForSiliguriText(
+      p ? [p.housing, p.conditions, ...p.briefs].join(' ') : city.housingNote,
+      limit,
+    );
   const named = articlesForCity(city, limit);
   const text = p
     ? [p.housing, p.conditions, ...p.briefs].join(' ')

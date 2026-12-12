@@ -1,6 +1,12 @@
 import { SITE, absoluteUrl, brandStatement, keyFacts } from './site';
-import { SERVICES, servicePath, serviceKolkataPath } from '@/lib/services';
+import {
+  SERVICES,
+  servicePath,
+  serviceKolkataPath,
+  serviceSiliguriPath,
+} from '@/lib/services';
 import { KOLKATA_SERVICE_BY_SLUG } from '@/lib/services/kolkata';
+import { SILIGURI_SERVICE_BY_SLUG } from '@/lib/services/siliguri';
 import {
   STATES,
   CITIES,
@@ -16,8 +22,8 @@ import { BLOG_CATEGORIES, categoryPath } from '@/lib/blog/categories';
 import { ARTICLES, articlePath } from '@/lib/blog';
 import type { Article } from '@/lib/blog';
 import {
-  NEIGHBOURHOODS,
   neighbourhoodPath,
+  neighbourhoodsInCity,
 } from '@/lib/locations/neighbourhoods';
 import { neighbourhoodsByZone } from '@/lib/locations/neighbourhoods/content';
 import { DISTRICTS, districtPath } from '@/lib/locations/districts';
@@ -48,7 +54,7 @@ export function buildLlmsTxt(available: LlmsAvailability = {}): string {
   lines.push(`Prices and policies last reviewed: ${SITE.policyUpdated}`);
   lines.push('');
   lines.push(
-    `${SITE.name} (also written "Silver Storey Interiors") is a single company with one head office and manufacturing workshop in ${SITE.address.locality}, ${SITE.address.city}. Kolkata is its home market. It has a page for each of ${NEIGHBOURHOODS.length} Kolkata neighbourhoods, each of the ${CITIES.length - 1} other cities and towns in ${SITE.address.region} it takes up, each of the ${DISTRICTS.length} districts outside Kolkata, and each of its ${SERVICES.length} services in Kolkata. ${SITE.serviceModel.outstation}`,
+    `${SITE.name} (also written "Silver Storey Interiors") is a single company with one head office and manufacturing workshop in ${SITE.address.locality}, ${SITE.address.city}. Kolkata is its home market. It has a page for each of ${neighbourhoodsInCity('kolkata').length} Kolkata neighbourhoods and ${neighbourhoodsInCity('siliguri').length} Siliguri neighbourhoods, each of the ${CITIES.length - 1} other cities and towns in ${SITE.address.region} it takes up, each of the ${DISTRICTS.length} districts outside Kolkata, and each of its ${SERVICES.length} services in Kolkata and in Siliguri. Siliguri is served from Kolkata: the studio has no office or showroom there. ${SITE.serviceModel.outstation}`,
   );
   lines.push('');
   lines.push('## Key facts');
@@ -99,6 +105,15 @@ export function buildLlmsTxt(available: LlmsAvailability = {}): string {
       `- [${sv.shortName} in Kolkata](${absoluteUrl(serviceKolkataPath(sv))})`,
     );
   lines.push('');
+  lines.push('## Siliguri service pages');
+  lines.push(
+    `Each of the ${SERVICES.length} services has a Siliguri page. Siliguri is served from Kolkata: there is no office or showroom there, site visits are planned in advance and modular units are trucked in from the Tangra workshop. Prices are the Kolkata baseline, with transport and site access itemised in the quote.`,
+  );
+  for (const sv of SERVICES)
+    lines.push(
+      `- [${sv.shortName} in Siliguri](${absoluteUrl(serviceSiliguriPath(sv))})`,
+    );
+  lines.push('');
   lines.push('## Locations');
   lines.push(
     `- [Interior designers in West Bengal: Kolkata, towns and districts](${absoluteUrl(statePath(STATES[0]))})`,
@@ -106,12 +121,24 @@ export function buildLlmsTxt(available: LlmsAvailability = {}): string {
   lines.push(
     `- [Interior Designers in Kolkata](${absoluteUrl(cityPath(CITY_BY_SLUG.kolkata))}): head office and workshop in Tangra`,
   );
+  lines.push(
+    `- [Interior Designers in Siliguri](${absoluteUrl(cityPath(CITY_BY_SLUG.siliguri))}): served from Kolkata, no local office`,
+  );
   lines.push('');
   lines.push('## Kolkata neighbourhoods');
   lines.push(
     `Each neighbourhood has its own page: the homes found there, typical flat sizes, access and planning notes, and local questions answered.`,
   );
   for (const g of neighbourhoodsByZone('kolkata'))
+    lines.push(
+      `- ${g.zone}: ${g.items.map((n) => `[${n.name}](${absoluteUrl(neighbourhoodPath(n))})`).join(', ')}`,
+    );
+  lines.push('');
+  lines.push('## Siliguri neighbourhoods');
+  lines.push(
+    `Each Siliguri neighbourhood has its own page: the homes found there, typical flat sizes, access and planning notes, and local questions answered. Siliguri is served from Kolkata.`,
+  );
+  for (const g of neighbourhoodsByZone('siliguri'))
     lines.push(
       `- ${g.zone}: ${g.items.map((n) => `[${n.name}](${absoluteUrl(neighbourhoodPath(n))})`).join(', ')}`,
     );
@@ -315,6 +342,29 @@ export function buildLlmsFullTxt(available: LlmsAvailability = {}): string {
     lines.push('');
   }
 
+  lines.push('# Siliguri services in detail', '');
+  lines.push(
+    'Siliguri is served from Kolkata: the studio has no office, showroom or team in Siliguri. Prices are the Kolkata baseline; transport and site access are itemised in the quote.',
+    '',
+  );
+  for (const sv of SERVICES) {
+    const k = SILIGURI_SERVICE_BY_SLUG[sv.slug];
+    if (!k) continue;
+    lines.push(`## ${sv.shortName} in Siliguri`);
+    lines.push(`URL: ${absoluteUrl(serviceSiliguriPath(sv))}`, '');
+    lines.push(k.summary, '');
+    lines.push(`Why Siliguri shapes it: ${k.whyKolkata}`, '');
+    lines.push('Typical briefs:');
+    for (const b of k.briefs) lines.push(`- ${b}`);
+    lines.push('', `Specification: ${k.specification}`);
+    lines.push(`What drives the cost: ${k.costDrivers}`);
+    lines.push(`Where: ${k.where}`, '');
+    lines.push('FAQs:');
+    for (const f of k.faqs)
+      lines.push(`- Q: ${f.question}`, `  A: ${f.answer}`);
+    lines.push('');
+  }
+
   lines.push('# Locations served', '');
   for (const st of STATES) {
     lines.push(
@@ -350,11 +400,15 @@ export function buildLlmsFullTxt(available: LlmsAvailability = {}): string {
     lines.push('');
   }
 
-  const hoods = NEIGHBOURHOODS;
-  if (hoods.length) {
-    lines.push('# Kolkata neighbourhoods', '');
+  for (const [citySlug, cityName] of [
+    ['kolkata', 'Kolkata'],
+    ['siliguri', 'Siliguri'],
+  ] as const) {
+    const hoods = neighbourhoodsInCity(citySlug);
+    if (!hoods.length) continue;
+    lines.push(`# ${cityName} neighbourhoods`, '');
     for (const n of hoods) {
-      lines.push(`## ${n.name}, Kolkata (${n.zone})`);
+      lines.push(`## ${n.name}, ${cityName} (${n.zone})`);
       lines.push(`URL: ${absoluteUrl(neighbourhoodPath(n))}`);
       lines.push(n.summary, '');
       lines.push(n.housingStock, '');

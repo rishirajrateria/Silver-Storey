@@ -35,9 +35,10 @@ import {
   neighbourhoodMetaDescription,
   neighbourhoodMetaTitle,
   neighbourhoodPricingNote,
+  neighbourhoodPricingTitle,
   neighbourhoodTitle,
 } from '@/lib/locations/neighbourhoods/content';
-import { serviceKolkataPath } from '@/lib/services';
+import { serviceCityPath } from '@/lib/services';
 import { articlePath } from '@/lib/blog';
 import {
   guidesForNeighbourhood,
@@ -117,7 +118,7 @@ export default async function NeighbourhoodPage({ params }: Props) {
     breadcrumbSchema(crumbs),
     serviceSchema({
       name: `Interior Design Services in ${n.name}, ${city.name}`,
-      description: `Turnkey interior design for homes and offices in ${n.name}, ${city.name}: free 3D visualisation, an itemised estimate, our own Tangra workshop and ${DELIVERY_PHRASE}.`,
+      description: `Turnkey interior design for homes and offices in ${n.name}, ${city.name}: free 3D visualisation, an itemised estimate, our own Tangra workshop${city.slug === 'kolkata' ? '' : ' (we serve it from Kolkata)'} and ${DELIVERY_PHRASE}.`,
       path,
       areaServed: [neighbourhoodArea(n, city, state)],
     }),
@@ -130,7 +131,7 @@ export default async function NeighbourhoodPage({ params }: Props) {
       <PageHero
         eyebrow={`${city.name} · ${n.zone}`}
         title={title}
-        subtitle={neighbourhoodAnswer(n.name)}
+        subtitle={neighbourhoodAnswer(n.name, city.name)}
       >
         <Breadcrumbs items={crumbs} />
       </PageHero>
@@ -225,7 +226,7 @@ export default async function NeighbourhoodPage({ params }: Props) {
       )}
 
       <PricingTable
-        title={`Kolkata price guide (applies to ${n.name})`}
+        title={neighbourhoodPricingTitle(n)}
         rows={cityPricing()}
         note={neighbourhoodPricingNote(n)}
         compact
@@ -236,11 +237,11 @@ export default async function NeighbourhoodPage({ params }: Props) {
       <LinkGrid
         id="services"
         title={`Services that suit ${n.name} homes`}
-        description="Chosen from the briefs and home types on this page. Each has a Kolkata page."
+        description={`Chosen from the briefs and home types on this page. Each has a ${city.name} page.`}
         columns={3}
         items={services.map((svc) => ({
           name: `${svc.shortName} in ${city.name}`,
-          path: serviceKolkataPath(svc),
+          path: serviceCityPath(svc, n.city),
         }))}
       />
 

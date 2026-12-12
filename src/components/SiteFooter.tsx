@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { SITE } from '@/lib/seo/site';
 import SocialLinks from '@/components/SocialLinks';
-import { SERVICES, servicePath } from '@/lib/services';
+import { SERVICES, servicePath, serviceSiliguriPath } from '@/lib/services';
 import { CITIES, cityPath } from '@/lib/locations';
 import { DISTRICT_PLAN } from '@/lib/locations/districts/plan';
 import { NEIGHBOURHOOD_PLAN } from '@/lib/locations/neighbourhoods/plan';
@@ -73,6 +73,22 @@ const POPULAR_NEIGHBOURHOODS = [
   'garia',
 ];
 
+/** The biggest Siliguri addresses and a few Siliguri services, linked from every footer. */
+const POPULAR_SILIGURI_NEIGHBOURHOODS = [
+  'hill-cart-road',
+  'sevoke-road',
+  'pradhan-nagar',
+  'matigara',
+  'bagdogra',
+  'champasari',
+];
+const POPULAR_SILIGURI_SERVICES = [
+  'full-home-interiors',
+  'modular-kitchen',
+  '2bhk-interior-design',
+  'renovation-remodeling',
+];
+
 /**
  * Site-wide footer with the full internal-link mesh: services, cities,
  * states, blog categories, company pages and NAP data. Rendered from the root
@@ -91,8 +107,14 @@ export default function SiteFooter({
   ).slice(0, 12);
   const popularCities = kolkata ? [kolkata, ...otherCities] : otherCities;
   const neighbourhoods = POPULAR_NEIGHBOURHOODS.map((slug) =>
-    NEIGHBOURHOOD_PLAN.find((n) => n.slug === slug),
+    NEIGHBOURHOOD_PLAN.find((n) => n.slug === slug && n.city === 'kolkata'),
   ).filter((n): n is NonNullable<typeof n> => Boolean(n));
+  const silNeighbourhoods = POPULAR_SILIGURI_NEIGHBOURHOODS.map((slug) =>
+    NEIGHBOURHOOD_PLAN.find((n) => n.slug === slug && n.city === 'siliguri'),
+  ).filter((n): n is NonNullable<typeof n> => Boolean(n));
+  const silServices = POPULAR_SILIGURI_SERVICES.map((slug) =>
+    SERVICES.find((sv) => sv.slug === slug),
+  ).filter((sv): sv is NonNullable<typeof sv> => Boolean(sv));
 
   return (
     <footer
@@ -303,6 +325,41 @@ export default function SiteFooter({
               className="font-semibold text-white"
             >
               All Kolkata neighbourhoods
+            </Link>
+          </p>
+          <h2 className="mt-8 mb-4 text-xs font-semibold tracking-[0.2em] text-white/60 uppercase">
+            Siliguri
+          </h2>
+          <p className="text-sm leading-7 text-white/70">
+            {silNeighbourhoods.map((n) => (
+              <React.Fragment key={n.slug}>
+                <Link
+                  href={`/interior-designers/west-bengal/siliguri/${n.slug}`}
+                  prefetch={false}
+                  className="hover:text-white"
+                >
+                  {n.name}
+                </Link>
+                <span className="text-white/30"> · </span>
+              </React.Fragment>
+            ))}
+            {silServices.map((sv) => (
+              <React.Fragment key={sv.slug}>
+                <Link
+                  href={serviceSiliguriPath(sv)}
+                  prefetch={false}
+                  className="hover:text-white"
+                >
+                  {sv.shortName} in Siliguri
+                </Link>
+                <span className="text-white/30"> · </span>
+              </React.Fragment>
+            ))}
+            <Link
+              href="/interior-designers/west-bengal/siliguri"
+              className="font-semibold text-white"
+            >
+              Interior designers in Siliguri
             </Link>
           </p>
           <h2 className="mt-8 mb-4 text-xs font-semibold tracking-[0.2em] text-white/60 uppercase">

@@ -29,7 +29,7 @@ const nextConfig: NextConfig = {
       },
       // The site covers Kolkata and the rest of West Bengal only. The India
       // hub, the other states' hubs and city pages, and every service page
-      // for a city other than Kolkata were retired; each redirects to the
+      // for a city other than Kolkata and Siliguri were retired; each redirects to the
       // closest page that still exists, so old links keep their value.
       {
         source: '/interior-designers',
@@ -47,7 +47,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: '/services/:service/:city((?!kolkata(?:/|$))[^/]+)',
+        // Only Kolkata and Siliguri have service pages; any other city
+        // segment redirects to the service page. "(?:/|$)" ends the lookahead
+        // at the segment boundary, as above.
+        source:
+          '/services/:service/:city((?!(?:kolkata|siliguri)(?:/|$))[^/]+)',
         destination: '/services/:service',
         permanent: true,
       },

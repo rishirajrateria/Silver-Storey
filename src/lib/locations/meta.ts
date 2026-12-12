@@ -187,9 +187,26 @@ export function placeTitle(core: string, budget = TITLE_BUDGET): string {
 const WHAT_IS_FREE =
   'Consultation, site measurement, the itemised estimate and 3D visualisation are free';
 
-/** The first thing a neighbourhood page says: what we do here and how it works. */
-export function neighbourhoodAnswer(name: string): string {
+/**
+ * The first thing a neighbourhood page says: what we do here and how it
+ * works. Kolkata areas are served from the Tangra head office next door; any
+ * other city is served from Kolkata, and says so plainly.
+ */
+export function neighbourhoodAnswer(
+  name: string,
+  cityName = 'Kolkata',
+): string {
+  if (cityName !== 'Kolkata')
+    return `${SITE.name} is a Kolkata interior design studio with its workshop in Tangra. It designs and builds homes and offices in ${name}, ${cityName}, travelling from Kolkata, with no office in ${cityName}. ${WHAT_IS_FREE}, and ${DELIVERY_PHRASE}.`;
   return `${SITE.name} designs and builds homes and offices in ${name}, Kolkata, from its own workshop in Tangra. ${WHAT_IS_FREE}, and ${DELIVERY_PHRASE}.`;
+}
+
+/**
+ * The Siliguri page's opening answer. Siliguri is served from Kolkata: the
+ * studio has no office, showroom or team there, and the answer says so.
+ */
+export function siliguriAnswer(): string {
+  return `${SITE.name} is a Kolkata interior design studio with its head office and workshop in Tangra. It designs and builds homes and offices in Siliguri from Kolkata: it has no office or showroom in Siliguri, so site visits are planned in advance, modular units are trucked in from the workshop and an installation team travels with them. ${WHAT_IS_FREE}, and ${DELIVERY_PHRASE}.`;
 }
 
 /** The first thing a town page says: what we do there and how it works. */

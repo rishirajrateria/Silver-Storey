@@ -66,7 +66,7 @@ export const MENU_CITIES: { label: string; href: string }[] = [
   { label: 'Asansol', href: '/interior-designers/west-bengal/asansol' },
 ];
 
-/** Kolkata neighbourhood pages linked from the menu (slugs from the plan). */
+/** Kolkata and Siliguri neighbourhood pages linked from the menu (slugs from the plan). */
 export const MENU_NEIGHBOURHOODS: { label: string; href: string }[] = [
   {
     label: 'Salt Lake',
@@ -83,6 +83,14 @@ export const MENU_NEIGHBOURHOODS: { label: string; href: string }[] = [
   {
     label: 'Jadavpur',
     href: '/interior-designers/west-bengal/kolkata/jadavpur',
+  },
+  {
+    label: 'Hill Cart Road',
+    href: '/interior-designers/west-bengal/siliguri/hill-cart-road',
+  },
+  {
+    label: 'Pradhan Nagar',
+    href: '/interior-designers/west-bengal/siliguri/pradhan-nagar',
   },
 ];
 
