@@ -26,7 +26,7 @@ const PATH = '/estimate';
 const LINK_CITIES = ['kolkata', 'howrah', 'siliguri', 'durgapur', 'asansol'];
 const TITLE = 'Interior Design Cost Calculator Kolkata | Silver Storey';
 const DESCRIPTION =
-  'Estimate your home interior cost in Kolkata in a minute: pick your home size and finish for a ₹ range with EMI. Free 3D design and an itemised quote follow.';
+  'Estimate your home interior cost in Kolkata in a minute: pick home size and finish for a ₹ range with EMI. Free 3D design and itemised quote follow.';
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,

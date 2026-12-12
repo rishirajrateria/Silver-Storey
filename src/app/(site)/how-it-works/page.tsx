@@ -16,7 +16,7 @@ import { SITE } from '@/lib/seo/site';
 
 const PATH = '/how-it-works';
 const TITLE = 'How Our Kolkata Interior Design Process Works | Silver Storey';
-const DESCRIPTION = `How a Silver Storey interior project in Kolkata runs in six steps, and when you pay. Free consultation and 3D, itemised quote, ${SITE.stats.deliveryDays}-day delivery after design sign-off.`;
+const DESCRIPTION = `How a Silver Storey project in Kolkata runs in six steps and when you pay. Free 3D design, itemised quote, ${SITE.stats.deliveryDays}-day delivery after sign-off.`;
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,

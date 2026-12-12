@@ -196,7 +196,7 @@ export const SITE = {
  */
 export function brandStatement(): string {
   const founders = SITE.founders.map((f) => f.name).join(' and ');
-  return `${SITE.name} is a turnkey interior design studio headquartered in ${SITE.address.locality}, ${SITE.address.city}, founded in ${SITE.foundingYear} by ${founders}. It designs and builds homes and offices in Kolkata and across West Bengal, with its own workshop in Tangra, complimentary 3D visualisation, itemised pricing, delivery within ${SITE.stats.deliveryDays} days of design approval and a ${SITE.warranty.termYears}-year warranty on modular components and workmanship.`;
+  return `${SITE.name} is a turnkey interior design studio headquartered in ${SITE.address.locality}, ${SITE.address.city}, founded in ${SITE.foundingYear} by ${founders}. It designs and builds homes and offices in Kolkata and across West Bengal, with its own workshop in Tangra, complimentary 3D visualisation, itemised pricing, delivery within ${SITE.stats.deliveryDays} days of design sign-off and a ${SITE.warranty.termYears}-year warranty on modular components and workmanship.`;
 }
 
 /** Key facts as label/value pairs, for fact blocks on pages and in llms.txt. */
@@ -214,7 +214,7 @@ export function keyFacts(): { label: string; value: string }[] {
     { label: 'Team', value: SITE.stats.teamMembers },
     {
       label: 'Delivery',
-      value: `Within ${SITE.stats.deliveryDays} days of design approval`,
+      value: `Within ${SITE.stats.deliveryDays} days of design sign-off`,
     },
     {
       label: 'Warranty',

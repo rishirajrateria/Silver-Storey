@@ -30,7 +30,7 @@ const DESCRIPTION =
   'Case studies of Silver Storey interior projects in Kolkata and West Bengal: the brief, the design, the materials and the finished rooms, with free 3D design.';
 /** Shown while no case study is published: it promises nothing that is not there. */
 const EMPTY_DESCRIPTION =
-  'Silver Storey has not published project case studies yet. See starting prices, the cost calculator and how a Kolkata interior project runs, or book a free consultation.';
+  'Silver Storey has not published project case studies yet. See starting prices and how a Kolkata interior project runs, or book a free consultation.';
 
 // A hub with no case studies is an empty page: it stays crawlable for its
 // links but out of the index and the sitemap until the first one is published.
