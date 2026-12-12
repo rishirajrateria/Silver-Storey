@@ -25,15 +25,25 @@ import { getProjectPageLinks, getProjectPageSummaries } from '@/lib/db/content';
 export const revalidate = 300;
 
 const PATH = '/projects';
-const TITLE = 'Interior Design Projects & Case Studies | Silver Storey';
+const TITLE = 'Interior Design Projects in Kolkata | Silver Storey';
 const DESCRIPTION =
-  'Case studies of homes and offices designed and delivered by Silver Storey: the brief, the design, the materials and the finished rooms.';
+  'Case studies of Silver Storey interior projects in Kolkata and West Bengal: the brief, the design, the materials and the finished rooms, with free 3D design.';
+/** Shown while no case study is published: it promises nothing that is not there. */
+const EMPTY_DESCRIPTION =
+  'Silver Storey has not published project case studies yet. See starting prices, the cost calculator and how a Kolkata interior project runs, or book a free consultation.';
 
-export const metadata: Metadata = buildMetadata({
-  title: TITLE,
-  description: DESCRIPTION,
-  path: PATH,
-});
+// A hub with no case studies is an empty page: it stays crawlable for its
+// links but out of the index and the sitemap until the first one is published.
+export async function generateMetadata(): Promise<Metadata> {
+  const projects = await getProjectPageSummaries();
+  const hasProjects = projects.length > 0;
+  return buildMetadata({
+    title: TITLE,
+    description: hasProjects ? DESCRIPTION : EMPTY_DESCRIPTION,
+    path: PATH,
+    noIndex: !hasProjects,
+  });
+}
 
 const CRUMBS = [
   { name: 'Home', path: '/' },
@@ -51,10 +61,11 @@ export default async function ProjectsPage() {
     getProjectPageLinks(),
   ]);
 
+  const hasProjects = projects.length > 0;
   const jsonLd = graph(
     webPageSchema({
       name: TITLE,
-      description: DESCRIPTION,
+      description: hasProjects ? DESCRIPTION : EMPTY_DESCRIPTION,
       path: PATH,
       type: 'CollectionPage',
     }),
@@ -75,7 +86,11 @@ export default async function ProjectsPage() {
       <PageHero
         eyebrow="Our work"
         title="Interior design projects & case studies"
-        subtitle={`Homes and offices designed and delivered by ${SITE.name} — what each client asked for, how the space was planned and what was built, with the finished rooms photographed.`}
+        subtitle={
+          hasProjects
+            ? `Homes and offices designed and delivered by ${SITE.name}: what each client asked for, how the space was planned and what was built.`
+            : `${SITE.name} has not published any project case studies yet.`
+        }
       >
         <Breadcrumbs items={CRUMBS} />
       </PageHero>
@@ -87,24 +102,31 @@ export default async function ProjectsPage() {
         {projects.length === 0 ? (
           <div className="glass-panel rounded-2xl p-10 text-center">
             <p className="mb-2 text-lg font-bold text-black">
-              The first case studies are being written up
+              No case studies are published yet
             </p>
             <p className="mx-auto mb-6 max-w-md text-sm text-black/60">
-              Until they are published, the room gallery shows finished work and
-              the reviews page has clients in their own words.
+              Until there are, you can see what each service costs, price your
+              own home with the calculator, or read how a project runs from the
+              first consultation to handover.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <Link
-                href="/gallery"
+                href="/services"
                 className="btn-bump inline-flex rounded-full bg-black px-6 py-3 text-sm font-medium text-white"
               >
-                Browse the gallery
+                Services and prices
               </Link>
               <Link
-                href="/reviews"
+                href="/estimate"
                 className="btn-bump inline-flex rounded-full border border-black/20 px-6 py-3 text-sm font-medium text-black"
               >
-                Read client reviews
+                Cost calculator
+              </Link>
+              <Link
+                href="/how-it-works"
+                className="btn-bump inline-flex rounded-full border border-black/20 px-6 py-3 text-sm font-medium text-black"
+              >
+                How it works
               </Link>
             </div>
           </div>
@@ -158,43 +180,39 @@ export default async function ProjectsPage() {
         )}
       </section>
 
-      <section className="mx-auto max-w-4xl px-6 py-10">
-        <Prose>
-          <h2>What a Silver Storey case study records</h2>
-          <p>
-            Each project page sets out the brief, the layout and material
-            decisions, the time it took to deliver and the finished rooms, with
-            before-and-after photographs where we have them. They are written
-            for people planning a similar home: the sizes, finishes and budgets
-            are the real ones, so a case study is also a fair guide to what your
-            own project might cost.
-          </p>
-          <p>
-            Every project starts the same way — a free consultation and site
-            measurement, an itemised estimate and complimentary 3D visualisation
-            of each room — and is delivered within {SITE.stats.deliveryDays}{' '}
-            days of design approval, with a {SITE.warranty.termYears}-year
-            warranty on modular components and workmanship.
-          </p>
-        </Prose>
-      </section>
+      {hasProjects && (
+        <section className="mx-auto max-w-4xl px-6 py-10">
+          <Prose>
+            <h2>What a Silver Storey case study records</h2>
+            <p>
+              Each project page sets out the brief, the layout and material
+              decisions, the time it took to deliver and the finished rooms.
+              They are written for people planning a similar home.
+            </p>
+            <p>
+              Every project starts the same way, with a free consultation, site
+              measurement, an itemised estimate and 3D visualisation of each
+              room. Delivery is within {SITE.stats.deliveryDays} days of design
+              sign-off, with a {SITE.warranty.termYears}-year warranty on
+              modular components and workmanship.
+            </p>
+          </Prose>
+        </section>
+      )}
 
       <LinkGrid
         id="more-work"
-        title="More of our work"
+        title={hasProjects ? 'More of our work' : 'Where to go next'}
         columns={4}
         items={[
-          { name: 'Gallery, room by room', path: '/gallery' },
-          { name: 'Client reviews', path: '/reviews' },
-          { name: '3D visualisations', path: '/3d-visualisation' },
-          { name: 'Design lookbooks', path: '/lookbooks' },
+          { name: 'Services and prices', path: '/services' },
+          { name: 'Cost calculator', path: '/estimate' },
+          { name: '3D visualisation', path: '/3d-visualisation' },
+          { name: 'How it works', path: '/how-it-works' },
         ]}
       />
 
-      <CTASection
-        title="Want a home like these?"
-        subtitle="Share your floor plan and we will send a 3D visualisation and an itemised quote — free, and yours to keep."
-      />
+      <CTASection title="Plan your home with Silver Storey" />
     </PageShell>
   );
 }

@@ -14,22 +14,25 @@ import { getCategoriesWithImages, getProjectPageLinks } from '@/lib/db/content';
 export const revalidate = 300;
 
 const PATH = '/gallery';
-const TITLE = 'Interior Design Gallery — Room by Room | Silver Storey';
+const TITLE = 'Interior Design Gallery by Room, Kolkata | Silver Storey';
 const DESCRIPTION =
-  'Browse finished Silver Storey interiors room by room — bedrooms, kitchens, living rooms, bathrooms and more — each with starting prices, from our Kolkata studio, for homes in Kolkata and West Bengal.';
+  'Photographs of Silver Storey interiors in Kolkata, room by room, with starting prices for bedrooms, kitchens, living rooms and bathrooms. Free 3D design.';
+/** While no room has a photograph, the page lists rooms and prices only. */
+const EMPTY_DESCRIPTION =
+  'Silver Storey room galleries are not published yet. See the starting price for each room in Kolkata, or book a free consultation for a free 3D design.';
 
-export const metadata: Metadata = buildMetadata({
-  title: TITLE,
-  description: DESCRIPTION,
-  path: PATH,
-  keywords: [
-    'interior design gallery',
-    'home interior photos Kolkata',
-    'bedroom interior design images',
-    'modular kitchen gallery',
-    'living room design gallery',
-  ],
-});
+// A gallery with no photographs is an empty page: crawlable for its links,
+// out of the index and the sitemap until the first photograph is published.
+export async function generateMetadata(): Promise<Metadata> {
+  const categories = await getCategoriesWithImages();
+  const hasPhotos = categories.some((c) => c.images.length > 0);
+  return buildMetadata({
+    title: TITLE,
+    description: hasPhotos ? DESCRIPTION : EMPTY_DESCRIPTION,
+    path: PATH,
+    noIndex: !hasPhotos,
+  });
+}
 
 export default async function GalleryPage() {
   const [categories, projectPages] = await Promise.all([
@@ -45,7 +48,11 @@ export default async function GalleryPage() {
       <JsonLd
         id="gallery-jsonld"
         data={graph(
-          webPageSchema({ name: TITLE, description: DESCRIPTION, path: PATH }),
+          webPageSchema({
+            name: TITLE,
+            description: totalPhotos > 0 ? DESCRIPTION : EMPTY_DESCRIPTION,
+            path: PATH,
+          }),
           breadcrumbSchema([
             { name: 'Home', path: '/' },
             { name: 'Gallery', path: PATH },
@@ -67,14 +74,14 @@ export default async function GalleryPage() {
         title="Interior design gallery"
         subtitle={
           totalPhotos > 0
-            ? `${totalPhotos} photographs from delivered projects, grouped by room. Every price is a starting point — the final figure depends on size, materials and finishes.`
-            : 'Photographs from delivered projects, grouped by room.'
+            ? `${totalPhotos} photographs, grouped by room. Every price is a starting point; the final figure depends on size, materials and finishes.`
+            : 'No photographs are published yet. Each room below shows its starting price.'
         }
       />
 
       {categories.length === 0 ? (
         <p className="mx-auto max-w-6xl px-6 py-16 text-black/60">
-          The gallery is being put together. In the meantime, browse our{' '}
+          No rooms are listed yet. In the meantime, browse our{' '}
           <Link href="/services" className="underline">
             services and prices
           </Link>{' '}
@@ -117,8 +124,7 @@ export default async function GalleryPage() {
 
           {withPhotos.length === 0 && (
             <p className="text-black/60">
-              Photographs are being added room by room. The rooms we cover are
-              listed below.
+              The rooms we design are listed below with their starting prices.
             </p>
           )}
 
@@ -149,10 +155,7 @@ export default async function GalleryPage() {
         </div>
       )}
 
-      <CTASection
-        title="Want your room to look like this?"
-        subtitle="Share your floor plan and we will send a 3D visualisation and an itemised quote, free."
-      />
+      <CTASection title="Planning a room or a whole home?" />
     </PageShell>
   );
 }
