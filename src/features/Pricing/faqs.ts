@@ -39,6 +39,6 @@ export const PRICING_FAQS: FAQ[] = [
   {
     question: 'Do the prices change outside Kolkata?',
     answer:
-      'The tables are the Kolkata baseline. Other cities run at roughly 0.85 to 1.2 times these figures by our published city index, which the estimate calculator and each city page apply automatically.',
+      'The tables are the Kolkata baseline, and we use the same baseline across West Bengal because the modular units come from our Tangra workshop. Access to the building, floor and delivery distance can still change a quote, which is why the itemised estimate after site measurement is the figure to rely on. Projects elsewhere in India are considered on request, with pricing agreed after we have seen the brief.',
   },
 ];

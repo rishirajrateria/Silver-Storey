@@ -8,6 +8,15 @@ export type KolkataZone =
   | 'Salt Lake and New Town'
   | 'North Kolkata';
 
+export type SiliguriZone =
+  | 'Central Siliguri'
+  | 'North Siliguri'
+  | 'West Siliguri'
+  | 'East Siliguri';
+
+/** Zone of whichever city the neighbourhood belongs to. */
+export type NeighbourhoodZone = KolkataZone | SiliguriZone;
+
 export interface HomeType {
   /** e.g. "1970s cooperative flat", "Gated-township 3BHK". */
   type: string;
@@ -27,8 +36,19 @@ export interface NeighbourhoodData {
   slug: string;
   /** Display name, e.g. "Ballygunge". */
   name: string;
-  city: 'kolkata';
-  zone: KolkataZone;
+  city: 'kolkata' | 'siliguri';
+  zone: NeighbourhoodZone;
+  /**
+   * Short tag (under about 14 characters) added to the H1 and title of
+   * sibling pages that would otherwise differ only by a number, e.g.
+   * "Karunamoyee". Use only a fact the entry itself states.
+   */
+  qualifier?: string;
+  /**
+   * Optional one-sentence contrast with a sibling page, using only facts the
+   * two entries state. Rendered as "How this differs from {sibling}".
+   */
+  differsFrom?: { slug: string; text: string };
   /** Where it is and what it is known for. 25–45 words. */
   summary: string;
   /** The housing stock: eras, building types, typical ownership. 50–90 words. */

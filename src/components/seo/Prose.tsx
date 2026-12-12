@@ -1,4 +1,5 @@
 import React from 'react';
+import { SITE } from '@/lib/seo/site';
 
 /** Consistent typography for long-form SEO copy. */
 export function Prose({
@@ -50,10 +51,10 @@ export function PageHero({
 
 export function StatsRow() {
   const stats = [
-    { value: '15', label: 'Years of experience' },
-    { value: '50,000+', label: 'Sq ft transformed' },
-    { value: '45', label: 'Days to delivery' },
-    { value: '10 yr', label: 'Warranty' },
+    { value: String(SITE.stats.yearsExperience), label: 'Years of experience' },
+    { value: SITE.stats.sqftTransformed, label: 'Sq ft transformed' },
+    { value: String(SITE.stats.deliveryDays), label: 'Days to delivery' },
+    { value: `${SITE.warranty.termYears} yr`, label: 'Warranty' },
   ];
   return (
     <div className="mx-auto max-w-6xl px-6 py-8">
@@ -100,5 +101,26 @@ export function FeatureList({
         ))}
       </ul>
     </div>
+  );
+}
+
+/** A visible, honest review date for pages whose prices or policies change. */
+export function LastUpdated({
+  date = SITE.policyUpdated,
+  className = '',
+}: {
+  date?: string;
+  className?: string;
+}) {
+  const label = new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+  return (
+    <p className={`text-sm text-black/55 ${className}`}>
+      Last updated: <time dateTime={date}>{label}</time>
+    </p>
   );
 }

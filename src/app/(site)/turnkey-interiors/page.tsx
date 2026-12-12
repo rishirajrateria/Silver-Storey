@@ -26,8 +26,8 @@ import { getProjectPageLinks } from '@/lib/db/content';
 export const revalidate = 3600;
 
 const PATH = '/turnkey-interiors';
-const TITLE = 'What Is a Turnkey Interior Project? | Silver Storey';
-const DESCRIPTION = `A turnkey interior project is one where a single studio designs, manufactures, installs and hands over a finished home. What it includes, what it costs (2BHK from ${formatINR(SCOPES.find((s) => s.key === '2bhk')?.from ?? 0)}) and how it differs from hiring a contractor.`;
+const TITLE = 'Turnkey Interior Design in Kolkata: What It Includes';
+const DESCRIPTION = `What a turnkey interior project in Kolkata includes and costs (2BHK from ${formatINR(SCOPES.find((s) => s.key === '2bhk')?.from ?? 0)}), and how it differs from a contractor. ${SITE.warranty.termYears}-year warranty, itemised quote.`;
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
@@ -37,7 +37,22 @@ export const metadata: Metadata = buildMetadata({
 
 const FULL_HOME = SERVICE_BY_SLUG['full-home-interiors'];
 const { warranty } = SITE;
-const civilAddOn = ADD_ONS.find((a) => a.key === 'civil');
+
+/**
+ * What a full-home price covers, matched to the estimate calculator: the
+ * four optional add-ons (painting, electrical rework, civil changes, loose
+ * furniture) are quoted separately, so they are not listed as included.
+ */
+const INCLUDED = [
+  'Space planning and 2D layouts',
+  'Complimentary 3D visualisation of every room',
+  'Modular kitchen with branded hardware',
+  'Wardrobes, lofts and storage units',
+  'False ceiling and lighting design',
+  'TV unit, crockery unit, study and pooja unit',
+  'Electrical and plumbing coordination',
+  'A dedicated project manager and photo and video progress updates',
+];
 
 const DEFINITION = `A turnkey interior project is one where a single studio takes responsibility for everything between an empty shell and a finished, furnished home — design, manufacturing, site work, installation and handover — so that you turn the key and move in. Instead of hiring a designer, a carpenter, an electrician and a painter separately, you sign one itemised quote with one company that answers for the whole result.`;
 
@@ -45,7 +60,8 @@ const DEFINITION = `A turnkey interior project is one where a single studio take
 const ALTERNATIVES = [
   {
     model: 'Turnkey with Silver Storey',
-    design: 'Complimentary 3D design of every room before you commit',
+    design:
+      'Complimentary 3D visualisation of every room, approved before manufacturing',
     quote: 'One itemised quote for design, manufacturing and site work',
     who: 'One project manager; our workshop and our execution teams',
     warranty: `${warranty.termYears} years on modular components and workmanship`,
@@ -84,7 +100,7 @@ const FAQS: FAQ[] = [
   },
   {
     question: 'What is included in a Silver Storey turnkey project?',
-    answer: `${FULL_HOME.includes.join('; ')}. Everything is listed line by line in the itemised quote, and nothing outside that quote is charged.`,
+    answer: `${INCLUDED.join('; ')}. ${ADD_ONS.map((a) => a.label.toLowerCase()).join(', ')} are optional add-ons, quoted separately. Everything is listed line by line in the itemised quote you approve.`,
   },
   {
     question: 'How much does a turnkey home interior cost?',
@@ -95,11 +111,11 @@ const FAQS: FAQ[] = [
       )
       .join(
         ', ',
-      )}, depending on finish grade and scope. Other cities are ×0.85–1.2 by our published city index.`,
+      )}, depending on finish grade and scope. The same baseline applies across West Bengal.`,
   },
   {
     question: 'How long does a turnkey project take?',
-    answer: `Handover is within ${SITE.stats.deliveryDays} days of design approval. Modular units are manufactured in our ${SITE.address.city} workshop while site work proceeds in parallel; the design stage before approval depends on how quickly we agree layouts and finishes.`,
+    answer: `Handover is within ${SITE.stats.deliveryDays} days of design sign-off. Modular units are manufactured in our ${SITE.address.city} workshop while site work proceeds in parallel; the design stage before approval depends on how quickly we agree layouts and finishes.`,
   },
   {
     question: 'Is a turnkey project more expensive than hiring a contractor?',
@@ -121,7 +137,6 @@ export default async function TurnkeyPage() {
       name: 'How a Silver Storey turnkey interior project runs',
       description: 'Six steps from a free consultation to handover.',
       steps: PROCESS_STEPS,
-      totalTime: 'P45D',
     }),
     faqSchema(FAQS),
   );
@@ -162,7 +177,7 @@ export default async function TurnkeyPage() {
           <div className="grid gap-8 lg:grid-cols-[3fr_2fr]">
             <FeatureList
               title={`In a ${FULL_HOME.shortName.toLowerCase()} project`}
-              items={[...FULL_HOME.includes]}
+              items={INCLUDED}
             />
             <div>
               <h3 className="mb-3 text-lg font-bold text-black">What is not</h3>
@@ -173,13 +188,12 @@ export default async function TurnkeyPage() {
                   brands and carry the manufacturer&rsquo;s own warranty, not
                   ours.
                 </li>
-                {civilAddOn && (
-                  <li>
-                    <strong className="text-black">{civilAddOn.label}</strong> —
-                    quoted as separate line items when you want them, so a home
-                    that needs none does not pay for them.
-                  </li>
-                )}
+                <li>
+                  <strong className="text-black">Optional add-ons</strong> —{' '}
+                  {ADD_ONS.map((a) => a.label.toLowerCase()).join(', ')} are
+                  quoted as separate line items when you want them, so a home
+                  that needs none does not pay for them.
+                </li>
                 <li>
                   <strong className="text-black">
                     Anything not on the quote
@@ -293,8 +307,8 @@ export default async function TurnkeyPage() {
             What a turnkey project costs
           </h2>
           <p className="mb-6 max-w-2xl text-sm text-black/55 sm:text-base">
-            Kolkata baseline, from an Essential to a Luxury finish; other cities
-            ×0.85–1.2 by our published city index. {SITE.commitment}
+            Kolkata baseline, also used across West Bengal, from an Essential to
+            a Luxury finish. {SITE.commitment}
           </p>
           <div className="glass-panel overflow-hidden rounded-xl">
             <table className="w-full text-left text-sm sm:text-base">
@@ -350,21 +364,18 @@ export default async function TurnkeyPage() {
             <h2>Timeline</h2>
             <p>
               Handover is within {SITE.stats.deliveryDays} days of design
-              approval. That is possible because modular units are manufactured
-              in our {SITE.address.locality}, {SITE.address.city} workshop while
-              painting, ceiling, electrical and civil work proceed on site, and
-              because nothing starts until the design is fully approved — there
-              is no waiting on decisions mid-project.
+              sign-off. Modular units are manufactured in our{' '}
+              {SITE.address.locality}, {SITE.address.city} workshop while site
+              work proceeds, and nothing starts until the design is approved.
             </p>
             <h2>Warranty</h2>
             <p>
               Every turnkey project carries our {warranty.termYears}-year
-              warranty on {warranty.covers}. Register within{' '}
-              {warranty.registerWithinDays} days of handover and lodge any claim
-              within {warranty.claimWithinDays} days of noticing a defect. Not
-              covered: {warranty.excludes}. The{' '}
-              <Link href="/warranty">warranty page</Link> and the{' '}
-              <Link href="/terms-conditions">Terms</Link> have the detail.
+              warranty on {warranty.covers}. Not covered: {warranty.excludes}.
+              How to register and claim is on the{' '}
+              <Link href="/warranty">warranty page</Link>, and the{' '}
+              <Link href="/terms-conditions">Terms</Link> hold the clauses that
+              govern the warranty.
             </p>
           </Prose>
         </section>
@@ -385,7 +396,7 @@ export default async function TurnkeyPage() {
 
         <CTASection
           title="Start your turnkey project"
-          subtitle="Free consultation, site measurement, itemised estimate and 3D visualisation — before you commit to anything."
+          subtitle={SITE.commitment}
         />
       </div>
     </PageShell>

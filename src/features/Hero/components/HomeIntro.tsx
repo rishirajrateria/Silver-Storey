@@ -14,32 +14,28 @@ const STRIP_FACTS = [
 const LINKS = [
   { label: 'Services & prices', href: '/services' },
   { label: 'Pricing structure', href: '/pricing-structure' },
-  { label: 'Gallery', href: '/gallery' },
   {
     label: 'Interior designers in Kolkata',
     href: '/interior-designers/west-bengal/kolkata',
   },
   { label: 'Cost calculator', href: '/estimate' },
-  { label: 'Projects', href: '/projects' },
   { label: 'Blog', href: '/blog' },
 ];
 
+const KOLKATA = '/interior-designers/west-bengal/kolkata';
+const SILIGURI = '/interior-designers/west-bengal/siliguri';
+const inline = 'underline underline-offset-2 hover:text-black';
+
 /**
  * The first words a crawler meets after the video: who the studio is, where
- * it works from and how it serves the rest of the country. A Server
+ * it works from and how it serves Kolkata and the rest of West Bengal. A Server
  * Component, so the copy is in the HTML for assistants that never run
  * JavaScript.
  */
 export default function HomeIntro() {
   const facts = keyFacts().filter((f) => STRIP_FACTS.includes(f.label));
 
-  // The outstation statement opens with the phrase this paragraph leads
-  // with, so that opener is dropped rather than read twice; only its first
-  // sentence is used here — the CTA sentence is what the links row is for.
-  const outstation = SITE.serviceModel.outstation
-    .split('. ')[0]
-    .replace(/^Outside West Bengal\s+/, '');
-  const reach = `${SITE.serviceModel.hq} Outside West Bengal, ${outstation}.`;
+  const reach = `${SITE.serviceModel.hq} ${SITE.serviceModel.westBengal}`;
 
   return (
     <section
@@ -54,12 +50,63 @@ export default function HomeIntro() {
         id="home-intro-title"
         className="mb-5 max-w-3xl text-3xl font-bold tracking-tight text-black sm:text-4xl"
       >
-        Turnkey interior design, headquartered in Kolkata and working across
-        India
+        Turnkey interior design from Tangra, Kolkata, for homes and offices
+        across West Bengal
       </h2>
       <div className="max-w-3xl space-y-4 text-base leading-relaxed text-black/70 sm:text-lg">
         <p>{brandStatement()}</p>
         <p>{reach}</p>
+        <p>
+          Start with our{' '}
+          <Link href={KOLKATA} className={inline}>
+            interior designers in Kolkata
+          </Link>{' '}
+          page, or find your area among the{' '}
+          <Link href={KOLKATA} className={inline}>
+            Kolkata neighbourhoods
+          </Link>{' '}
+          we cover, such as{' '}
+          <Link href={`${KOLKATA}/ballygunge`} className={inline}>
+            Ballygunge
+          </Link>
+          ,{' '}
+          <Link href={`${KOLKATA}/salt-lake`} className={inline}>
+            Salt Lake
+          </Link>{' '}
+          and{' '}
+          <Link href={`${KOLKATA}/new-town`} className={inline}>
+            New Town
+          </Link>
+          . In north Bengal we take up{' '}
+          <Link href={SILIGURI} className={inline}>
+            interior designers in Siliguri
+          </Link>{' '}
+          from Kolkata, including{' '}
+          <Link href={`${SILIGURI}/hill-cart-road`} className={inline}>
+            Hill Cart Road
+          </Link>{' '}
+          and{' '}
+          <Link href={`${SILIGURI}/pradhan-nagar`} className={inline}>
+            Pradhan Nagar
+          </Link>
+          . For the rest of the state, see the{' '}
+          <Link href="/interior-designers/west-bengal" className={inline}>
+            West Bengal towns and districts
+          </Link>
+          . Browse our{' '}
+          <Link href="/services" className={inline}>
+            services
+          </Link>{' '}
+          and{' '}
+          <Link href="/pricing-structure" className={inline}>
+            starting prices
+          </Link>
+          , or read{' '}
+          <Link href="/how-it-works" className={inline}>
+            how a project runs
+          </Link>
+          .
+        </p>
       </div>
 
       <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">

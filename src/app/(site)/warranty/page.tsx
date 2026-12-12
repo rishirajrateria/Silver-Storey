@@ -4,7 +4,12 @@ import PageShell from '@/components/seo/PageShell';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import FAQSection from '@/components/seo/FAQSection';
 import CTASection from '@/components/seo/CTASection';
-import { PageHero, Prose, FeatureList } from '@/components/seo/Prose';
+import {
+  PageHero,
+  Prose,
+  FeatureList,
+  LastUpdated,
+} from '@/components/seo/Prose';
 import JsonLd from '@/lib/seo/JsonLd';
 import { buildMetadata } from '@/lib/seo/metadata';
 import {
@@ -22,8 +27,8 @@ export const revalidate = 3600;
 const { warranty } = SITE;
 
 const PATH = '/warranty';
-const TITLE = `${warranty.termYears}-Year Interior Warranty | Silver Storey`;
-const DESCRIPTION = `What Silver Storey’s ${warranty.termYears}-year warranty covers on modular kitchens, wardrobes and storage, what it excludes, how to register within ${warranty.registerWithinDays} days and how to claim.`;
+const TITLE = `${warranty.termYears}-Year Warranty on Kolkata Interiors | Silver Storey`;
+const DESCRIPTION = `What the ${warranty.termYears}-year warranty on Silver Storey modular kitchens and wardrobes in Kolkata covers, what it excludes, and how to register and claim.`;
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
@@ -32,7 +37,7 @@ export const metadata: Metadata = buildMetadata({
 });
 
 /** The one-line policy, built from SITE so it can never drift from the Terms. */
-const IN_SHORT = `In short: ${warranty.termYears} years on ${warranty.covers}. Register within ${warranty.registerWithinDays} days of handover and lodge a claim within ${warranty.claimWithinDays} days of noticing a defect; a failed component is replaced free of charge. Not covered: ${warranty.excludes}.`;
+const IN_SHORT = `In short: ${warranty.termYears} years on ${warranty.covers}. Register within ${warranty.registerWithinDays} days of handover and lodge a claim within ${warranty.claimWithinDays} days of noticing a defect. Not covered: ${warranty.excludes}. The Terms & Conditions hold the detailed clauses and govern every claim.`;
 
 /** Plain-language summary of the coverage table in the Terms & Conditions. */
 const MODULAR_CLAIM =
@@ -51,7 +56,7 @@ const COVERAGE = [
   },
   {
     item: 'Painting (where painted area exceeds 500 sq ft)',
-    term: 'As per on-site services policy',
+    term: 'See the Terms',
     claim: 'Replacement paint and rectification of the affected portion',
   },
   {
@@ -61,12 +66,12 @@ const COVERAGE = [
   },
   {
     item: 'Electrical work (where value exceeds ₹50,000)',
-    term: 'As per on-site services policy',
+    term: 'See the Terms',
     claim: 'Replacement material and labour to set right the failure',
   },
   {
     item: 'Plumbing work (where value exceeds ₹50,000)',
-    term: 'As per on-site services policy',
+    term: 'See the Terms',
     claim:
       'Replacement or rectification of the affected portion, as per the Terms',
   },
@@ -80,11 +85,11 @@ const COVERAGE = [
 const FAQS: FAQ[] = [
   {
     question: 'How do I register my warranty?',
-    answer: `Call ${SITE.phoneDisplay} within ${warranty.registerWithinDays} days of handover (or of moving in, whichever is earlier) and share your project details. Registration within this window is what activates the policy.`,
+    answer: `Call ${SITE.phoneDisplay} within ${warranty.registerWithinDays} days of handover and share your project details. The Terms & Conditions set out exactly when the warranty starts.`,
   },
   {
     question: 'How do I make a claim?',
-    answer: `Notify us by phone or email within 7 days of noticing a defect, and lodge the claim within ${warranty.claimWithinDays} days of discovering it. A Silver Storey representative inspects the issue and decides whether to repair on site or replace the component.`,
+    answer: `Call ${SITE.phoneDisplay} or email ${SITE.email} and lodge the claim within ${warranty.claimWithinDays} days of noticing the defect; the Terms set out the notification steps. A Silver Storey representative inspects the issue and decides whether to repair on site or replace the component.`,
   },
   {
     question: 'What is not covered?',
@@ -97,7 +102,7 @@ const FAQS: FAQ[] = [
   },
   {
     question: `Does a replacement restart the ${warranty.termYears} years?`,
-    answer: `No. A replaced part is covered for the remainder of the original term; the total never exceeds ${warranty.termYears} years from the date of possession.`,
+    answer: `No. A replaced part is covered only for the remainder of the original term, so the total does not go beyond ${warranty.termYears} years. The Terms have the clause.`,
   },
 ];
 
@@ -108,7 +113,12 @@ export default async function WarrantyPage() {
     { name: 'Warranty', path: PATH },
   ];
   const jsonLd = graph(
-    webPageSchema({ name: TITLE, description: DESCRIPTION, path: PATH }),
+    webPageSchema({
+      name: TITLE,
+      description: DESCRIPTION,
+      path: PATH,
+      dateModified: SITE.policyUpdated,
+    }),
     breadcrumbSchema(crumbs),
     faqSchema(FAQS),
   );
@@ -118,12 +128,15 @@ export default async function WarrantyPage() {
       <div>
         <JsonLd data={jsonLd} />
         <PageHero
-          eyebrow="Peace of mind, in writing"
+          eyebrow="Warranty"
           title={`Our ${warranty.termYears}-Year Warranty`}
           subtitle={`Every modular kitchen, wardrobe and storage unit we build is covered for ${warranty.termYears} years — ${warranty.covers}. A failed component is replaced free of charge; labour, installation and transport on a claim follow the Terms. Here is exactly what that means.`}
         >
           <Breadcrumbs items={crumbs} />
         </PageHero>
+        <div className="mx-auto max-w-5xl px-6">
+          <LastUpdated />
+        </div>
 
         <section className="mx-auto max-w-5xl px-6 pt-2 pb-6">
           <p className="glass-panel rounded-xl px-6 py-4 text-sm leading-relaxed text-black sm:text-base">
@@ -181,12 +194,10 @@ export default async function WarrantyPage() {
           <Prose>
             <h2>Why we can offer ten years</h2>
             <p>
-              Our modular units are manufactured in our own Kolkata workshop
-              from BWP (boiling-water-proof) plywood with Hettich and Ebco
-              hardware, and installed by our own teams rather than
-              subcontractors. Because we control every step — materials,
-              machining, edge-banding, installation — we know exactly how the
-              product behaves over a decade, and we stand behind it.
+              Our modular units are manufactured in our own workshop in Tangra,
+              Kolkata, and installed by our execution teams, so one company
+              answers for both the product and its installation. The{' '}
+              {warranty.termYears}-year term covers {warranty.covers}.
             </p>
             <h2>How it works</h2>
           </Prose>
@@ -204,7 +215,7 @@ export default async function WarrantyPage() {
               title="Claiming"
               columns={1}
               items={[
-                'Tell us within 7 days of noticing a defect',
+                'Call or email us as soon as you notice a defect',
                 `Lodge the claim within ${warranty.claimWithinDays} days of discovery`,
                 'A representative inspects and repairs on site or replaces the part',
               ]}
@@ -233,17 +244,17 @@ export default async function WarrantyPage() {
               </li>
             </ul>
             <p>
-              Countertops, appliances, sanitaryware and lighting are covered by
-              their manufacturers (Kohler, Havells, Philips and others); we
-              coordinate those claims for you.
+              Countertops, appliances, sanitaryware, fittings and lighting carry
+              their manufacturers’ own warranty; the Terms explain how we
+              process those claims with the brand.
             </p>
           </Prose>
         </section>
 
         <FAQSection faqs={FAQS} />
         <CTASection
-          title="Design once, enjoy for decades"
-          subtitle="Free consultation, 3D design and an itemised quote — with the warranty written into it."
+          title="Plan your interiors with Silver Storey"
+          subtitle={SITE.commitment}
         />
       </div>
     </PageShell>

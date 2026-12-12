@@ -42,7 +42,7 @@ function describe(name: string, price: string, count: number): string {
       ? `${count} ${count === 1 ? 'photograph' : 'photographs'} of finished ${name.toLowerCase()} interiors by Silver Storey`
       : `${name} interior design by Silver Storey`;
   const rupees = /^\s*₹/.test(price) ? price.trim() : `₹${price.trim()}`;
-  return `${lead}, from ${rupees} onwards. Turnkey design and execution across India, with 3D visualisation and a 10-year warranty.`;
+  return `${lead}, from ${rupees} onwards. Turnkey design and execution in Kolkata and West Bengal, with 3D visualisation and a 10-year warranty.`;
 }
 
 export async function generateMetadata({

@@ -111,13 +111,19 @@ export default function EstimateCalculator({
   }
 
   const grouped = useMemo(() => {
-    const byState = new Map<string, CityOption[]>();
-    for (const c of cities) {
-      const list = byState.get(c.state) ?? [];
-      list.push(c);
-      byState.set(c.state, list);
-    }
-    return [...byState.entries()].sort(([a], [b]) => a.localeCompare(b));
+    // Kolkata first, then every other West Bengal city and town A–Z.
+    const wb = cities.filter((c) => c.state === 'west-bengal');
+    const home = wb.filter((c) => c.slug === 'kolkata');
+    const rest = wb
+      .filter((c) => c.slug !== 'kolkata')
+      .sort((a, b) => a.name.localeCompare(b.name));
+    return [
+      ['Kolkata', home],
+      ['Other cities and towns in West Bengal', rest],
+    ].filter(([, list]) => (list as CityOption[]).length) as [
+      string,
+      CityOption[],
+    ][];
   }, [cities]);
 
   return (
@@ -129,11 +135,11 @@ export default function EstimateCalculator({
             1. Where is the home?
           </h2>
           <p className={stepHint}>
-            Labour, logistics and material rates differ by city; we price every
-            city against our Kolkata baseline.
+            Every city and town in West Bengal is priced from our Kolkata
+            baseline, since the same workshop in Tangra makes the modular units.
           </p>
           <label className="block">
-            <span className="sr-only">City</span>
+            <span className="sr-only">City or town</span>
             <select
               value={citySlug}
               onChange={(e) => setCitySlug(e.target.value)}

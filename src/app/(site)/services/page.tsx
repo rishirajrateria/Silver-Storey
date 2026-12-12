@@ -4,8 +4,7 @@ import PageShell from '@/components/seo/PageShell';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import FAQSection from '@/components/seo/FAQSection';
 import CTASection from '@/components/seo/CTASection';
-import LinkGrid from '@/components/seo/LinkGrid';
-import { PageHero, Prose, StatsRow } from '@/components/seo/Prose';
+import { PageHero, Prose } from '@/components/seo/Prose';
 import JsonLd from '@/lib/seo/JsonLd';
 import { buildMetadata } from '@/lib/seo/metadata';
 import {
@@ -18,16 +17,21 @@ import {
 } from '@/lib/seo/schema';
 import { SITE } from '@/lib/seo/site';
 import { getProjectPageLinks } from '@/lib/db/content';
-import { SERVICES, SERVICE_CATEGORIES, servicePath } from '@/lib/services';
+import {
+  SERVICES,
+  SERVICE_CATEGORIES,
+  servicePath,
+  serviceKolkataPath,
+  serviceSiliguriPath,
+} from '@/lib/services';
 import { formatINR } from '@/lib/locations/content';
-import { TIER1_CITIES, cityPath } from '@/lib/locations';
 
 export const revalidate = 3600;
 
 const PATH = '/services';
-const TITLE = 'Interior Design Services & Prices | Silver Storey';
+const TITLE = 'Interior Design Services in Kolkata | Silver Storey';
 const DESCRIPTION =
-  'Explore Silver Storey interior design services — full home packages, 1/2/3/4 BHK interiors, modular kitchens, wardrobes, false ceilings, villas and commercial spaces — with transparent starting prices.';
+  'Interior design services in Kolkata and West Bengal: full homes, 1 to 4BHK, kitchens, wardrobes, villas and offices, with prices and free 3D design.';
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
@@ -75,7 +79,10 @@ export default async function ServicesPage() {
     breadcrumbSchema(crumbs),
     itemListSchema({
       name: 'Interior design services',
-      items: SERVICES.map((s) => ({ name: s.name, path: servicePath(s) })),
+      items: SERVICES.flatMap((s) => [
+        { name: `${s.name} in Kolkata`, path: serviceKolkataPath(s) },
+        { name: `${s.name} in Siliguri`, path: serviceSiliguriPath(s) },
+      ]),
     }),
     faqSchema(FAQS),
   );
@@ -84,22 +91,23 @@ export default async function ServicesPage() {
     <PageShell projectPages={projectPages}>
       <JsonLd data={jsonLd} />
       <PageHero
-        eyebrow="Services & pricing"
-        title="Interior Design Services"
-        subtitle="Everything from a single wardrobe to a complete villa — designed in 3D, priced line by line, delivered in 45 days and backed by a 10-year warranty."
+        eyebrow="Kolkata and West Bengal · services & pricing"
+        title="Interior Design Services in Kolkata and West Bengal"
+        subtitle="Everything from a single wardrobe to a complete villa: designed in 3D, priced line by line, delivered within 45 days of design sign-off and backed by a 10-year warranty on modular components and workmanship."
       >
         <Breadcrumbs items={crumbs} />
       </PageHero>
-      <StatsRow />
 
       <section className="mx-auto max-w-4xl px-6 py-10">
         <Prose>
           <p>
-            Silver Storey offers interior design as clearly scoped,
-            transparently priced packages. Pick a room, a home size or a
-            complete package below; every page explains exactly what is
-            included, which materials we use and what it typically costs, so you
-            can plan your budget before we even meet.
+            Silver Storey is a Kolkata interior design studio with its head
+            office and workshop in Tangra. Each service is a clearly scoped,
+            itemised package. Pick a room, a home size or a complete package
+            below: the Kolkata page for each service shows the starting price,
+            what is included and the questions Kolkata homes raise, the Siliguri
+            page covers the same service for Siliguri homes (served from
+            Kolkata), and a general page explains the materials and process.
           </p>
         </Prose>
       </section>
@@ -122,12 +130,14 @@ export default async function ServicesPage() {
             <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {list.map((s) => (
                 <li key={s.slug}>
-                  <Link
-                    href={servicePath(s)}
-                    className="glass-panel glass-lift flex h-full flex-col rounded-xl p-6"
-                  >
+                  <div className="glass-panel glass-lift flex h-full flex-col rounded-xl p-6">
                     <h3 className="mb-2 text-lg font-bold text-black">
-                      {s.name}
+                      <Link
+                        href={serviceKolkataPath(s)}
+                        className="underline-offset-2 hover:underline"
+                      >
+                        {s.name} in Kolkata
+                      </Link>
                     </h3>
                     <p className="mb-4 line-clamp-3 flex-1 text-sm text-black/60">
                       {s.description}
@@ -135,27 +145,31 @@ export default async function ServicesPage() {
                     {s.startingPriceINR && (
                       <span className="text-sm font-semibold text-[#6b1a1a]">
                         {s.category === 'commercial'
-                          ? `From ₹${s.startingPriceINR.toLocaleString('en-IN')}/sq ft`
-                          : `From ${formatINR(s.startingPriceINR)}`}
+                          ? `Kolkata, from ₹${s.startingPriceINR.toLocaleString('en-IN')}/sq ft`
+                          : `Kolkata, from ${formatINR(s.startingPriceINR)}`}
                       </span>
                     )}
-                  </Link>
+                    <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-black/60">
+                      <Link
+                        href={serviceSiliguriPath(s)}
+                        className="underline underline-offset-2"
+                      >
+                        {s.shortName} in Siliguri
+                      </Link>
+                      <Link
+                        href={servicePath(s)}
+                        className="underline underline-offset-2"
+                      >
+                        Materials and process
+                      </Link>
+                    </div>
+                  </div>
                 </li>
               ))}
             </ul>
           </section>
         );
       })}
-
-      <LinkGrid
-        id="cities"
-        title="Interior design services by city"
-        columns={4}
-        items={TIER1_CITIES.map((c) => ({
-          name: `Interior Designers in ${c.name}`,
-          path: cityPath(c),
-        }))}
-      />
 
       <FAQSection faqs={FAQS} />
       <CTASection />

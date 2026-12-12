@@ -2,14 +2,10 @@ import React from 'react';
 import Link from 'next/link';
 import { SITE } from '@/lib/seo/site';
 import SocialLinks from '@/components/SocialLinks';
-import { SERVICES, servicePath } from '@/lib/services';
-import {
-  TIER1_CITIES,
-  STATES,
-  cityPath,
-  statePath,
-  CITIES,
-} from '@/lib/locations';
+import { SERVICES, servicePath, serviceSiliguriPath } from '@/lib/services';
+import { CITIES, cityPath } from '@/lib/locations';
+import { DISTRICT_PLAN } from '@/lib/locations/districts/plan';
+import { NEIGHBOURHOOD_PLAN } from '@/lib/locations/neighbourhoods/plan';
 import { BLOG_CATEGORIES, categoryPath } from '@/lib/blog/categories';
 import type { CategoryCard } from '@/lib/db/content';
 
@@ -23,7 +19,10 @@ const COMPANY_LINKS = [
   { label: 'What is turnkey?', href: '/turnkey-interiors' },
   { label: 'Pricing Structure', href: '/pricing-structure' },
   { label: 'Compare', href: '/compare' },
-  { label: 'Interior Designers in India', href: '/interior-designers' },
+  {
+    label: 'Interior Designers in West Bengal',
+    href: '/interior-designers/west-bengal',
+  },
   { label: 'All Services', href: '/services' },
   { label: 'Projects', href: '/projects' },
   { label: 'Gallery', href: '/gallery' },
@@ -60,6 +59,36 @@ function Column({
 const linkCls =
   'inline-block py-1 text-sm text-white/75 transition-colors hover:text-white';
 
+/** A few Kolkata neighbourhood pages to link from every footer. */
+const POPULAR_NEIGHBOURHOODS = [
+  'ballygunge',
+  'alipore',
+  'salt-lake',
+  'new-town',
+  'jadavpur',
+  'behala',
+  'tangra',
+  'park-street',
+  'dum-dum',
+  'garia',
+];
+
+/** The biggest Siliguri addresses and a few Siliguri services, linked from every footer. */
+const POPULAR_SILIGURI_NEIGHBOURHOODS = [
+  'hill-cart-road',
+  'sevoke-road',
+  'pradhan-nagar',
+  'matigara',
+  'bagdogra',
+  'champasari',
+];
+const POPULAR_SILIGURI_SERVICES = [
+  'full-home-interiors',
+  'modular-kitchen',
+  '2bhk-interior-design',
+  'renovation-remodeling',
+];
+
 /**
  * Site-wide footer with the full internal-link mesh: services, cities,
  * states, blog categories, company pages and NAP data. Rendered from the root
@@ -72,10 +101,20 @@ export default function SiteFooter({
   categories?: CategoryCard[];
 }) {
   const year = new Date().getFullYear();
-  const popularCities = [
-    ...TIER1_CITIES,
-    ...CITIES.filter((c) => c.tier === 2),
-  ].slice(0, 28);
+  const kolkata = CITIES.find((c) => c.slug === 'kolkata');
+  const otherCities = CITIES.filter(
+    (c) => c.state === 'west-bengal' && c.slug !== 'kolkata' && c.tier <= 2,
+  ).slice(0, 12);
+  const popularCities = kolkata ? [kolkata, ...otherCities] : otherCities;
+  const neighbourhoods = POPULAR_NEIGHBOURHOODS.map((slug) =>
+    NEIGHBOURHOOD_PLAN.find((n) => n.slug === slug && n.city === 'kolkata'),
+  ).filter((n): n is NonNullable<typeof n> => Boolean(n));
+  const silNeighbourhoods = POPULAR_SILIGURI_NEIGHBOURHOODS.map((slug) =>
+    NEIGHBOURHOOD_PLAN.find((n) => n.slug === slug && n.city === 'siliguri'),
+  ).filter((n): n is NonNullable<typeof n> => Boolean(n));
+  const silServices = POPULAR_SILIGURI_SERVICES.map((slug) =>
+    SERVICES.find((sv) => sv.slug === slug),
+  ).filter((sv): sv is NonNullable<typeof sv> => Boolean(sv));
 
   return (
     <footer
@@ -126,11 +165,11 @@ export default function SiteFooter({
             </div>
           </div>
           <div className="grid gap-8 sm:grid-cols-2 lg:col-span-7">
-            <Column title="Head office">
+            <Column title="Head office and workshop">
               <address className="text-sm leading-relaxed text-white/75 not-italic">
                 {SITE.address.street},<br />
                 {SITE.address.city}, {SITE.address.region}{' '}
-                {SITE.address.postalCode}, India
+                {SITE.address.postalCode}, {SITE.address.countryName}
               </address>
               <p className="mt-3 text-sm text-white/75">
                 <a href={`mailto:${SITE.email}`} className="hover:text-white">
@@ -151,21 +190,21 @@ export default function SiteFooter({
                 </a>
               </p>
               <p className="mt-3 text-xs text-white/50">
-                Mon–Sat, 10:00–19:00 IST · Pan-India projects
+                Mon–Sat, 10:00–19:00 IST · Kolkata and West Bengal
               </p>
             </Column>
             <Column title="Why Silver Storey">
               <ul className="space-y-1.5 text-sm text-white/75">
                 <li>Complimentary 3D visualisation</li>
                 <li>Transparent, itemised pricing</li>
-                <li>Delivery in 45 days</li>
+                <li>Delivery within 45 days of design sign-off</li>
                 <li>10-year warranty</li>
                 <li>
                   {SITE.stats.yearsExperience} years ·{' '}
                   {SITE.stats.sqftTransformed} sq ft delivered
                 </li>
                 <li className="text-white/50">
-                  Partners: {SITE.brandPartners.join(', ')}
+                  Brands we specify: {SITE.brandPartners.join(', ')}
                 </li>
               </ul>
             </Column>
@@ -189,7 +228,7 @@ export default function SiteFooter({
               ))}
             </ul>
           </Column>
-          <Column title="Interior designers by city">
+          <Column title="Interior designers in West Bengal">
             <ul>
               {popularCities.map((c) => (
                 <li key={c.slug}>
@@ -200,10 +239,10 @@ export default function SiteFooter({
               ))}
               <li>
                 <Link
-                  href="/interior-designers"
+                  href="/interior-designers/west-bengal"
                   className={`${linkCls} font-semibold text-white`}
                 >
-                  All {CITIES.length} cities →
+                  All Kolkata and West Bengal pages →
                 </Link>
               </li>
             </ul>
@@ -263,26 +302,88 @@ export default function SiteFooter({
           </Column>
         </div>
 
-        {/* States */}
+        {/* Kolkata neighbourhoods and West Bengal districts */}
         <div className="border-b border-white/10 py-10">
           <h2 className="mb-4 text-xs font-semibold tracking-[0.2em] text-white/60 uppercase">
-            Interior designers by state & union territory
+            Kolkata neighbourhoods
           </h2>
           <p className="text-sm leading-7 text-white/70">
-            {STATES.map((s, i) => (
-              <React.Fragment key={s.slug}>
+            {neighbourhoods.map((n) => (
+              <React.Fragment key={n.slug}>
                 <Link
-                  href={statePath(s)}
+                  href={`/interior-designers/west-bengal/kolkata/${n.slug}`}
                   prefetch={false}
                   className="hover:text-white"
                 >
-                  {s.name}
+                  {n.name}
                 </Link>
-                {i < STATES.length - 1 && (
-                  <span className="text-white/30"> · </span>
-                )}
+                <span className="text-white/30"> · </span>
               </React.Fragment>
             ))}
+            <Link
+              href="/interior-designers/west-bengal/kolkata"
+              className="font-semibold text-white"
+            >
+              All Kolkata neighbourhoods
+            </Link>
+          </p>
+          <h2 className="mt-8 mb-4 text-xs font-semibold tracking-[0.2em] text-white/60 uppercase">
+            Siliguri
+          </h2>
+          <p className="text-sm leading-7 text-white/70">
+            {silNeighbourhoods.map((n) => (
+              <React.Fragment key={n.slug}>
+                <Link
+                  href={`/interior-designers/west-bengal/siliguri/${n.slug}`}
+                  prefetch={false}
+                  className="hover:text-white"
+                >
+                  {n.name}
+                </Link>
+                <span className="text-white/30"> · </span>
+              </React.Fragment>
+            ))}
+            {silServices.map((sv) => (
+              <React.Fragment key={sv.slug}>
+                <Link
+                  href={serviceSiliguriPath(sv)}
+                  prefetch={false}
+                  className="hover:text-white"
+                >
+                  {sv.shortName} in Siliguri
+                </Link>
+                <span className="text-white/30"> · </span>
+              </React.Fragment>
+            ))}
+            <Link
+              href="/interior-designers/west-bengal/siliguri"
+              className="font-semibold text-white"
+            >
+              Interior designers in Siliguri
+            </Link>
+          </p>
+          <h2 className="mt-8 mb-4 text-xs font-semibold tracking-[0.2em] text-white/60 uppercase">
+            West Bengal districts
+          </h2>
+          <p className="text-sm leading-7 text-white/70">
+            {DISTRICT_PLAN.map((d) => (
+              <React.Fragment key={d.slug}>
+                <Link
+                  href={`/interior-designers/west-bengal/districts/${d.slug}`}
+                  prefetch={false}
+                  className="hover:text-white"
+                >
+                  {d.name}
+                </Link>
+                <span className="text-white/30"> · </span>
+              </React.Fragment>
+            ))}
+            <Link
+              href="/interior-designers/west-bengal"
+              className="font-semibold text-white"
+            >
+              All of West Bengal
+            </Link>
           </p>
         </div>
 
@@ -290,7 +391,7 @@ export default function SiteFooter({
         <div className="flex flex-col gap-3 pt-8 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {SITE.legalName}. All rights reserved. Interior designers
-            headquartered in Kolkata, serving all of India.
+            headquartered in Kolkata, serving Kolkata and West Bengal.
           </p>
           <p className="flex flex-wrap gap-4">
             <Link href="/sitemap-index.xml" className="hover:text-white">

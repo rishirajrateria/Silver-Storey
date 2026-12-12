@@ -7,7 +7,7 @@ export const KOLKATA_LIVING_ARTICLES: Article[] = [
     slug: 'damp-seepage-fixes-before-interiors-kolkata-flat',
     title: 'Damp in Kolkata Flats: Fix It Before Interiors',
     description:
-      'How to find the source of damp in a Kolkata flat, what to repair before wardrobes and paint go in, and which interiors to hold back until walls are dry.',
+      'Damp in Kolkata flats: find the source, repair it before interiors and hold back what must wait until walls are dry. Free 3D design.',
     category: 'city-guides',
     tags: [
       'damp walls Kolkata',
@@ -191,17 +191,19 @@ export const KOLKATA_LIVING_ARTICLES: Article[] = [
       },
     ],
     related: [
-      'interior-design-for-humid-coastal-cities',
-      'interior-designers-in-kolkata-guide',
-      'plywood-vs-hdhmr-vs-mdf',
       'old-south-kolkata-flat-renovation-cost',
+      'bathroom-renovation-cost-kolkata',
+      'interior-design-for-humid-coastal-cities',
+      'heritage-old-kolkata-house-interiors-keep-and-modernise',
+      'interior-designers-in-kolkata-guide',
     ],
   },
   {
     slug: 'bengali-kitchen-design-ventilation-chimney-fish-mustard-oil',
     title: 'Bengali Kitchen Design: Chimney and Ventilation',
+    metaTitle: 'Bengali Kitchen Design in Kolkata: Chimney and Ventilation',
     description:
-      'Layout, chimney, ventilation and finish choices for a Bengali kitchen that copes with fish frying, mustard oil and heavy tadka without lingering smells.',
+      'Bengali kitchen design in Kolkata: layout, chimney, ventilation and finishes that cope with fish frying and mustard oil. Free 3D design.',
     category: 'modular-kitchen',
     tags: [
       'Bengali kitchen design',
@@ -359,16 +361,18 @@ export const KOLKATA_LIVING_ARTICLES: Article[] = [
       },
     ],
     related: [
-      'modular-kitchen-cost-guide',
+      'modular-kitchen-cost-in-kolkata',
       'modular-kitchen-layouts-guide',
       'plywood-vs-hdhmr-vs-mdf',
+      'modular-kitchen-cost-guide',
     ],
   },
   {
     slug: 'thakur-ghar-pooja-room-design-bengali-homes',
     title: 'Thakur Ghar Design for Bengali Homes',
+    metaTitle: 'Thakur Ghar Design for Bengali Homes in Kolkata',
     description:
-      'Size, placement, materials and ventilation for a thakur ghar or pooja room in a Bengali home or flat, with vastu treated as tradition and not science.',
+      'Thakur ghar design for Bengali homes in Kolkata flats: size, placement, materials and ventilation, with vastu as tradition. Free 3D design.',
     category: 'vastu-wellbeing',
     tags: [
       'thakur ghar design',
@@ -517,8 +521,9 @@ export const KOLKATA_LIVING_ARTICLES: Article[] = [
   {
     slug: 'plan-home-interiors-before-durga-puja-timeline',
     title: 'Planning Home Interiors Before Durga Puja',
+    metaTitle: 'Planning Home Interiors Before Durga Puja in Kolkata',
     description:
-      'A realistic way to plan home interiors so your Kolkata flat is ready before Durga Puja, counting back from the festival and from our 45-day delivery.',
+      'Plan home interiors in Kolkata before Durga Puja by counting back from the festival: delivery takes 45 days after design sign-off. Free 3D design.',
     category: 'planning-process',
     tags: [
       'interiors before Durga Puja',
@@ -678,6 +683,7 @@ export const KOLKATA_LIVING_ARTICLES: Article[] = [
       },
     ],
     related: [
+      'how-long-do-home-interiors-take-2bhk-3bhk',
       'how-to-choose-an-interior-designer-in-india',
       '2bhk-interior-design-cost',
       'how-to-read-an-interior-design-quote',
@@ -687,7 +693,7 @@ export const KOLKATA_LIVING_ARTICLES: Article[] = [
     slug: 'heritage-old-kolkata-house-interiors-keep-and-modernise',
     title: 'Old Kolkata House Interiors: Keep or Change',
     description:
-      'How to plan interiors for an old or heritage Kolkata house: high ceilings, red oxide floors and lime walls, and what to restore, protect or modernise.',
+      'Old Kolkata house interiors: what to restore, protect or modernise, from red oxide floors to lime walls and high ceilings. Free 3D design.',
     category: 'design-ideas',
     tags: [
       'heritage house interiors',
@@ -853,11 +859,11 @@ export const KOLKATA_LIVING_ARTICLES: Article[] = [
       },
     ],
     related: [
+      'old-south-kolkata-flat-renovation-cost',
+      'damp-seepage-fixes-before-interiors-kolkata-flat',
       'interior-designers-in-kolkata-guide',
       'false-ceiling-design-guide',
       'interior-design-for-humid-coastal-cities',
-      'old-south-kolkata-flat-renovation-cost',
-      'housing-society-permission-for-interior-work',
     ],
   },
 ];

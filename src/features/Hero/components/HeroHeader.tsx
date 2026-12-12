@@ -2,9 +2,10 @@
 
 import React, { useEffect, useRef } from 'react';
 import { SITE } from '@/lib/seo/site';
+import EstimatePopup from '@/components/EstimatePopup';
 import { HERO_VIDEO, HERO_VIDEO_POSTER, HERO_VIDEO_WEBM } from '../media';
 
-const TAGLINE = `Turnkey home and office interiors with complimentary 3D visualisation, itemised pricing and delivery within ${SITE.stats.deliveryDays} days of design approval.`;
+const TAGLINE = `Turnkey home and office interiors with complimentary 3D visualisation, itemised pricing and delivery within ${SITE.stats.deliveryDays} days of design sign-off.`;
 
 export default function HeroHeader() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -68,17 +69,29 @@ export default function HeroHeader() {
         </div>
 
         <p className="mb-3 text-sm tracking-normal text-white/90 uppercase">
-          INTRODUCING THE SILVER STOREY LIVING
+          {SITE.address.locality}, {SITE.address.city} since {SITE.foundingYear}
         </p>
 
         <h1 className="font-regular max-w-4xl text-3xl leading-[1.08] tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
           Interior Designers in Kolkata{' '}
-          <span className="block">&amp; Across India</span>
+          <span className="block">&amp; West Bengal</span>
         </h1>
 
         <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
           {TAGLINE}
         </p>
+
+        <div className="mt-6 flex w-full max-w-sm flex-col items-center gap-3 sm:max-w-none sm:flex-row sm:justify-center">
+          <EstimatePopup className="btn-bump flex w-full items-center justify-center rounded-full bg-white px-8 py-3 text-sm font-semibold text-black sm:w-auto">
+            Get a free estimate
+          </EstimatePopup>
+          <a
+            href={`tel:${SITE.phoneE164}`}
+            className="btn-bump flex w-full items-center justify-center rounded-full border border-white/80 px-8 py-3 text-sm font-medium text-white sm:w-auto"
+          >
+            Call {SITE.phoneDisplay}
+          </a>
+        </div>
       </div>
     </>
   );

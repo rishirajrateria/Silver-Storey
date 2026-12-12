@@ -36,8 +36,8 @@ import { formatINR } from '@/lib/locations/content';
 export const revalidate = 3600;
 
 const HOME_TITLE =
-  'Interior Designers in Kolkata & Across India | Silver Storey';
-const HOME_DESCRIPTION = `Turnkey interior designers headquartered in Kolkata, working across India. Free 3D visualisation, itemised pricing, ${SITE.stats.deliveryDays}-day delivery, ${SITE.warranty.termYears}-year warranty.`;
+  'Interior Designers in Kolkata & West Bengal | Silver Storey';
+const HOME_DESCRIPTION = `Turnkey interior designers in Tangra, Kolkata for homes and offices across West Bengal. Free 3D design, itemised quotes, ${SITE.stats.deliveryDays}-day delivery after sign-off.`;
 
 export const metadata: Metadata = buildMetadata({
   title: HOME_TITLE,
@@ -56,11 +56,11 @@ function from(slug: string) {
 const HOME_FAQS = [
   {
     question: 'Why choose Silver Storey as your interior designer?',
-    answer: `Every project gets four things: complimentary 3D visualisation so you see the design before it is built, itemised pricing you approve before work begins, delivery within ${SITE.stats.deliveryDays} days of design approval from our own Kolkata workshop, and a ${SITE.warranty.termYears}-year warranty on modular components and workmanship.`,
+    answer: `Every project gets four things: complimentary 3D visualisation so you see the design before it is built, itemised pricing you approve before work begins, delivery within ${SITE.stats.deliveryDays} days of design sign-off from our own Kolkata workshop, and a ${SITE.warranty.termYears}-year warranty on modular components and workmanship.`,
   },
   {
-    question: 'Where is Silver Storey located and which cities do you serve?',
-    answer: `Our head office and manufacturing workshop are at ${SITE.address.street}, ${SITE.address.city} ${SITE.address.postalCode}, ${SITE.address.region}. Kolkata and West Bengal are our home market, with site visits and showroom appointments. ${SITE.serviceModel.outstation}`,
+    question: 'Where is Silver Storey located and which areas do you serve?',
+    answer: `Our head office and manufacturing workshop are at ${SITE.address.street}, ${SITE.address.city} ${SITE.address.postalCode}, ${SITE.address.region}. Kolkata and West Bengal are our home market. Site visits and workshop visits are by appointment. ${SITE.serviceModel.westBengal} ${SITE.serviceModel.outstation}`,
   },
   {
     question: 'How much does interior design cost with Silver Storey?',
@@ -72,7 +72,7 @@ const HOME_FAQS = [
   },
 ];
 
-const HOW_TO_DESCRIPTION = `Six steps from a free consultation to handover in ${SITE.stats.deliveryDays} days.`;
+const HOW_TO_DESCRIPTION = `Six steps from a free consultation to handover, which takes ${SITE.stats.deliveryDays} days from design sign-off.`;
 
 /** The HowTo schema's steps, on the page where people can read them. */
 function HowItWorks() {
@@ -141,7 +141,6 @@ export default async function Home() {
       name: 'How Silver Storey designs and delivers your home',
       description: HOW_TO_DESCRIPTION,
       steps: PROCESS_STEPS,
-      totalTime: 'P45D',
     }),
     faqSchema(HOME_FAQS),
     ...videos.map((v) =>

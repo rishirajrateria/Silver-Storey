@@ -20,9 +20,9 @@ import { getProjectPageLinks } from '@/lib/db/content';
 export const revalidate = 3600;
 
 const PATH = '/compare';
-const TITLE = 'Silver Storey vs Livspace, HomeLane & Others: How to Compare';
+const TITLE = 'How to Compare Interior Designers in Kolkata | Silver Storey';
 const DESCRIPTION =
-  'Ten things to compare before choosing an interior brand: design fee, 3D before commitment, itemised quote, warranty, timeline, payment, and what to ask.';
+  'Ten things to compare before choosing an interior design company in Kolkata: design fee, 3D, quote, warranty, timeline and payment. 45 days after sign-off.';
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
@@ -44,8 +44,8 @@ const ROWS = [
     ask: 'Is there a design fee, and is it refunded against the project if I go ahead?',
   },
   {
-    what: '3D before you commit',
-    us: 'Every room is rendered in 3D and revised until you approve it — before the contract and before the 50% advance.',
+    what: '3D before manufacturing',
+    us: 'Every room is rendered in 3D and revised until you approve it. Nothing is manufactured before you approve the design, and the 50% advance is due only at contract signing, after approval.',
     ask: 'Do I see 3D renders of my own home before I pay an advance, and how many revisions are included?',
   },
   {
@@ -60,7 +60,7 @@ const ROWS = [
   },
   {
     what: 'Who executes on site',
-    us: 'Our execution teams under a dedicated project manager, with weekly photo and video progress reports.',
+    us: 'Our execution teams under a dedicated project manager, with photo and video progress updates.',
     ask: 'Who is on site — the brand’s employees or a subcontracted crew — and who is my single point of contact?',
   },
   {
@@ -70,7 +70,7 @@ const ROWS = [
   },
   {
     what: 'Timeline',
-    us: `Handover within ${SITE.stats.deliveryDays} days of design approval.`,
+    us: `Handover within ${SITE.stats.deliveryDays} days of design sign-off.`,
     ask: 'How many days from design approval to handover, and is that written into the contract?',
   },
   {
@@ -80,13 +80,13 @@ const ROWS = [
   },
   {
     what: 'Local presence',
-    us: `Head office and workshop in ${SITE.address.locality}, ${SITE.address.city}; site visits and showroom appointments across Kolkata and West Bengal; outstation projects supervised with weekly reports.`,
+    us: `Head office and workshop in ${SITE.address.locality}, ${SITE.address.city}; site visits and workshop visits are by appointment; projects elsewhere in India are considered on request.`,
     ask: 'Is there a studio or workshop I can visit near me, and who will I meet in person?',
   },
   {
     what: 'Track record',
-    us: `Founded in ${SITE.foundingYear} by ${SITE.founders.map((f) => f.name).join(' and ')}; ${SITE.stats.yearsExperience} years of experience, ${SITE.stats.sqftTransformed} sq ft delivered.`,
-    ask: 'How long has the company been operating, who runs it, and can I see completed projects?',
+    us: `Founded in ${SITE.foundingYear} by ${SITE.founders.map((f) => f.name).join(' and ')}. Client reviews and project case studies are not published on this site yet.`,
+    ask: 'How long has the company been operating, who runs it, and what can I check for myself, such as reviews, registrations and past clients?',
   },
 ];
 
@@ -100,7 +100,7 @@ const FAQS: FAQ[] = [
     question:
       'What is the difference between an online interior brand and a studio like Silver Storey?',
     answer:
-      'The words describe a business model, not quality. Online brands typically sell through a platform and a network of partner designers and vendors; a studio designs, manufactures and executes under one roof. The useful comparison is not the label but the answers to the questions on this page — who draws, who makes, who builds, what is warranted and when you pay.',
+      'The words describe a business model, not quality. Some online brands sell through a platform with separate designers and vendors; a studio such as ours designs, manufactures and executes from one company. The useful comparison is not the label but the answers to the questions on this page — who draws, who makes, who builds, what is warranted and when you pay.',
   },
   {
     question:
@@ -109,8 +109,8 @@ const FAQS: FAQ[] = [
       'Because a quote is only comparable when the scope, materials, hardware brands, warranty and timeline behind it are the same. Two quotes that differ by a lakh may differ by far more once you add a design fee, a shorter warranty or extras that appear during execution.',
   },
   {
-    question: 'Does Silver Storey work in the cities the online brands cover?',
-    answer: SITE.serviceModel.outstation,
+    question: 'Does Silver Storey work in every city the online brands cover?',
+    answer: `${SITE.serviceModel.westBengal} ${SITE.serviceModel.outstation}`,
   },
   {
     question: 'How do I compare quotes fairly?',
@@ -231,7 +231,7 @@ export default async function ComparePage() {
         <FAQSection faqs={FAQS} />
         <CTASection
           title="Put the questions to us first"
-          subtitle="Book a free consultation and ask every question on this page — the estimate and 3D design cost nothing."
+          subtitle="Book a free consultation and ask every question on this page."
         />
       </div>
     </PageShell>

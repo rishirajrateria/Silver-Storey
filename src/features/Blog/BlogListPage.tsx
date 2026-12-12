@@ -18,6 +18,11 @@ interface Props {
   categories?: { name: string; slug: string; href: string; active?: boolean }[];
   title?: React.ReactNode;
   subtitle?: string;
+  /** A short paragraph under the heading: what the guides cover and for whom. */
+  intro?: string;
+  /** Guides to read first, shown above the grid. */
+  featured?: { title: string; description?: string; href: string }[];
+  featuredHeading?: string;
 }
 
 function CalendarIcon() {
@@ -48,6 +53,9 @@ export default function BlogListPage({
   categories = [],
   title,
   subtitle = 'Expert insights on interior design, craftsmanship, and home transformation strategies.',
+  intro,
+  featured = [],
+  featuredHeading = 'Start here',
 }: Props) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -68,6 +76,11 @@ export default function BlogListPage({
           <p className="mx-auto max-w-2xl text-sm text-black/50 sm:text-base">
             {subtitle}
           </p>
+          {intro && (
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-black/70 sm:text-base">
+              {intro}
+            </p>
+          )}
           {categories.length > 0 && (
             <nav
               aria-label="Blog categories"
@@ -90,7 +103,42 @@ export default function BlogListPage({
           )}
         </div>
 
+        {featured.length > 0 && (
+          <section className="mb-14" aria-labelledby="start-here">
+            <h2
+              id="start-here"
+              className="mb-5 text-2xl font-bold tracking-tight text-black"
+            >
+              {featuredHeading}
+            </h2>
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {featured.map((f) => (
+                <li key={f.href}>
+                  <Link
+                    href={f.href}
+                    className="glass-panel glass-lift flex h-full flex-col rounded-xl p-5"
+                  >
+                    <span className="mb-2 text-base leading-snug font-bold text-black">
+                      {f.title}
+                    </span>
+                    {f.description && (
+                      <span className="line-clamp-3 text-sm text-black/55">
+                        {f.description}
+                      </span>
+                    )}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {/* Grid */}
+        {featured.length > 0 && posts.length > 0 && (
+          <h2 className="mb-5 text-2xl font-bold tracking-tight text-black">
+            All guides
+          </h2>
+        )}
         {posts.length === 0 ? (
           <p className="text-center text-sm text-black/40">No posts yet.</p>
         ) : (

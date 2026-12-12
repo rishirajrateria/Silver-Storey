@@ -5,28 +5,22 @@ import {
   districtPath,
 } from '@/lib/locations/districts';
 import type { DistrictData } from '@/lib/locations/districts';
-import { DISTRICTS_A } from '@/lib/locations/districts/data/a';
-import { DISTRICTS_B } from '@/lib/locations/districts/data/b';
-import { DISTRICTS_C } from '@/lib/locations/districts/data/c';
 import {
   districtLink,
   districtMetaDescription,
   districtMetaTitle,
+  placesInDistrict,
 } from '@/lib/locations/districts/content';
 import { CITY_BY_SLUG, STATE_BY_SLUG } from '@/lib/locations';
-import { fitDescription } from '@/lib/seo/metadata';
 import {
   bannedHits,
   inRange,
   wordCount,
   worstOverlap,
 } from './helpers/content-checks';
+import { districtBatches } from './helpers/batches';
 
-const BATCHES: Record<string, DistrictData[]> = {
-  a: DISTRICTS_A,
-  b: DISTRICTS_B,
-  c: DISTRICTS_C,
-};
+const BATCHES = districtBatches<DistrictData>();
 
 const PLAN_SLUGS = new Set(DISTRICT_PLAN.map((p) => p.slug));
 
@@ -45,7 +39,11 @@ function uniqueText(d: DistrictData): string {
 describe('district plan coverage', () => {
   it('plan slugs are unique and every batch is a known file', () => {
     expect(PLAN_SLUGS.size).toBe(DISTRICT_PLAN.length);
-    expect(DISTRICT_PLAN).toHaveLength(17);
+    // 23 districts: Kolkata is served by the Kolkata city page, the rest by a page each.
+    expect(DISTRICT_PLAN).toHaveLength(22);
+    expect([...new Set(DISTRICT_PLAN.map((p) => p.batch))].sort()).toEqual(
+      Object.keys(BATCHES).sort(),
+    );
     for (const p of DISTRICT_PLAN)
       expect(BATCHES[p.batch], `${p.slug} → ${p.batch}`).toBeDefined();
   });
@@ -173,33 +171,43 @@ describe('district page helpers', () => {
     );
   });
 
-  it('use the entry summary as the description', () => {
-    const d = { ...sample, summary: 'A short district summary.' };
-    expect(fitDescription(districtMetaDescription(d))).toBe(d.summary);
+  it('compose the description from a lead, the summary and a fixed tail', () => {
+    const d = {
+      ...sample,
+      summary: 'Sample is a quiet district on the river plain.',
+    };
+    const text = districtMetaDescription(d);
+    expect(text).toMatch(/^Interior designers in Sample/);
+    expect(text).toContain('Sample is a quiet district on the river plain.');
+    expect(text.length).toBeGreaterThanOrEqual(120);
+    expect(text.length).toBeLessThanOrEqual(155);
     expect(districtMetaTitle(d)).toBe(
-      'Interior Designers in Sample District, West Bengal | Silver Storey',
+      `Interior Designers in ${d.name} District | Silver Storey`,
     );
   });
 
-  it('link every West Bengal district to a page or leave it plain text', () => {
+  it('link every West Bengal district to a page', () => {
     const wb = STATE_BY_SLUG['west-bengal'].districts;
     expect(wb).toHaveLength(23);
-    // Districts served by a city page of the same name never go missing.
-    for (const name of [
-      'Howrah',
-      'Darjeeling',
-      'Jalpaiguri',
-      'Kolkata',
-      'Purba Bardhaman',
-    ]) {
+    // Kolkata district has no page of its own: the Kolkata city page serves it.
+    const kolkata = districtLink('west-bengal', 'Kolkata');
+    expect(kolkata?.kind).toBe('city');
+    expect(kolkata?.path).toBe('/interior-designers/west-bengal/kolkata');
+    for (const name of wb.filter((n) => n !== 'Kolkata')) {
       const link = districtLink('west-bengal', name);
-      expect(link, name).toBeDefined();
-      expect(link?.kind, name).toBe('city');
+      expect(link?.kind, name).toBe('district');
     }
-    expect(districtLink('west-bengal', 'Paschim Bardhaman')?.kind).toBe('city');
-    // Once the content lands, each planned district links to its own page.
     for (const d of DISTRICTS)
       expect(districtLink('west-bengal', d.name)?.path).toBe(districtPath(d));
     expect(districtLink('west-bengal', 'Nowhere')).toBeUndefined();
+  });
+
+  it('lists the town and city pages whose district is this one', () => {
+    for (const d of DISTRICTS) {
+      for (const c of placesInDistrict(d)) expect(c.district).toBe(d.name);
+    }
+    const howrah = DISTRICTS.find((d) => d.slug === 'howrah');
+    if (howrah)
+      expect(placesInDistrict(howrah).map((c) => c.slug)).toContain('howrah');
   });
 });

@@ -12,13 +12,15 @@ import {
   getArticle,
   articlePath,
   articleWordCount,
+  articleMetaTitle,
   relatedArticles,
   CATEGORY_BY_SLUG,
   categoryPath,
 } from '@/lib/blog';
 import type { BlogCategory } from '@/lib/blog/categories';
 import { cmsPostAsArticle } from '@/lib/blog/cms-article';
-import { citiesForArticle, servicesForArticle } from '@/lib/related';
+import { servicesForArticle } from '@/lib/related';
+import { placesForArticle } from '@/lib/blog/places';
 import { markdownToPlainText, markdownWordCount } from '@/lib/markdown';
 import JsonLd from '@/lib/seo/JsonLd';
 import { buildMetadata } from '@/lib/seo/metadata';
@@ -84,7 +86,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const article = getArticle(slug);
   if (!article) return {};
   return buildMetadata({
-    title: `${article.title} | Silver Storey`,
+    title: articleMetaTitle(article),
     description: article.description,
     path: articlePath(slug),
     type: 'article',
@@ -150,7 +152,7 @@ export default async function BlogPostRoute({ params }: Props) {
           }}
           crumbs={crumbs}
           services={servicesForArticle(asArticle)}
-          cities={citiesForArticle(asArticle)}
+          cities={placesForArticle(asArticle).cities}
           related={relatedArticles(asArticle, 3)}
           projectPages={projectPages}
         />

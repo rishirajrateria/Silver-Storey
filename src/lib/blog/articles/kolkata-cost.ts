@@ -6,8 +6,9 @@ export const KOLKATA_COST_ARTICLES: Article[] = [
   {
     slug: 'interior-design-cost-in-kolkata',
     title: 'Interior Design Cost in Kolkata: 2BHK, 3BHK and 4BHK',
+    metaTitle: 'Interior Design Cost in Kolkata: 2BHK, 3BHK and 4BHK',
     description:
-      'Kolkata full-home interior baselines: 2BHK ₹5.5–12 lakh, 3BHK ₹8–18 lakh, 4BHK ₹14–35 lakh, split by finish grade with the arithmetic shown.',
+      'Interior design cost in Kolkata: 2BHK ₹5.5–12 lakh, 3BHK ₹8–18 lakh and 4BHK ₹14–35 lakh by finish grade. Itemised quote, free 3D design.',
     category: 'cost-guides',
     tags: [
       'interior design cost Kolkata',
@@ -17,6 +18,7 @@ export const KOLKATA_COST_ARTICLES: Article[] = [
       'Kolkata flat interiors',
     ],
     publishedAt: '2026-10-20',
+    updatedAt: '2026-12-12',
     author: AUTHOR,
     keyTakeaways: [
       'Kolkata baselines for a full home are ₹5.5–12 lakh for a 2BHK, ₹8–18 lakh for a 3BHK and ₹14–35 lakh for a 4BHK or duplex.',
@@ -28,13 +30,13 @@ export const KOLKATA_COST_ARTICLES: Article[] = [
       {
         paragraphs: [
           'A full-home interior in Kolkata typically costs ₹5.5–12 lakh for a 2BHK, ₹8–18 lakh for a 3BHK and ₹14–35 lakh for a 4BHK or duplex. Where a home lands inside its range depends mostly on finish grade, then on how much civil work and loose furniture is included.',
-          'This guide is about Kolkata specifically: the flat types we see here, how the three finish grades split each range, what sits on top of the base figure, and which Kolkata conditions change the specification. Every figure is an indicative Kolkata baseline taken from the Silver Storey estimator, not a quote. For the national picture, see our all-India cost guide.',
+          'This guide is about Kolkata specifically: the flat types we see here, how the three finish grades split each range, what sits on top of the base figure, and which Kolkata conditions change the specification. Every figure is an indicative Kolkata baseline taken from the Silver Storey estimator, not a quote. For the wider West Bengal picture, see our general cost guide.',
         ],
       },
       {
         heading: 'Kolkata baselines by home size',
         paragraphs: [
-          'Kolkata is the baseline city in our price book, which means other cities are scaled from these numbers rather than the other way round. The ranges cover turnkey execution: modular kitchen, wardrobes, living-room units, false ceilings, lighting and finishes. Design, measurement and 3D visualisation are complimentary.',
+          'These are the Kolkata figures from our price book, and we use the same figures across West Bengal. The ranges cover turnkey execution: modular kitchen, wardrobes, living-room units, false ceilings, lighting and finishes. Design, measurement and 3D visualisation are complimentary.',
         ],
         table: {
           headers: ['Home type', 'Typical carpet area', 'Indicative range'],
@@ -180,17 +182,18 @@ export const KOLKATA_COST_ARTICLES: Article[] = [
     ],
     related: [
       'interior-design-cost-in-india',
+      'new-town-rajarhat-interior-cost',
+      'office-interior-cost-kolkata-per-sq-ft',
       '2bhk-interior-design-cost',
       '3bhk-interior-design-cost',
-      'how-to-read-an-interior-design-quote',
-      'interior-designers-in-kolkata-guide',
     ],
   },
   {
     slug: 'new-town-rajarhat-interior-cost',
     title: 'Interior Cost for New Town and Rajarhat Apartments',
+    metaTitle: 'Interior Cost for New Town and Rajarhat Flats',
     description:
-      'Turning a New Town or Rajarhat builder handover into a finished home: what to check at possession, the order of work and indicative 2BHK and 3BHK costs.',
+      'New Town and Rajarhat interior cost for builder-handover flats: what to check at possession, the order of work and 2BHK and 3BHK costs. Free 3D design.',
     category: 'city-guides',
     tags: [
       'New Town interior design',
@@ -332,18 +335,17 @@ export const KOLKATA_COST_ARTICLES: Article[] = [
     ],
     related: [
       'interior-design-cost-in-kolkata',
-      '2bhk-interior-design-cost',
-      '3bhk-interior-design-cost',
-      'interior-designers-in-kolkata-guide',
       'new-flat-handover-to-move-in-checklist',
       'housing-society-permission-for-interior-work',
+      '2bhk-interior-design-cost',
+      '3bhk-interior-design-cost',
     ],
   },
   {
     slug: 'old-south-kolkata-flat-renovation-cost',
     title: 'Old Kolkata Flat Renovation: Scope and Budget',
     description:
-      'Scope, phasing and budget for renovating an older Kolkata flat, with a worked kitchen and two-bathroom example built from the Silver Storey price book.',
+      'Old Kolkata flat renovation: scope, phasing and budget, with a worked kitchen and two-bathroom example. Itemised quote, free 3D design.',
     category: 'city-guides',
     tags: [
       'old flat renovation Kolkata',
@@ -517,19 +519,18 @@ export const KOLKATA_COST_ARTICLES: Article[] = [
       },
     ],
     related: [
+      'heritage-old-kolkata-house-interiors-keep-and-modernise',
+      'damp-seepage-fixes-before-interiors-kolkata-flat',
       'interior-design-cost-in-kolkata',
       'interior-designers-in-kolkata-guide',
-      'damp-seepage-fixes-before-interiors-kolkata-flat',
       'interior-design-for-humid-coastal-cities',
-      'how-to-read-an-interior-design-quote',
-      'modular-kitchen-cost-guide',
     ],
   },
   {
     slug: 'office-interior-cost-kolkata-per-sq-ft',
     title: 'Office Interior Cost in Kolkata Per Sq Ft',
     description:
-      'Office fit-out costs in Kolkata per sq ft, comparing Sector V IT offices with small professional offices, with worked totals from 1,000 to 5,000 sq ft.',
+      'Office interior cost per sq ft in Kolkata, from Sector V IT offices to small chambers, with worked totals. Itemised quote, free 3D design.',
     category: 'commercial',
     tags: [
       'office interior cost Kolkata',
@@ -540,6 +541,7 @@ export const KOLKATA_COST_ARTICLES: Article[] = [
       'small office interior',
     ],
     publishedAt: '2026-11-21',
+    updatedAt: '2026-12-12',
     author: AUTHOR,
     keyTakeaways: [
       'Office interiors cost ₹1,200–3,500 per sq ft of carpet area in our Kolkata baseline; economy, mid-range and premium grades split that range.',
@@ -550,7 +552,7 @@ export const KOLKATA_COST_ARTICLES: Article[] = [
     sections: [
       {
         paragraphs: [
-          'Office interiors in Kolkata typically cost ₹1,200–3,500 per sq ft of carpet area, split roughly into economy (₹1,200–1,800), mid-range (₹1,800–2,600) and premium (₹2,600–3,500 and above). A 2,000 sq ft office with cabins, a meeting room and reception usually totals ₹30–50 lakh.',
+          'Office interiors in Kolkata typically cost ₹1,200–3,500 per sq ft of carpet area, split roughly into economy (₹1,200–1,800), mid-range (₹1,800–2,600) and premium (₹2,600–3,500 and above). For a 2,000 sq ft office that is ₹24–36 lakh at economy, ₹36–52 lakh at mid-range and ₹52–70 lakh at premium, which is the area multiplied by each band.',
           'Our general office guide covers space planning ratios and the fit-out timeline. This article does something narrower: it compares two kinds of Kolkata office, the larger IT or ITES floor of the kind found in Sector V, and the small professional office, and shows how the cost per sq ft is built for each. Figures are indicative baselines, not quotes.',
         ],
       },
@@ -633,7 +635,7 @@ export const KOLKATA_COST_ARTICLES: Article[] = [
       {
         question: 'What does a 2,000 sq ft office cost?',
         answer:
-          'A 2,000 sq ft office with cabins, a meeting room and reception usually totals ₹30–50 lakh. Using the per sq ft bands directly gives ₹24–36 lakh at economy, ₹36–52 lakh at mid-range and ₹52–70 lakh at premium, before any services allowance for a bare shell.',
+          'Multiply the area by the per sq ft band: 2,000 sq ft comes to ₹24–36 lakh at economy (₹1,200–1,800), ₹36–52 lakh at mid-range (₹1,800–2,600) and ₹52–70 lakh at premium (₹2,600–3,500), before any services allowance of ₹300–600 per sq ft for a bare shell. The final figure depends on the cabins, meeting rooms and reception in your brief.',
       },
       {
         question:
@@ -660,15 +662,15 @@ export const KOLKATA_COST_ARTICLES: Article[] = [
     related: [
       'office-interior-design-guide',
       'interior-design-cost-in-kolkata',
-      'interior-design-cost-in-india',
       'how-to-read-an-interior-design-quote',
+      'interior-design-cost-in-india',
     ],
   },
   {
     slug: 'modular-kitchen-cost-in-kolkata',
     title: 'Modular Kitchen Cost in Kolkata: Layouts and an Example',
     description:
-      'What a modular kitchen costs in Kolkata, how layout and materials change the price and a worked example using the Silver Storey price book, step by step.',
+      'Modular kitchen cost in Kolkata by layout and material, with a worked example of how a quote is built. From ₹1.4 lakh, 10-year warranty.',
     category: 'modular-kitchen',
     tags: [
       'modular kitchen cost Kolkata',
@@ -689,7 +691,7 @@ export const KOLKATA_COST_ARTICLES: Article[] = [
       {
         paragraphs: [
           'A modular kitchen in Kolkata typically costs about ₹1.4–4.5 lakh on Silver Storey’s baseline, starting near ₹1.4 lakh for a compact 8–10 ft L-shaped kitchen in laminate. Large U-shaped or island kitchens in PU or veneer can go beyond ₹6 lakh.',
-          'This guide is about Kolkata kitchens specifically: how layout, material and finish grade interact, which choices suit a humid climate and a cooking style heavy on frying and tempering, and a worked example showing how a quote is built. Figures are indicative baselines, not quotes. Our general kitchen cost guide covers the all-India picture.',
+          'This guide is about Kolkata kitchens specifically: how layout, material and finish grade interact, which choices suit a humid climate and a cooking style heavy on frying and tempering, and a worked example showing how a quote is built. Figures are indicative baselines, not quotes. Our general kitchen cost guide covers the wider picture.',
         ],
       },
       {
@@ -738,7 +740,7 @@ export const KOLKATA_COST_ARTICLES: Article[] = [
           'Shutter finish is a matter of taste and budget. Laminate is the most economical shutter finish, acrylic gives a high-gloss look, PU a smooth painted finish and veneer a natural-wood surface. Hardware from Hettich or Ebco brings soft-close hinges and channels with their own manufacturer warranties.',
         ],
         bullets: [
-          'Countertops are specified for Indian cooking: quartz, granite or Dekton, with a full-height backsplash for easy cleaning.',
+          'Countertops are specified for Bengali home cooking: quartz, granite or Dekton, with a full-height backsplash for easy cleaning.',
           'Chimney and hob position are planned together; our Bengali kitchen guide covers ventilation, chimney choice and everyday Bengali cooking in detail.',
           'Leave a ventilation path for the room as well as the chimney.',
         ],
@@ -830,11 +832,10 @@ export const KOLKATA_COST_ARTICLES: Article[] = [
     ],
     related: [
       'modular-kitchen-cost-guide',
+      'bengali-kitchen-design-ventilation-chimney-fish-mustard-oil',
       'modular-kitchen-layouts-guide',
       'plywood-vs-hdhmr-vs-mdf',
       'laminate-vs-acrylic-vs-pu-vs-veneer',
-      'bengali-kitchen-design-ventilation-chimney-fish-mustard-oil',
-      'interior-design-cost-in-kolkata',
     ],
   },
 ];

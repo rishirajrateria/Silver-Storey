@@ -44,7 +44,7 @@ export const DISTRICTS_C: DistrictData[] = [
       {
         question: 'How long does a project in Bankura take?',
         answer:
-          'Our standard timeline is 45 days of delivery after you sign off the design. Travel from Kolkata is planned into that schedule. Civil work such as plastering or flooring done by other contractors can affect the start date, so we confirm readiness of the site before delivery.',
+          'Our standard timeline is delivery within 45 days of design sign-off. Travel from Kolkata is planned into that schedule. Civil work such as plastering or flooring done by other contractors can affect the start date, so we confirm readiness of the site before delivery.',
       },
     ],
     geo: { lat: 23.232, lng: 87.075 },
@@ -132,7 +132,7 @@ export const DISTRICTS_C: DistrictData[] = [
     style:
       'The Chhau masks and tribal wall art of the region suit bold, simple colour used sparingly. Keep fitted furniture clean and neutral, and let one wall carry a painted or handcrafted piece. Earthy reds and ochres echo the local soil.',
     landmarks: ['Ajodhya Hills', 'Joychandi Pahar', 'Murguma Reservoir'],
-    nearbyCities: ['asansol', 'dhanbad', 'bokaro', 'jamshedpur'],
+    nearbyCities: ['raghunathpur', 'adra', 'asansol', 'durgapur'],
     faqs: [
       {
         question: 'Do you work in Purulia even though it is far from Kolkata?',
@@ -185,7 +185,7 @@ export const DISTRICTS_C: DistrictData[] = [
       'Kankrajhor',
       'Chilkigarh Kanak Durga Temple',
     ],
-    nearbyCities: ['kharagpur', 'howrah', 'jamshedpur'],
+    nearbyCities: ['kharagpur', 'midnapore', 'howrah'],
     faqs: [
       {
         question:
@@ -232,7 +232,7 @@ export const DISTRICTS_C: DistrictData[] = [
       'Deolo Hill',
       'Durpin Dara Hill',
     ],
-    nearbyCities: ['siliguri', 'darjeeling', 'gangtok'],
+    nearbyCities: ['siliguri', 'darjeeling', 'kurseong'],
     faqs: [
       {
         question:

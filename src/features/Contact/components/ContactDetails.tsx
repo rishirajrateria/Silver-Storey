@@ -27,7 +27,7 @@ export default function ContactDetails() {
       <div className="grid gap-4 sm:grid-cols-2">
         <address className="glass-panel rounded-xl px-6 py-5 text-sm leading-relaxed text-black not-italic sm:text-base">
           <p className="mb-1 text-xs font-semibold tracking-[0.2em] text-[#6b1a1a] uppercase">
-            Head office
+            Head office and workshop
           </p>
           <p className="font-semibold">{SITE.name}</p>
           <p>{address.street}</p>
@@ -87,8 +87,8 @@ export default function ContactDetails() {
             ))}
           </ul>
           <p className="mt-2 text-black/60">
-            Site visits and showroom appointments are booked in advance — call
-            or WhatsApp us first.
+            Site visits and visits to our workshop are by appointment — call or
+            WhatsApp us first.
           </p>
         </div>
 

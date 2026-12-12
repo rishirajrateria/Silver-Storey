@@ -10,10 +10,11 @@ import {
   graph,
   webPageSchema,
 } from '@/lib/seo/schema';
+import { SITE } from '@/lib/seo/site';
 
 const PATH = '/pricing-structure';
-const TITLE = 'Interior Design Prices & Payment Schedule | Silver Storey';
-const DESCRIPTION = `Kitchens from ${startingPrice('modular-kitchen')}, bedrooms from ${startingPrice('bedroom-interiors')}, 2BHK from ${startingPrice('2bhk-interior-design')}, 3BHK from ${startingPrice('3bhk-interior-design')} (Kolkata baseline). Design and 3D free; 50% advance at contract signing.`;
+const TITLE = 'Interior Design Prices in Kolkata | Silver Storey';
+const DESCRIPTION = `Kitchens from ${startingPrice('modular-kitchen')}, bedrooms from ${startingPrice('bedroom-interiors')}, 2BHK from ${startingPrice('2bhk-interior-design')}, 3BHK from ${startingPrice('3bhk-interior-design')} in Kolkata. Free 3D design, itemised quote, 50% advance at contract signing.`;
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
@@ -33,6 +34,7 @@ export default async function Page() {
       name: TITLE,
       description: DESCRIPTION,
       path: PATH,
+      dateModified: SITE.policyUpdated,
     }),
     breadcrumbSchema(CRUMBS),
     faqSchema(PRICING_FAQS),

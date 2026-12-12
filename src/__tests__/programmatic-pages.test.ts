@@ -2,31 +2,29 @@ import { describe, it, expect } from 'vitest';
 import {
   CITIES,
   CITY_BY_SLUG,
-  STATES,
   NEARBY_MAX_KM,
-  citiesInState,
   distanceKm,
   nearbyCities,
 } from '@/lib/locations';
 import {
-  cityFaqs,
+  BASE_PRICING,
   cityMetaDescription,
   cityMetaTitle,
+  cityPricing,
   cityPricingNote,
+  formatINR,
   lowerName,
-  serviceCityFaqs,
-  serviceCityIntro,
-  serviceModelFor,
+  stateFaqs,
   stateHowWeWork,
   stateMetaDescription,
   stateMetaTitle,
 } from '@/lib/locations/content';
 import { STATE_BY_SLUG } from '@/lib/locations/states';
-import { SITE } from '@/lib/seo/site';
-import { getService } from '@/lib/services';
+import { SCOPES } from '@/lib/estimate';
+import { fitDescription, fitTitle } from '@/lib/seo/metadata';
 
 describe('nearby cities', () => {
-  it('never lists a city beyond the cap as near', () => {
+  it('never lists a place beyond the cap as near', () => {
     for (const c of CITIES)
       for (const n of nearbyCities(c))
         expect(distanceKm(c, n)!, `${c.slug} → ${n.slug}`).toBeLessThanOrEqual(
@@ -35,14 +33,12 @@ describe('nearby cities', () => {
   });
 
   it('keeps the curated order for neighbours that really are near', () => {
-    const kolkata = CITY_BY_SLUG.kolkata;
-    const slugs = nearbyCities(kolkata).map((n) => n.slug);
+    const slugs = nearbyCities(CITY_BY_SLUG.kolkata).map((n) => n.slug);
     expect(slugs.slice(0, 2)).toEqual(['howrah', 'barrackpore']);
     expect(slugs).not.toContain('siliguri');
-    expect(slugs).toHaveLength(6);
   });
 
-  it('never repeats a city or includes itself', () => {
+  it('never repeats a place or includes itself', () => {
     for (const c of CITIES) {
       const slugs = nearbyCities(c).map((n) => n.slug);
       expect(new Set(slugs).size).toBe(slugs.length);
@@ -56,65 +52,73 @@ describe('nearby cities', () => {
 });
 
 describe('meta copy', () => {
-  it('city titles fit the SERP and keep the brand', () => {
+  it('city titles are unique, fit the SERP and keep the brand', () => {
+    const seen = new Set<string>();
     for (const c of CITIES) {
       const t = cityMetaTitle(c);
-      // 60 is the target; a 25-character official name (Chhatrapati
-      // Sambhajinagar) cannot make it and must still stay under the
-      // 65-character point where the metadata builder would shorten it.
-      const cap = c.name.length > 22 ? 65 : 60;
-      expect(t.length, c.slug).toBeLessThanOrEqual(cap);
+      expect(fitTitle(t), c.slug).toBe(t);
       expect(t).toMatch(/\| Silver Storey$/);
       expect(t).not.toMatch(/best/i);
+      seen.add(t);
     }
+    expect(seen.size).toBe(CITIES.length);
   });
 
-  it('city descriptions lead with the localities and fit in 150 chars', () => {
-    for (const c of CITIES) {
+  it('city descriptions are composed: keyword, place, 120–155 characters', () => {
+    for (const c of CITIES.filter((x) => x.profile)) {
       const d = cityMetaDescription(c);
-      expect(d.length, c.slug).toBeLessThanOrEqual(150);
-      expect(
-        d.startsWith(`Interior designers in ${c.name} — ${c.localities[0]}`),
-        c.slug,
-      ).toBe(true);
-      expect(d).toMatch(/Kitchens from ₹/);
+      expect(d, c.slug).toContain(c.name);
+      expect(d, c.slug).toMatch(/interior designers/i);
+      expect(d.length, c.slug).toBeGreaterThanOrEqual(120);
+      expect(fitDescription(d), c.slug).toBe(d);
+      expect(d, c.slug).not.toMatch(/Kitchens from/);
     }
   });
 
-  it('state hubs without a city still get a readable description', () => {
-    for (const s of STATES) {
-      const d = stateMetaDescription(s);
-      expect(d, s.slug).not.toMatch(/in\s+—/);
-      expect(d, s.slug).not.toMatch(/best/i);
-      expect(d.length, s.slug).toBeLessThanOrEqual(155);
-      const t = stateMetaTitle(s);
-      expect(t.length, s.slug).toBeLessThanOrEqual(
-        s.name.length > 22 ? 65 : 60,
-      );
-      expect(t).toMatch(/\| Silver Storey$/);
-      if (!citiesInState(s.slug).length) expect(d).toMatch(/on request/);
-    }
+  it('the West Bengal hub has a readable title and description', () => {
+    const s = STATE_BY_SLUG['west-bengal'];
+    expect(stateMetaTitle(s)).toBe(
+      'Interior Designers in West Bengal | Silver Storey',
+    );
+    const d = stateMetaDescription(s);
+    expect(d.length).toBeLessThanOrEqual(155);
+    expect(d).not.toMatch(/best|India\b/);
+    expect(stateHowWeWork(s)).toMatch(/Tangra/);
   });
 });
 
-describe('service model and pricing notes', () => {
-  it('claims a home market only in West Bengal', () => {
-    expect(serviceModelFor('west-bengal')).toBe(SITE.serviceModel.hq);
-    expect(serviceModelFor('rajasthan')).toBe(SITE.serviceModel.outstation);
-    expect(stateHowWeWork(STATE_BY_SLUG.lakshadweep)).toMatch(/on request/);
-  });
-
-  it('explains where the city prices come from', () => {
-    expect(cityPricingNote(CITY_BY_SLUG.jaipur)).toMatch(/Jaipur’s cost index/);
-    expect(cityPricingNote(CITY_BY_SLUG.kolkata)).not.toMatch(/scaled by/);
-  });
-
-  it('never renders a dangling "nearby cities such as"', () => {
-    for (const c of CITIES) {
-      const s = STATE_BY_SLUG[c.state];
-      for (const f of cityFaqs(c, s))
-        expect(f.answer).not.toMatch(/such as\s*\./);
+describe('price book', () => {
+  it('is the estimator scopes at the Kolkata baseline, with no per-place price', () => {
+    expect(cityPricing()).toBe(BASE_PRICING);
+    for (const row of BASE_PRICING) {
+      const scope = SCOPES.find((s) => s.key === row.key)!;
+      expect([row.from, row.to]).toEqual([scope.from, scope.to]);
     }
+    expect(BASE_PRICING).toHaveLength(SCOPES.length);
+  });
+
+  it('says plainly that figures are the Kolkata baseline', () => {
+    for (const c of CITIES) {
+      const note = cityPricingNote(c);
+      expect(note, c.slug).toMatch(/Kolkata baseline/);
+      expect(note, c.slug).toMatch(/itemised for the actual building/);
+      expect(note, c.slug).not.toMatch(/index|×|scaled/);
+    }
+  });
+
+  it('formats lakh and crore', () => {
+    expect(formatINR(140000)).toBe('₹1.4 L');
+    expect(formatINR(25000000)).toBe('₹2.5 Cr');
+  });
+});
+
+describe('state copy', () => {
+  it('has FAQs that quote only baseline prices and say nothing about other states', () => {
+    const faqs = stateFaqs(STATE_BY_SLUG['west-bengal']);
+    expect(faqs.length).toBeGreaterThanOrEqual(5);
+    const all = JSON.stringify(faqs);
+    expect(all).not.toMatch(/Maharashtra|Karnataka|across India|pan-India/i);
+    expect(all).toMatch(/₹1\.4 L/);
   });
 });
 
@@ -128,48 +132,5 @@ describe('template text', () => {
     expect(lowerName('SS-304 hinges, channels')).toBe(
       'SS-304 hinges, channels',
     );
-  });
-
-  it('never says "for homes" on a commercial page', () => {
-    const service = getService('commercial-office-interiors')!;
-    for (const city of CITIES.filter((c) => c.tier <= 2)) {
-      const state = STATE_BY_SLUG[city.state];
-      const text = [
-        ...serviceCityIntro({
-          serviceName: service.name,
-          serviceShort: service.shortName,
-          category: service.category,
-          city,
-          state,
-        }),
-        ...serviceCityFaqs({
-          serviceName: service.name,
-          serviceShort: service.shortName,
-          category: service.category,
-          city,
-          materials: service.materials,
-          baseFaqs: service.faqs,
-        }).map((f) => f.answer),
-      ].join(' ');
-      expect(text, city.slug).not.toMatch(
-        /for homes|apartment towers|wardrobe/i,
-      );
-      expect(text, city.slug).not.toMatch(/within 45 days/);
-    }
-  });
-
-  it('keeps BHK upper-case in service × city copy', () => {
-    const service = getService('2bhk-interior-design')!;
-    const city = CITY_BY_SLUG.pune;
-    const text = serviceCityIntro({
-      serviceName: service.name,
-      serviceShort: service.shortName,
-      category: service.category,
-      city,
-      state: STATE_BY_SLUG[city.state],
-      startingPriceINR: service.startingPriceINR,
-    }).join(' ');
-    expect(text).toMatch(/2BHK interiors/);
-    expect(text).not.toMatch(/bhk/);
   });
 });

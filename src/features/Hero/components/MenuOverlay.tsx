@@ -30,7 +30,7 @@ const EXPLORE: NavLinkItem[] = [
   { label: 'Services & Prices', href: '/services' },
   { label: 'Gallery', href: '/gallery' },
   { label: 'Projects', href: '/projects' },
-  { label: 'Cities We Serve', href: '/interior-designers' },
+  { label: 'West Bengal', href: '/interior-designers/west-bengal' },
   { label: 'Blog', href: '/blog' },
 ];
 
@@ -54,20 +54,44 @@ const COMPANY: NavLinkItem[] = [
 ];
 
 /**
- * The metros people most often look for, so the commonest journey is one tap.
- * Hardcoded rather than derived so the 150-city dataset stays out of the
+ * The places people most often look for, so the commonest journey is one tap.
+ * Hardcoded rather than derived so the location datasets stay out of the
  * client bundle; `features.test.ts` checks every path still resolves.
  */
 export const MENU_CITIES: { label: string; href: string }[] = [
   { label: 'Kolkata', href: '/interior-designers/west-bengal/kolkata' },
-  { label: 'Delhi NCR', href: '/interior-designers/delhi/new-delhi' },
-  { label: 'Gurugram', href: '/interior-designers/haryana/gurugram' },
-  { label: 'Mumbai', href: '/interior-designers/maharashtra/mumbai' },
-  { label: 'Pune', href: '/interior-designers/maharashtra/pune' },
-  { label: 'Bengaluru', href: '/interior-designers/karnataka/bengaluru' },
-  { label: 'Hyderabad', href: '/interior-designers/telangana/hyderabad' },
-  { label: 'Chennai', href: '/interior-designers/tamil-nadu/chennai' },
-  { label: 'Ahmedabad', href: '/interior-designers/gujarat/ahmedabad' },
+  { label: 'Howrah', href: '/interior-designers/west-bengal/howrah' },
+  { label: 'Siliguri', href: '/interior-designers/west-bengal/siliguri' },
+  { label: 'Durgapur', href: '/interior-designers/west-bengal/durgapur' },
+  { label: 'Asansol', href: '/interior-designers/west-bengal/asansol' },
+];
+
+/** Kolkata and Siliguri neighbourhood pages linked from the menu (slugs from the plan). */
+export const MENU_NEIGHBOURHOODS: { label: string; href: string }[] = [
+  {
+    label: 'Salt Lake',
+    href: '/interior-designers/west-bengal/kolkata/salt-lake',
+  },
+  {
+    label: 'New Town',
+    href: '/interior-designers/west-bengal/kolkata/new-town',
+  },
+  {
+    label: 'Ballygunge',
+    href: '/interior-designers/west-bengal/kolkata/ballygunge',
+  },
+  {
+    label: 'Jadavpur',
+    href: '/interior-designers/west-bengal/kolkata/jadavpur',
+  },
+  {
+    label: 'Hill Cart Road',
+    href: '/interior-designers/west-bengal/siliguri/hill-cart-road',
+  },
+  {
+    label: 'Pradhan Nagar',
+    href: '/interior-designers/west-bengal/siliguri/pradhan-nagar',
+  },
 ];
 
 const linkClass =
@@ -186,9 +210,9 @@ function MenuLinks({
         className="menu-in mt-10 border-t border-black/10 pt-6"
         style={{ animationDelay: '290ms' }}
       >
-        <h2 className={groupTitleClass}>Popular cities</h2>
+        <h2 className={groupTitleClass}>Kolkata and West Bengal</h2>
         <ul className="flex list-none flex-wrap gap-2">
-          {MENU_CITIES.map((city) => (
+          {[...MENU_CITIES, ...MENU_NEIGHBOURHOODS].map((city) => (
             <li key={city.href}>
               <Link href={city.href} onClick={onClose} className={pillClass}>
                 {city.label}
@@ -197,11 +221,11 @@ function MenuLinks({
           ))}
           <li>
             <Link
-              href="/interior-designers"
+              href="/interior-designers/west-bengal"
               onClick={onClose}
               className="inline-flex rounded-full px-4 py-2 text-sm font-semibold text-black underline underline-offset-2"
             >
-              All 150+ cities →
+              All of West Bengal →
             </Link>
           </li>
         </ul>
@@ -453,8 +477,8 @@ export default function MenuOverlay({
                 </li>
               </ul>
               <p className="mt-4 text-xs leading-relaxed text-black/45">
-                {SITE.address.locality}, {SITE.address.city} — projects across
-                India. Mon–Sat, 10:00–19:00 IST.
+                {SITE.address.locality}, {SITE.address.city} — projects in
+                Kolkata and West Bengal. Mon–Sat, 10:00–19:00 IST.
               </p>
             </div>
           </aside>
@@ -467,7 +491,7 @@ export default function MenuOverlay({
         >
           <p className="text-xs text-black/60">
             © {new Date().getFullYear()} {SITE.name}. Interior designers in{' '}
-            {SITE.address.city}, serving all of India.
+            {SITE.address.city}, serving West Bengal.
           </p>
           <SocialLinks />
         </div>
