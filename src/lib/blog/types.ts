@@ -14,12 +14,16 @@ export interface ArticleSection {
 export interface Article {
   slug: string;
   title: string;
+  /** Search-result title (max ~62 chars), when the H1 is longer or lacks the place. */
+  metaTitle?: string;
   description: string;
   category: string;
   tags: string[];
   publishedAt: string;
   updatedAt?: string;
   author: string;
+  /** Shown under the takeaways when the guide quotes market prices that are not in the price book. */
+  priceNote?: string;
   keyTakeaways?: string[];
   sections: ArticleSection[];
   faqs?: FAQ[];

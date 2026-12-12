@@ -125,16 +125,32 @@ describe('Kolkata service page FAQs', () => {
     ],
   } as unknown as KolkataServiceContent;
 
-  it('puts the Kolkata questions first and drops repeats and India-wide ones', () => {
+  it('keeps the Kolkata questions first and adds only timeline or warranty questions that are new', () => {
     const service = {
       faqs: [
         { question: 'How long does a modular kitchen take?', answer: 'dup' },
         { question: 'How much does it cost in India?', answer: 'india' },
         { question: 'Which hardware do you use?', answer: 'hw' },
+        { question: 'What does the warranty cover?', answer: 'war' },
+        {
+          question: 'How long does installation take on site?',
+          answer: 'time',
+        },
       ],
     } as never;
     const faqs = kolkataServiceFaqs(service, content);
     expect(faqs[0].answer).toBe('a');
-    expect(faqs.map((f) => f.answer)).toEqual(['a', 'hw']);
+    // The near-duplicate and the India-wide question are dropped, and the
+    // unrelated hardware question stays on the generic page.
+    expect(faqs.map((f) => f.answer)).toEqual(['a', 'time', 'war']);
+  });
+
+  it('adds at most two generic questions to the five Kolkata ones', () => {
+    for (const s of SERVICES) {
+      const c = KOLKATA_SERVICE_BY_SLUG[s.slug];
+      const faqs = kolkataServiceFaqs(s, c);
+      expect(faqs.length, s.slug).toBeLessThanOrEqual(c.faqs.length + 2);
+      expect(faqs.slice(0, c.faqs.length), s.slug).toEqual(c.faqs);
+    }
   });
 });

@@ -6,8 +6,9 @@ export const PROCESS_PLANNING_ARTICLES: Article[] = [
   {
     slug: 'housing-society-permission-for-interior-work',
     title: 'Housing Society Permission for Interior Work: What to Get',
+    metaTitle: 'Housing Society Permission for Interior Work in Kolkata',
     description:
-      'Most apartment societies expect you to inform them before interior work starts. Here is what to ask, what to request in writing and how to avoid disputes.',
+      'Housing society permission for interior work in Kolkata: what to ask, what to get in writing and how to avoid disputes. Free 3D design.',
     category: 'planning-process',
     tags: [
       'society permission interior work',
@@ -177,17 +178,19 @@ export const PROCESS_PLANNING_ARTICLES: Article[] = [
       },
     ],
     related: [
-      'how-to-read-an-interior-design-quote',
+      'new-flat-handover-to-move-in-checklist',
       'damp-seepage-fixes-before-interiors-kolkata-flat',
-      'how-to-choose-an-interior-designer-in-india',
-      'interior-design-cost-in-kolkata',
+      'bathroom-renovation-cost-kolkata',
+      'first-time-home-buyer-interior-faq',
+      'how-to-read-an-interior-design-quote',
     ],
   },
   {
     slug: 'interior-designer-vs-contractor-vs-design-build-firm',
     title: 'Interior Designer vs Contractor vs Design-Build Firm',
+    metaTitle: 'Interior Designer vs Contractor vs Design-Build in Kolkata',
     description:
-      'Who draws the plan, who builds it and who is answerable when something goes wrong? Compare the three routes and pick the one that fits your home.',
+      'Interior designer, contractor or design-build firm in Kolkata? Who draws, who builds and who answers for faults. Free 3D design, itemised quote.',
     category: 'planning-process',
     tags: [
       'interior designer vs contractor',
@@ -337,15 +340,17 @@ export const PROCESS_PLANNING_ARTICLES: Article[] = [
     ],
     related: [
       'how-to-choose-an-interior-designer-in-india',
-      'how-to-read-an-interior-design-quote',
+      'how-interior-designers-charge-in-kolkata',
       'interior-designers-in-kolkata-guide',
+      'how-to-read-an-interior-design-quote',
     ],
   },
   {
     slug: 'how-long-do-home-interiors-take-2bhk-3bhk',
     title: 'How Long Do Home Interiors Take? 2BHK and 3BHK Timeline',
+    metaTitle: 'How Long Do Home Interiors Take in Kolkata?',
     description:
-      'A 2BHK or 3BHK interior is delivered within 45 days of design approval, about six and a half weeks. See the week-by-week plan and what causes delays.',
+      'How long home interiors take in Kolkata: a 2BHK or 3BHK is delivered within 45 days of design sign-off, with a week-by-week plan and causes of delay.',
     category: 'planning-process',
     tags: [
       'interior timeline',
@@ -541,14 +546,16 @@ export const PROCESS_PLANNING_ARTICLES: Article[] = [
     related: [
       'plan-home-interiors-before-durga-puja-timeline',
       '2bhk-interior-design-cost',
+      'first-time-home-buyer-interior-faq',
       '3bhk-interior-design-cost',
     ],
   },
   {
     slug: 'new-flat-handover-to-move-in-checklist',
     title: 'New Flat Handover to Move-In: An Owner’s Checklist',
+    metaTitle: 'New Flat Handover Checklist for Kolkata Owners',
     description:
-      'Just got the keys to a new flat? Follow this order of tasks from snagging and measurement to interiors, cleaning and move-in, so nothing is missed.',
+      'A checklist for a new flat in Kolkata, from snagging and measurement to interiors and move-in. Interiors delivered within 45 days of design sign-off.',
     category: 'planning-process',
     tags: [
       'new flat checklist',
@@ -712,6 +719,7 @@ export const PROCESS_PLANNING_ARTICLES: Article[] = [
       },
     ],
     related: [
+      'first-time-home-buyer-interior-faq',
       'housing-society-permission-for-interior-work',
       'damp-seepage-fixes-before-interiors-kolkata-flat',
       'false-ceiling-design-guide',
@@ -720,8 +728,9 @@ export const PROCESS_PLANNING_ARTICLES: Article[] = [
   {
     slug: 'first-time-home-buyer-interior-faq',
     title: 'First-Time Home Buyer Interior FAQ: 15 Questions Answered',
+    metaTitle: 'First-Time Home Buyer Interior FAQ for Kolkata Flats',
     description:
-      'Fifteen plain answers to what first-time flat owners ask about budget, timeline, materials, warranty and hiring a designer, with indicative baselines.',
+      'Fifteen answers for first-time flat owners in Kolkata on budget, timeline, materials, warranty and hiring a designer. Free 3D design, itemised quote.',
     category: 'planning-process',
     tags: [
       'first time home buyer',
@@ -871,12 +880,11 @@ export const PROCESS_PLANNING_ARTICLES: Article[] = [
       },
     ],
     related: [
-      'how-to-read-an-interior-design-quote',
-      '2bhk-interior-design-cost',
-      '3bhk-interior-design-cost',
       'new-flat-handover-to-move-in-checklist',
+      '1bhk-interior-design-cost-kolkata',
+      'plan-home-interiors-before-durga-puja-timeline',
       'how-long-do-home-interiors-take-2bhk-3bhk',
-      'housing-society-permission-for-interior-work',
+      'how-to-read-an-interior-design-quote',
     ],
   },
 ];

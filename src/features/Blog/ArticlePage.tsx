@@ -3,11 +3,8 @@ import Link from 'next/link';
 import type { Article } from '@/lib/blog/types';
 import { CATEGORY_BY_SLUG, categoryPath } from '@/lib/blog/categories';
 import { articlePath, articleReadMinutes, relatedArticles } from '@/lib/blog';
-import {
-  citiesForArticle,
-  neighbourhoodsForArticle,
-  servicesForArticle,
-} from '@/lib/related';
+import { servicesForArticle } from '@/lib/related';
+import { placesForArticle } from '@/lib/blog/places';
 import PageShell from '@/components/seo/PageShell';
 import Breadcrumbs, { type Crumb } from '@/components/seo/Breadcrumbs';
 import FAQSection from '@/components/seo/FAQSection';
@@ -41,8 +38,7 @@ export default function ArticlePage({
   const readTime = articleReadMinutes(article);
   const related = relatedArticles(article, 3);
   const services = servicesForArticle(article);
-  const cities = citiesForArticle(article);
-  const neighbourhoods = neighbourhoodsForArticle(article);
+  const places = placesForArticle(article);
   const toc = article.sections
     .filter((s) => s.heading && (s.level ?? 2) === 2)
     .map((s) => ({ id: slugify(s.heading!), text: s.heading! }));
@@ -98,6 +94,15 @@ export default function ArticlePage({
               ))}
             </ul>
           </aside>
+        )}
+
+        {article.priceNote && (
+          <p className="mb-10 rounded-xl border border-black/10 p-4 text-sm text-black/65">
+            <strong className="font-semibold text-black">
+              About the prices.
+            </strong>{' '}
+            {article.priceNote}
+          </p>
         )}
 
         {toc.length > 2 && (
@@ -246,8 +251,9 @@ export default function ArticlePage({
 
       <ArticleCrossLinks
         services={services}
-        cities={cities}
-        neighbourhoods={neighbourhoods}
+        cities={places.cities}
+        neighbourhoods={places.neighbourhoods}
+        neighbourhoodsMentioned={places.allMentioned}
       />
 
       {related.length > 0 && (
