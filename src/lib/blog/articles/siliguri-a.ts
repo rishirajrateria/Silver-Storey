@@ -167,9 +167,9 @@ export const SILIGURI_A_ARTICLES: Article[] = [
       },
     ],
     related: [
+      'choose-interior-designer-siliguri-kolkata-studio',
+      'modular-kitchen-in-siliguri-guide',
       'interior-design-cost-in-kolkata',
-      '3bhk-interior-design-cost',
-      'how-to-read-an-interior-design-quote',
     ],
   },
   {
@@ -324,9 +324,9 @@ export const SILIGURI_A_ARTICLES: Article[] = [
       },
     ],
     related: [
+      'modular-kitchen-in-siliguri-guide',
+      'interiors-new-apartments-pradhan-nagar-sevoke-road-matigara',
       'how-to-choose-an-interior-designer-in-india',
-      'how-to-read-an-interior-design-quote',
-      'interior-designer-vs-contractor-vs-design-build-firm',
     ],
   },
   {
@@ -466,16 +466,16 @@ export const SILIGURI_A_ARTICLES: Article[] = [
       },
     ],
     related: [
+      'interiors-new-apartments-pradhan-nagar-sevoke-road-matigara',
+      'monsoon-proof-interiors-siliguri-damp-ventilation-boards',
       'modular-kitchen-layouts-guide',
-      'modular-kitchen-cost-in-kolkata',
-      'plywood-vs-hdhmr-vs-mdf',
     ],
   },
   {
     slug: 'interiors-new-apartments-pradhan-nagar-sevoke-road-matigara',
     title: 'Siliguri New Flat Interiors: Pradhan Nagar to Matigara',
     description:
-      "Buying a new flat in Siliguri's Pradhan Nagar, Sevoke Road or Matigara? Plan handover checks, work sequence, lift access and building rules before possession.",
+      "Buying a new flat in Siliguri's Pradhan Nagar, Sevoke Road or Matigara? Plan handover checks, work sequence, lift access and building rules early.",
     category: 'city-guides',
     tags: [
       'Pradhan Nagar interior design',
@@ -601,9 +601,9 @@ export const SILIGURI_A_ARTICLES: Article[] = [
       },
     ],
     related: [
+      'monsoon-proof-interiors-siliguri-damp-ventilation-boards',
+      'renovating-older-siliguri-house-bungalow-scope-budget',
       'new-flat-handover-to-move-in-checklist',
-      'housing-society-permission-for-interior-work',
-      'interior-design-cost-in-siliguri',
     ],
   },
 ];

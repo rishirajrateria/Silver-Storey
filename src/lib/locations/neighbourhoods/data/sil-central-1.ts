@@ -343,6 +343,7 @@ export const SIL_CENTRAL_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'burrabazar-market',
       'mahabir-sthan',
       'siliguri-junction',
+      'mahananda-para',
     ],
     faqs: [
       {

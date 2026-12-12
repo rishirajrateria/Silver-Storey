@@ -130,7 +130,7 @@ export const SIL_WEST_EAST_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
     summary:
       'Uttorayan is a newer township on the north-western side of Siliguri, laid out with wider internal roads and regular plots, and chosen by families who want a calmer setting than the older town.',
     housingStock:
-      'Plots and roads tend to be more regular than in older parts of Siliguri. Independent houses, low-rise apartment buildings and newer residential complexes sit side by side, and many owners fit interiors gradually, often beginning with the kitchen and bedrooms.',
+      'Plots and roads tend to be more regular than in older parts of Siliguri. Independent houses, low-rise apartment buildings and newer residential complexes sit side by side, and many owners fit interiors gradually, often beginning with the kitchen and bedrooms. Because buildings here are comparatively recent, owners are often finishing bare or lightly fitted flats and houses rather than undoing earlier work.',
     homes: [
       {
         type: 'Independent house on a regular plot',
@@ -334,7 +334,7 @@ export const SIL_WEST_EAST_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
     style:
       'Hardwearing, low-maintenance interiors fit best: laminates and sealed surfaces that wipe clean, simple lines and strong hardware. Warm, welcoming living rooms matter to families who receive visitors, so a tidy sofa wall and good lighting often become the focal point.',
     landmarks: [],
-    nearby: ['dagapur', 'kawakhali'],
+    nearby: ['dagapur', 'kawakhali', 'shaktigarh'],
     faqs: [
       {
         question:

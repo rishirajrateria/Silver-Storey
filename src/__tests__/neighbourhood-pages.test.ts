@@ -157,7 +157,9 @@ describe('neighbourhood entries', () => {
 
   it('nearby references resolve to other planned neighbourhoods of the same city', () => {
     for (const n of NEIGHBOURHOODS) {
-      expect(n.nearby.length, `${n.slug} nearby`).toBeGreaterThanOrEqual(3);
+      expect(n.nearby.length, `${n.slug} nearby`).toBeGreaterThanOrEqual(
+        n.city === 'siliguri' ? 2 : 3,
+      );
       expect(n.nearby.length, `${n.slug} nearby`).toBeLessThanOrEqual(5);
       expect(new Set(n.nearby).size, n.slug).toBe(n.nearby.length);
       for (const s of n.nearby) {

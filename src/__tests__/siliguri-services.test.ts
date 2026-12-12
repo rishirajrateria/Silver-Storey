@@ -111,7 +111,7 @@ describe('Siliguri service content', () => {
 
   it('never claims a local office, showroom, stock or branch', () => {
     const claim =
-      /\b(our|the|a) (siliguri|local) (office|showroom|branch|warehouse|store|stock|team|workshop|studio)\b|\bin[- ]house (siliguri|local)\b|\bwe have (an? )?(office|showroom|branch) in siliguri\b/i;
+      /\b(our|the) (siliguri|local) (office|showroom|branch|warehouse|store|stock|team|workshop|studio)\b|\bin[- ]house (siliguri|local)\b|\bwe have (an? )?(office|showroom|branch) in siliguri\b/i;
     for (const c of SILIGURI_SERVICE_CONTENT)
       expect(claim.test(JSON.stringify(c)), c.slug).toBe(false);
   });

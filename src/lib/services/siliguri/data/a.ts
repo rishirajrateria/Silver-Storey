@@ -194,7 +194,7 @@ export const SILIGURI_SERVICES_A: KolkataServiceContent[] = [
     costDrivers:
       'Wardrobe length and fittings usually decide the price, followed by the bed and storage, headboard wall finish and any false ceiling or lighting. Whether you want a study corner or a guest bed in the same room adds further units. A loft above the wardrobe adds both material and fixing work.',
     where:
-      'Subhashpally, Vivekananda Pally and Prasanna Nagar may suit houses with larger rooms, while Sevoke More, Shaktigarh and Kawakhali are likely to suit homes where wardrobes and beds must fit smaller footprints.',
+      'Subhashpally, Vivekananda Pally and Prasanna Nagar may suit houses with larger rooms, while Sevoke More, Shaktigarh and Kawakhali are likely to suit homes where wardrobes and beds must fit smaller footprints. We check the room measurements at the site visit, since bed and wardrobe sizes often decide the layout.',
     neighbourhoods: [
       'subhashpally',
       'vivekananda-pally',

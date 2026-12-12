@@ -166,10 +166,9 @@ export const SILIGURI_B_ARTICLES: Article[] = [
       },
     ],
     related: [
+      'renovating-older-siliguri-house-bungalow-scope-budget',
+      'office-showroom-interiors-siliguri-trading-business',
       'damp-seepage-fixes-before-interiors-kolkata-flat',
-      'interior-design-for-humid-coastal-cities',
-      'plywood-vs-hdhmr-vs-mdf',
-      'interior-warranty-kolkata-what-it-covers',
     ],
   },
   {
@@ -342,10 +341,9 @@ export const SILIGURI_B_ARTICLES: Article[] = [
       },
     ],
     related: [
+      'office-showroom-interiors-siliguri-trading-business',
+      'earthquake-aware-home-interiors-siliguri-north-bengal',
       'heritage-old-kolkata-house-interiors-keep-and-modernise',
-      'old-south-kolkata-flat-renovation-cost',
-      'damp-seepage-fixes-before-interiors-kolkata-flat',
-      'how-to-read-an-interior-design-quote',
     ],
   },
   {
@@ -480,10 +478,9 @@ export const SILIGURI_B_ARTICLES: Article[] = [
       },
     ],
     related: [
+      'earthquake-aware-home-interiors-siliguri-north-bengal',
+      'interior-design-cost-in-siliguri',
       'office-interior-cost-kolkata-per-sq-ft',
-      'office-interior-design-guide',
-      'false-ceiling-design-guide',
-      'interior-warranty-kolkata-what-it-covers',
     ],
   },
   {
@@ -635,10 +632,9 @@ export const SILIGURI_B_ARTICLES: Article[] = [
       },
     ],
     related: [
+      'interior-design-cost-in-siliguri',
+      'choose-interior-designer-siliguri-kolkata-studio',
       'false-ceiling-design-guide',
-      'housing-society-permission-for-interior-work',
-      'interior-warranty-kolkata-what-it-covers',
-      'new-flat-handover-to-move-in-checklist',
     ],
   },
 ];

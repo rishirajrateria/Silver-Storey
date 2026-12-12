@@ -69,7 +69,7 @@ export const SIL_CENTRAL_2_NEIGHBOURHOODS: NeighbourhoodData[] = [
     summary:
       'Vivekananda Pally is a residential neighbourhood in central Siliguri, laid out as a para of family houses with newer apartment buildings among them. Lanes are typically modest in width, and many households have lived here for years.',
     housingStock:
-      'Independent houses, often shared by two or three generations, sit alongside newer low-rise apartment buildings. Renovation of existing homes is typically more common than building from scratch.',
+      'Independent houses, often shared by two or three generations, sit alongside newer low-rise apartment buildings. Renovation of existing homes is typically more common than building from scratch. Plots tend to be modest and neighbouring buildings close, so work is often phased around a family’s routine rather than done all at once. Owners typically want to keep the character of an older home while adding storage and a better kitchen.',
     homes: [
       {
         type: 'Multi-generation independent house',
@@ -98,7 +98,7 @@ export const SIL_CENTRAL_2_NEIGHBOURHOODS: NeighbourhoodData[] = [
     style:
       'Warm, family-first interiors suit these homes: honey and walnut tones, a few cane or fabric touches and storage that hides everyday clutter. Because several generations share space, durable finishes and simple layouts usually matter more than strong statement colours.',
     landmarks: [],
-    nearby: ['desbandhu-para', 'subhashpally', 'hill-cart-road'],
+    nearby: ['desbandhu-para', 'subhashpally', 'hill-cart-road', 'ashrampara'],
     faqs: [
       {
         question:
@@ -216,7 +216,12 @@ export const SIL_CENTRAL_2_NEIGHBOURHOODS: NeighbourhoodData[] = [
     style:
       'Fresh, bright interiors suit a new flat here: pale woods, white or soft-grey lacquer and slim handles, with a warm light over the dining table. Newer buildings give a clean canvas, so a considered palette matters more than ornament.',
     landmarks: [],
-    nearby: ['desbandhu-para', 'vivekananda-pally', 'hill-cart-road'],
+    nearby: [
+      'desbandhu-para',
+      'vivekananda-pally',
+      'hill-cart-road',
+      'khalpara',
+    ],
     faqs: [
       {
         question:
@@ -245,7 +250,7 @@ export const SIL_CENTRAL_2_NEIGHBOURHOODS: NeighbourhoodData[] = [
     summary:
       'Khalpara is a central Siliguri locality whose name hints at a channel (khal) that may once have run nearby. Expect compact plots, narrow lanes and long-settled families.',
     housingStock:
-      'Plots are often small, and houses may sit close together. Many are older brick homes that have been added to over the years, plus smaller apartment buildings. Renovation usually happens inside existing rooms rather than through new additions.',
+      'Plots are often small, and houses may sit close together. Many are older brick homes that have been added to over the years, plus smaller apartment buildings. Renovation usually happens inside existing rooms rather than through new additions. Because plots are tight, many owners plan interiors floor by floor and keep the existing structure, so measuring each room carefully matters more than any large layout change.',
     homes: [
       {
         type: 'Compact brick house on a small plot',

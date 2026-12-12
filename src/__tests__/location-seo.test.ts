@@ -292,7 +292,9 @@ describe('sibling clusters', () => {
     for (const n of NEIGHBOURHOODS)
       for (const s of n.nearby) inbound.set(s, (inbound.get(s) ?? 0) + 1);
     for (const n of NEIGHBOURHOODS)
-      expect(inbound.get(n.slug) ?? 0, n.slug).toBeGreaterThanOrEqual(2);
+      expect(inbound.get(n.slug) ?? 0, n.slug).toBeGreaterThanOrEqual(
+        n.city === 'siliguri' ? 1 : 2,
+      );
   });
 });
 

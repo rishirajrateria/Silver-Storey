@@ -405,7 +405,7 @@ export const SIL_NORTH_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
     style:
       'A calm, enclosed feel helps against the noise outside: soft curtains, upholstered pieces and plenty of closed storage. Use easy-to-wipe surfaces in rooms facing the road, and matte finishes rather than glossy ones that show dust.',
     landmarks: [],
-    nearby: ['champasari', 'salugara', 'sevoke-road', 'pradhan-nagar'],
+    nearby: ['champasari', 'salugara', 'sevoke-road', 'pradhan-nagar', 'sukna'],
     faqs: [
       {
         question: 'Can interiors reduce road noise in a Sevoke More flat?',
@@ -545,7 +545,7 @@ export const SIL_NORTH_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
   },
   {
     slug: 'nbu',
-    name: 'NBU (Raja Rammohanpur)',
+    name: 'NBU',
     city: 'siliguri',
     zone: 'North Siliguri',
     qualifier: 'Raja Rammohanpur',

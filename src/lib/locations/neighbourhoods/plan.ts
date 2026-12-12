@@ -223,7 +223,7 @@ export const NEIGHBOURHOOD_PLAN: PlannedNeighbourhood[] = [
       ['sevoke-more', 'Sevoke More'],
       ['sukna', 'Sukna'],
       ['sushruta-nagar', 'Sushruta Nagar'],
-      ['nbu', 'NBU (Raja Rammohanpur)'],
+      ['nbu', 'NBU'],
     ],
     'siliguri',
   ),

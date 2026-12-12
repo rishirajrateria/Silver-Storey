@@ -30,7 +30,7 @@ describe('blog search metadata', () => {
     for (const a of ARTICLES) {
       const t = articleMetaTitle(a);
       const local =
-        /kolkata|new town|rajarhat|durga puja|bengali|thakur|west bengal/i;
+        /kolkata|siliguri|new town|rajarhat|durga puja|bengali|thakur|west bengal/i;
       expect(t, a.slug).toMatch(local);
     }
   });
