@@ -30,10 +30,16 @@ import {
 } from '@/lib/services';
 import { KOLKATA_SERVICE_BY_SLUG } from '@/lib/services/kolkata';
 import {
+  kolkataHeading,
+  kolkataLead,
+  kolkataHeroFacts,
+  kolkataMetaDescription,
+  kolkataMetaTitle,
   kolkataServiceFaqs,
   priceRangeLabel,
   startingPriceLabel,
 } from '@/lib/services/kolkata-page';
+import { SITE } from '@/lib/seo/site';
 import { CITY_BY_SLUG, cityPath, getState, statePath } from '@/lib/locations';
 import { lowerName } from '@/lib/locations/content';
 import { cityAreaServed } from '@/lib/locations/schema';
@@ -67,9 +73,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const r = resolve(s, c);
   if (!r) return {};
   return buildMetadata({
-    title: `${r.service.shortName} in Kolkata | Silver Storey`,
-    // The page's own summary, never a swapped template.
-    description: r.content.summary,
+    title: kolkataMetaTitle(r.service),
+    description: kolkataMetaDescription(r.service),
     path: serviceKolkataPath(r.service),
   });
 }
@@ -82,9 +87,9 @@ export default async function ServiceKolkataPage({ params }: Props) {
 
   const projectPages = await getProjectPageLinks();
   const path = serviceKolkataPath(service);
-  const short = lowerName(service.shortName);
+  const short = lowerName(kolkataLead(service));
   const faqs = kolkataServiceFaqs(service, content);
-  const guides = articlesForService(service, 3);
+  const guides = articlesForService(service, 4);
   const hoods = content.neighbourhoods
     .map((slug) => NEIGHBOURHOOD_BY_SLUG[slug])
     .filter((n): n is NonNullable<typeof n> => Boolean(n));
@@ -104,9 +109,11 @@ export default async function ServiceKolkataPage({ params }: Props) {
     { name: 'Kolkata', path },
   ];
 
+  const heading = kolkataHeading(service);
+  const metaDescription = kolkataMetaDescription(service);
   const serviceNode = serviceSchema({
-    name: `${service.name} in Kolkata`,
-    description: content.summary,
+    name: heading,
+    description: metaDescription,
     path,
     serviceType: service.name,
     areaServed: [],
@@ -116,8 +123,8 @@ export default async function ServiceKolkataPage({ params }: Props) {
 
   const jsonLd = graph(
     webPageSchema({
-      name: `${service.name} in Kolkata`,
-      description: content.summary,
+      name: heading,
+      description: metaDescription,
       path,
     }),
     breadcrumbSchema(crumbs),
@@ -129,23 +136,39 @@ export default async function ServiceKolkataPage({ params }: Props) {
     <PageShell projectPages={projectPages}>
       <JsonLd data={jsonLd} />
       <PageHero
-        eyebrow={`${service.name} · Kolkata, ${state.name}`}
-        title={`${service.shortName} in Kolkata`}
+        eyebrow={kolkataHeroFacts(service)}
+        title={heading}
         subtitle={content.summary}
       >
         <Breadcrumbs items={crumbs} />
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <Link
+            href="/estimate"
+            className="btn-bump flex items-center justify-center rounded-full bg-black px-8 py-3.5 text-sm font-medium text-white"
+          >
+            Get a free estimate
+          </Link>
+          <a
+            href={SITE.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-bump flex items-center justify-center rounded-full border border-black/70 px-8 py-3.5 text-sm font-medium text-black"
+          >
+            WhatsApp us
+          </a>
+        </div>
       </PageHero>
 
       <ContentSection
         id="why-kolkata"
-        title={`What shapes ${short} in Kolkata`}
+        title="What is different about Kolkata homes?"
       >
         <p>{content.whyKolkata}</p>
       </ContentSection>
 
-      <ContentSection id="briefs" title={`Typical ${short} briefs in Kolkata`}>
+      <ContentSection id="briefs" title="What do Kolkata clients ask for?">
         <FeatureList
-          title="What Kolkata clients commonly ask for"
+          title="Typical briefs"
           columns={1}
           items={content.briefs}
         />
@@ -153,7 +176,7 @@ export default async function ServiceKolkataPage({ params }: Props) {
 
       <ContentSection
         id="specification"
-        title={`What we specify for Kolkata conditions`}
+        title="What do we specify for Kolkata’s climate and buildings?"
       >
         <p>{content.specification}</p>
       </ContentSection>
@@ -182,7 +205,7 @@ export default async function ServiceKolkataPage({ params }: Props) {
           id="cost-title"
           className="mb-3 text-2xl font-bold tracking-tight text-black sm:text-3xl"
         >
-          What {short} costs in Kolkata
+          How much does {short} cost in Kolkata?
         </h2>
         <div className="glass-panel rounded-xl p-6 sm:p-8">
           {range ? (
@@ -195,10 +218,6 @@ export default async function ServiceKolkataPage({ params }: Props) {
                 'Indicative range; every quote is itemised.'}
             </p>
           )}
-          <p className="mt-3 text-sm text-black/60 sm:text-base">
-            Kolkata baseline: we do not keep a separate price list for any
-            neighbourhood. Your quote is itemised for the actual building.
-          </p>
           <p className="mt-3 text-sm text-black/70 sm:text-base">
             {content.costDrivers}
           </p>
@@ -218,8 +237,8 @@ export default async function ServiceKolkataPage({ params }: Props) {
         )}
       </ContentSection>
 
-      <FAQSection faqs={faqs} title={`${service.shortName} in Kolkata: FAQs`} />
-      <CTASection title={`Get a free 3D design for your Kolkata ${short}`} />
+      <FAQSection faqs={faqs} title={`${heading}: FAQs`} />
+      <CTASection title={`Get a free 3D design for ${short} in Kolkata`} />
 
       {guides.length > 0 && (
         <LinkGrid

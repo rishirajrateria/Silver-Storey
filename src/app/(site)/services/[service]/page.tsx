@@ -13,11 +13,14 @@ import {
   breadcrumbSchema,
   faqSchema,
   graph,
-  howToSchema,
   serviceSchema,
   webPageSchema,
 } from '@/lib/seo/schema';
-import { PROCESS_STEPS } from '@/lib/seo/process';
+import { serviceProcessSteps } from '@/lib/services/process';
+import {
+  genericMetaDescription,
+  genericMetaTitle,
+} from '@/lib/services/kolkata-page';
 import { getProjectPageLinks } from '@/lib/db/content';
 import { articlesForService } from '@/lib/related';
 import { articlePath } from '@/lib/blog';
@@ -51,8 +54,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = getService(slug);
   if (!s) return {};
   return buildMetadata({
-    title: `${s.name} | Silver Storey`,
-    description: s.description,
+    title: genericMetaTitle(s),
+    description: genericMetaDescription(s),
     path: servicePath(s),
   });
 }
@@ -73,25 +76,24 @@ export default async function ServicePage({ params }: Props) {
     ReturnType<typeof getService>
   >[];
   const price = priceLabel(s);
-  const guides = articlesForService(s);
+  const guides = articlesForService(s, 4);
   const short = lowerName(s.shortName);
+  const steps = serviceProcessSteps(s);
 
   const jsonLd = graph(
-    webPageSchema({ name: s.name, description: s.description, path }),
+    webPageSchema({
+      name: s.name,
+      description: genericMetaDescription(s),
+      path,
+    }),
     breadcrumbSchema(crumbs),
     serviceSchema({
       name: s.name,
-      description: s.description,
+      description: genericMetaDescription(s),
       path,
       serviceType: s.name,
       startingPriceINR:
         s.category === 'commercial' ? undefined : s.startingPriceINR,
-    }),
-    howToSchema({
-      name: `How ${short} projects work at Silver Storey`,
-      description: 'Six steps from free consultation to handover.',
-      steps: PROCESS_STEPS,
-      totalTime: 'P45D',
     }),
     faqSchema(s.faqs),
   );
@@ -100,7 +102,11 @@ export default async function ServicePage({ params }: Props) {
     <PageShell projectPages={projectPages}>
       <JsonLd data={jsonLd} />
       <PageHero
-        eyebrow={price ? `Starting from ${price}` : 'Interior design service'}
+        eyebrow={
+          price
+            ? `Kolkata and West Bengal · from ${price}`
+            : 'Kolkata and West Bengal'
+        }
         title={s.name}
         subtitle={s.intro[0]}
       >
@@ -119,19 +125,19 @@ export default async function ServicePage({ params }: Props) {
             {s.shortName} in Kolkata
           </h2>
           <p className="mb-4 text-sm text-black/65 sm:text-base">
-            Our head office and workshop are in Tangra, Kolkata. The Kolkata
-            page for this service covers the briefs, specification and questions
-            that are particular to Kolkata homes and offices.
+            Our head office and workshop are in Tangra, Kolkata, and Kolkata is
+            where most of our work is. The Kolkata page for this service covers
+            the briefs, specification, price and questions that are particular
+            to Kolkata homes and offices; this page explains the scope,
+            materials and process in general.
           </p>
+          <Link
+            href={serviceKolkataPath(s)}
+            className="btn-bump mb-4 inline-flex items-center justify-center rounded-full bg-black px-6 py-3 text-sm font-medium text-white"
+          >
+            {s.shortName} in Kolkata{price ? ` · from ${price}` : ''}
+          </Link>
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-black">
-            <li>
-              <Link
-                href={serviceKolkataPath(s)}
-                className="underline underline-offset-2"
-              >
-                {s.shortName} in Kolkata
-              </Link>
-            </li>
             <li>
               <Link
                 href={cityPath(CITY_BY_SLUG['kolkata'])}
@@ -172,7 +178,7 @@ export default async function ServicePage({ params }: Props) {
             id="cost-title"
             className="mb-3 text-2xl font-bold tracking-tight text-black sm:text-3xl"
           >
-            {s.shortName} cost
+            {s.shortName} cost in Kolkata and West Bengal
           </h2>
           <div className="glass-panel rounded-xl p-6 sm:p-8">
             <p className="text-3xl font-bold text-[#6b1a1a]">
@@ -199,7 +205,7 @@ export default async function ServicePage({ params }: Props) {
           How {short} projects work at Silver Storey
         </h2>
         <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {PROCESS_STEPS.map((st, i) => (
+          {steps.map((st, i) => (
             <li key={st.name} className="glass-panel rounded-xl p-6">
               <span className="mb-2 block text-xs font-semibold tracking-[0.2em] text-[#6b1a1a]">
                 STEP {String(i + 1).padStart(2, '0')}

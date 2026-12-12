@@ -36,7 +36,7 @@ const BASE_SERVICES: ServiceData[] = [
     shortName: 'Full Home Interiors',
     category: 'package',
     description:
-      'Turnkey full home interiors — space planning, modular kitchen, wardrobes, false ceiling, lighting, painting and furnishing — in 45 days, 10-year warranty.',
+      'Turnkey full home interiors in Kolkata and West Bengal: kitchen, wardrobes, ceilings and furnishing, delivered 45 days after design sign-off.',
     intro: [
       'A full home interior package is the simplest way to move into a finished, cohesive home. Instead of coordinating a carpenter, an electrician, a painter and a dozen vendors yourself, Silver Storey takes single-point responsibility for the entire scope: layout planning, modular kitchen and wardrobes, false ceilings and lighting, wall finishes, loose furniture, soft furnishings and décor styling.',
       'We start with a free consultation and site measurement, follow it with an itemised estimate and complimentary 3D visualisations of every room, and only begin execution once you have approved the design down to the last handle. Our in-house workshop manufactures the modular units while site work proceeds in parallel, which is how we deliver most homes within 45 days of design sign-off.',
@@ -120,10 +120,10 @@ const BASE_SERVICES: ServiceData[] = [
     shortName: 'Modular Kitchen',
     category: 'room',
     description:
-      'Custom modular kitchens — L-shaped, U-shaped, parallel, island and straight — BWP plywood, Hettich/Ebco hardware, 10-year warranty, from ₹1.4 lakh.',
+      'Modular kitchens for Kolkata homes: L, U, parallel, island and straight layouts in BWP plywood with Hettich or Ebco hardware, from ₹1.4 lakh.',
     intro: [
-      'The kitchen is the hardest-working room in an Indian home, and a modular kitchen is the most valuable interior investment you can make. Silver Storey designs kitchens around how you actually cook — the work triangle between hob, sink and fridge, tall units for pantry storage, corner solutions that don’t waste space, and a chimney and hob layout that keeps the room smoke-free.',
-      'We manufacture cabinets in our own workshop from BWP (boiling water proof) plywood or HDHMR, with Hettich or Ebco soft-close hinges and channels, and offer finishes from durable laminates to high-gloss acrylic, PU and natural veneer. Countertops are specified for Indian cooking: quartz, granite or Dekton, with a full-height backsplash for easy cleaning.',
+      'The kitchen is the hardest-working room in a Kolkata home, and a modular kitchen is one of the most useful interior investments you can make. Silver Storey designs kitchens around how you actually cook — the work triangle between hob, sink and fridge, tall units for pantry storage, corner solutions that don’t waste space, and a chimney and hob layout that keeps the room smoke-free.',
+      'We manufacture cabinets in our own workshop from BWP (boiling water proof) plywood or HDHMR, with Hettich or Ebco soft-close hinges and channels, and offer finishes from durable laminates to high-gloss acrylic, PU and natural veneer. Countertops are specified for everyday cooking: quartz, granite or Dekton, with a full-height backsplash for easy cleaning.',
       'Our kitchens start at ₹1.4 lakh for a compact straight or L-shaped layout and are delivered installed within 45 days of design approval, backed by our 10-year warranty.',
     ],
     startingPriceINR: 140000,
@@ -156,7 +156,7 @@ const BASE_SERVICES: ServiceData[] = [
       {
         question: 'Which is better for a kitchen: plywood, HDHMR or MDF?',
         answer:
-          'For Indian kitchens we recommend BWP (boiling water proof) plywood for the carcass because it resists moisture and holds screws well, or HDHMR for shutters and wet-area cabinets. We avoid plain MDF and particle board in kitchens because they swell with moisture.',
+          'For Kolkata kitchens we recommend BWP (boiling water proof) plywood for the carcass because it resists moisture and holds screws well, or HDHMR for shutters and wet-area cabinets. We avoid plain MDF and particle board in kitchens because they swell with moisture.',
       },
       {
         question: 'Which modular kitchen layout is best?',
@@ -195,7 +195,7 @@ const BASE_SERVICES: ServiceData[] = [
     shortName: 'Living Room',
     category: 'room',
     description:
-      'Living room interiors with TV units, wall panelling, false ceiling, lighting and furniture — designed in 3D, delivered in 45 days, from ₹2.4 lakh.',
+      'Living room interior design in Kolkata: TV units, wall panelling, false ceiling and lighting, designed in 3D, from ₹2.4 lakh. Itemised quote.',
     intro: [
       'The living room sets the tone for the whole home. Silver Storey designs living rooms that balance a statement — a fluted wood panel, a stone-clad TV wall, a layered cove-lit ceiling — with everyday comfort and enough hidden storage to keep the space calm.',
       'We plan seating for how you live: a sectional facing the TV for family evenings, a formal arrangement for guests, or both in an open-plan living-dining layout. Lighting is designed in three layers (ambient, task, accent) and we coordinate curtains, rugs and décor so the room feels complete on handover day.',
@@ -255,7 +255,7 @@ const BASE_SERVICES: ServiceData[] = [
     shortName: 'Bedroom',
     category: 'room',
     description:
-      'Master, guest and kids’ bedroom interiors — wardrobes, headboard walls, false ceilings, dressers and study units — in 3D, 10-year warranty, from ₹2.1 lakh.',
+      'Bedroom interior design in Kolkata: wardrobes, headboard walls, false ceilings and study units, designed in 3D, from ₹2.1 lakh.',
     intro: [
       'A bedroom should do two things well: help you rest and hide clutter. Silver Storey bedroom packages centre on a well-planned wardrobe (sliding or hinged, with loft), a headboard wall that gives the room its character, and layered lighting that lets you dim down at night.',
       'For master bedrooms we add dressers, walk-in wardrobes where space allows, and reading nooks; for kids’ rooms, study desks and flexible storage that grows with them; for guest rooms, compact multi-use furniture.',
@@ -314,7 +314,7 @@ const BASE_SERVICES: ServiceData[] = [
     shortName: 'Bathroom',
     category: 'room',
     description:
-      'Bathroom design and renovation — vanity units, wall-hung sanitaryware, glass partitions, tiling and lighting with Kohler fittings, from ₹1.8 lakh.',
+      'Bathroom design and renovation in Kolkata: vanity units, sanitaryware, glass partitions, tiling and waterproofing, from ₹1.8 lakh.',
     intro: [
       'Bathrooms are the most technically demanding rooms to get right — waterproofing, slopes, plumbing points and ventilation all have to be perfect before the beautiful finishes go on. Silver Storey designs bathrooms that feel like a hotel: wall-hung WCs, frameless glass showers, floating vanities with drawer storage, and warm, layered lighting.',
       'We specify moisture-proof materials throughout — WPC or marine-grade vanities, large-format vitrified tiles, SS-304 fittings — and work with Kohler and equivalent brands for sanitaryware and faucets.',
@@ -349,7 +349,7 @@ const BASE_SERVICES: ServiceData[] = [
           'A complete strip-out and refit typically takes 12–18 working days including waterproofing cure time.',
       },
       {
-        question: 'What vanity material is best for Indian bathrooms?',
+        question: 'What vanity material is best for Kolkata bathrooms?',
         answer:
           'WPC (wood-plastic composite) or marine-grade plywood with a laminate or PU finish. We avoid MDF and particle board, which swell with moisture.',
       },
@@ -374,9 +374,9 @@ const BASE_SERVICES: ServiceData[] = [
     shortName: 'Dining Room',
     category: 'room',
     description:
-      'Dining room interiors — dining tables, crockery units, bar counters, feature walls and pendant lighting for Indian family living, from ₹1 lakh.',
+      'Dining room interior design in Kolkata: tables, crockery units, bar counters, feature walls and pendant lighting, from ₹1 lakh.',
     intro: [
-      'The dining area is where Indian families actually gather, so we design it to work for daily meals and festival crowds alike. Silver Storey dining packages include a crockery unit sized for your collection, a table and chairs proportioned to the room, a feature wall or mirror to add depth, and pendant lighting that sets the mood.',
+      'The dining area is where Kolkata families actually gather, so we design it to work for daily meals and festival crowds alike. Silver Storey dining packages include a crockery unit sized for your collection, a table and chairs proportioned to the room, a feature wall or mirror to add depth, and pendant lighting that sets the mood.',
       'In open-plan homes we design the dining zone as a bridge between kitchen and living room, often with a breakfast counter or bar unit doing double duty as a partition.',
     ],
     startingPriceINR: 100000,
@@ -424,7 +424,7 @@ const BASE_SERVICES: ServiceData[] = [
     shortName: 'Home Office',
     category: 'room',
     description:
-      'Home office and study room interiors — ergonomic desks, storage walls, acoustic panelling, lighting and video-call-ready backdrops. Starting ₹2 lakh.',
+      'Home office and study interiors in Kolkata: desks, storage walls, acoustic panelling and lighting for video calls, from ₹2 lakh.',
     intro: [
       'Hybrid work has made the home office a permanent room. Silver Storey designs workspaces that are ergonomic (correct desk height, monitor placement and chair), well-lit (daylight plus 4000K task lighting), quiet (acoustic panels and solid doors) and camera-ready — with a backdrop you are happy to show on video calls.',
       'For compact flats we build fold-away desks and study nooks inside wardrobes or under lofts; for larger homes, full library walls and dual-workstation rooms.',
@@ -476,7 +476,7 @@ const BASE_SERVICES: ServiceData[] = [
     shortName: 'Wardrobes',
     category: 'specialty',
     description:
-      'Custom wardrobes — sliding, hinged, walk-in and loft — with internal organisers, mirrors and soft-close hardware in BWP plywood, 10-year warranty.',
+      'Custom wardrobes for Kolkata homes: sliding, hinged, walk-in and loft designs with organisers and soft-close hardware, from ₹65,000.',
     intro: [
       'A wardrobe is the biggest piece of furniture in most bedrooms, and the one that determines whether the room stays tidy. Silver Storey designs wardrobes around your actual wardrobe contents — hanging length for sarees and suits, drawer stacks for folded clothes, dedicated space for luggage, and lofts that use the full ceiling height.',
       'Choose from hinged, sliding, walk-in and L-shaped configurations with laminate, acrylic, veneer, glass or mirror shutters, all built from BWP plywood with Hettich or Ebco hardware.',
@@ -527,7 +527,7 @@ const BASE_SERVICES: ServiceData[] = [
     shortName: 'False Ceiling',
     category: 'specialty',
     description:
-      'Gypsum, POP and wooden false ceiling design with cove lighting, profile lights and AC integration for living rooms, bedrooms and offices.',
+      'False ceiling design in Kolkata: gypsum, POP and wooden ceilings with cove lighting and AC integration, from ₹45,000.',
     intro: [
       'A false ceiling transforms a flat, harshly lit room into a layered, warm space. Silver Storey designs gypsum, POP and wooden false ceilings that conceal wiring and AC ducting, add indirect cove lighting and profile lights, and frame the room with clean, modern geometry.',
       'We coordinate ceiling design with the lighting plan, fan and AC positions and curtain pelmets so every element sits exactly where it should.',
@@ -579,7 +579,7 @@ const BASE_SERVICES: ServiceData[] = [
     shortName: '1BHK Interiors',
     category: 'bhk',
     description:
-      '1BHK interior packages that make compact homes feel spacious — smart storage, modular kitchen, wardrobe and multifunctional furniture, from ₹3.5 lakh.',
+      '1BHK interior design in Kolkata: smart storage, modular kitchen, wardrobe and multifunctional furniture for compact flats, from ₹3.5 lakh.',
     intro: [
       'A 1BHK rewards clever design more than any other home. Silver Storey 1BHK packages focus on storage that disappears into walls and ceilings, a compact but complete modular kitchen, a wardrobe with loft, and multifunctional furniture — sofa-cum-beds, fold-down desks, storage ottomans — that lets one room do three jobs.',
       'Light palettes, mirrors and continuous flooring make 400–550 sq ft feel airy, and we keep the budget honest with an itemised estimate.',
@@ -626,9 +626,9 @@ const BASE_SERVICES: ServiceData[] = [
     shortName: '2BHK Interiors',
     category: 'bhk',
     description:
-      '2BHK interior packages — modular kitchen, two wardrobes, living room TV unit, false ceilings and lighting — delivered in 45 days, from ₹5.5 lakh.',
+      '2BHK interior design in Kolkata: modular kitchen, two wardrobes, TV unit and ceilings, delivered 45 days after design sign-off, from ₹5.5 lakh.',
     intro: [
-      'The 2BHK is India’s most common home, and Silver Storey has refined a package that covers everything a family needs: a modular kitchen, wardrobes in both bedrooms, a living room TV unit and feature wall, false ceilings with lighting, and finishing touches like curtains and décor.',
+      'The 2BHK is one of the most common briefs we get in Kolkata, and Silver Storey has refined a package that covers everything a family needs: a modular kitchen, wardrobes in both bedrooms, a living room TV unit and feature wall, false ceilings with lighting, and finishing touches like curtains and décor.',
       'We have optimised layouts for the standard 2BHK floor plates in major townships, so design moves quickly and pricing is predictable. Every package comes with complimentary 3D visualisation and our 10-year warranty.',
     ],
     startingPriceINR: 550000,
@@ -679,7 +679,7 @@ const BASE_SERVICES: ServiceData[] = [
     shortName: '3BHK Interiors',
     category: 'bhk',
     description:
-      '3BHK interior packages — modular kitchen, three wardrobes, living-dining design, pooja unit, false ceilings and lighting — 45 days, from ₹8 lakh.',
+      '3BHK interior design in Kolkata: kitchen, three wardrobes, living-dining and pooja unit, delivered 45 days after design sign-off, from ₹8 lakh.',
     intro: [
       'A 3BHK gives room for a master suite, a kids’ room and a guest or study room, plus a proper living-dining zone. Silver Storey 3BHK packages plan each bedroom for its purpose, design an open living-dining with a feature wall and crockery unit, and add a pooja unit, foyer storage and utility-area cabinets that most families forget until they move in.',
       'Our itemised quote lets you choose finish grades room by room — acrylic in the kitchen, veneer in the living room, laminate in the guest room — to hit your budget without compromising where it matters.',
@@ -734,7 +734,7 @@ const BASE_SERVICES: ServiceData[] = [
     shortName: '4BHK Interiors',
     category: 'bhk',
     description:
-      'Luxury 4BHK, duplex and penthouse interiors — bespoke joinery, home theatre, walk-in wardrobes, staircase design and automation, from ₹14 lakh.',
+      '4BHK, duplex and penthouse interiors in Kolkata: bespoke joinery, home theatre, walk-in wardrobes and staircase design, from ₹14 lakh.',
     intro: [
       'Large homes need a designer who can hold a single vision across many rooms. Silver Storey 4BHK, duplex and penthouse projects are led by a principal designer who develops a material and colour story for the whole home, then details each space — a double-height living room, a home theatre, a walk-in master wardrobe, a staircase with integrated lighting — so it all reads as one.',
       'We integrate smart-home automation, custom furniture and art curation, and manage the longer construction sequence with a dedicated project manager and weekly reports.',
@@ -789,7 +789,7 @@ const BASE_SERVICES: ServiceData[] = [
     shortName: 'Villa Interiors',
     category: 'package',
     description:
-      'Villa, bungalow and independent house interiors — landscape-to-living continuity, double-height spaces, staircases, home theatres and bespoke furniture.',
+      'Villa, bungalow and independent house interiors in Kolkata and West Bengal: staircases, double-height spaces and bespoke furniture, from ₹18 lakh.',
     intro: [
       'Villas and independent houses give the freedom that apartments cannot: double-height volumes, indoor–outdoor living, a proper foyer and staircase, and rooms that can be planned around views and light. Silver Storey designs villas as a complete narrative — from the entrance gate to the master bath — with a single material palette and lighting concept.',
       'We handle the complexity that comes with size: multiple contractors, landscape coordination, home automation and custom-made furniture, with one project manager and a fixed, itemised budget.',
@@ -843,7 +843,7 @@ const BASE_SERVICES: ServiceData[] = [
     shortName: 'Office Interiors',
     category: 'commercial',
     description:
-      'Corporate office, co-working and commercial interiors — workstations, cabins, meeting rooms, reception, acoustics and branding — delivered on schedule.',
+      'Office interior design in Kolkata: workstations, cabins, meeting rooms, reception and acoustics, from ₹1,200 per sq ft with an itemised quote.',
     intro: [
       'A well-designed office is a recruiting and productivity tool. Silver Storey designs commercial interiors that balance open collaboration zones with focused cabins and quiet rooms, express your brand at reception and in meeting spaces, and meet the practical requirements of acoustics, HVAC, data cabling and fire compliance.',
       'We work with startups, professional firms, clinics and corporates on fit-outs from 1,000 to 50,000 sq ft, with fixed timelines that respect your lease commencement date.',
@@ -871,7 +871,7 @@ const BASE_SERVICES: ServiceData[] = [
       {
         question: 'How much does office interior design cost per sq ft?',
         answer:
-          'Commercial fit-outs typically cost ₹1,200–3,500 per sq ft depending on workstation density, finish grade and MEP scope. A 2,000 sq ft office with cabins, meeting room and reception usually totals ₹30–50 lakh.',
+          'Commercial fit-outs typically cost ₹1,200–3,500 per sq ft depending on workstation density, finish grade and MEP scope. For a 2,000 sq ft office that is ₹24–70 lakh across the three grades, and ₹36–52 lakh at mid-range (₹1,800–2,600 per sq ft).',
       },
       {
         question: 'How long does an office fit-out take?',
@@ -899,7 +899,7 @@ const BASE_SERVICES: ServiceData[] = [
     shortName: 'Retail Interiors',
     category: 'commercial',
     description:
-      'Retail store, showroom and boutique interior design — customer journey planning, display systems, lighting, branding and fast fit-outs.',
+      'Retail store and showroom interiors in Kolkata: customer flow, display systems, lighting and branding, from ₹1,500 per sq ft with an itemised quote.',
     intro: [
       'Retail design is about how people move and what they notice. Silver Storey designs stores and showrooms around the customer journey — entrance impact, sight lines to hero products, easy browsing, and a checkout that encourages one more purchase — with lighting that makes merchandise look its best.',
       'We deliver fast, durable fit-outs for jewellery, fashion, electronics, furniture and automobile showrooms, coordinating brand guidelines, signage and display systems.',
@@ -944,7 +944,7 @@ const BASE_SERVICES: ServiceData[] = [
     shortName: 'Restaurant & Café',
     category: 'commercial',
     description:
-      'Restaurant, café, bar and boutique hotel interior design — seating layouts, kitchen coordination, lighting, acoustics and Instagram-worthy concepts.',
+      'Restaurant and café interior design in Kolkata: seating, kitchen coordination, lighting and acoustics, from ₹1,800 per sq ft with an itemised quote.',
     intro: [
       'Hospitality interiors have to earn revenue per square foot and photographs per table. Silver Storey designs restaurants, cafés, bars and boutique stays with seating plans that maximise covers without crowding, lighting that flatters food and faces, acoustics that keep conversation comfortable, and a concept strong enough to be shared.',
       'We coordinate the commercial kitchen, exhaust, fire and licensing requirements with the design so opening day is not delayed.',
@@ -990,7 +990,7 @@ const BASE_SERVICES: ServiceData[] = [
     shortName: 'Kids’ Room',
     category: 'room',
     description:
-      'Kids’ bedroom and study room interiors — bunk beds, study desks, themed walls, safe materials and storage that grows with your child.',
+      'Kids’ room interior design in Kolkata: bunk beds, study desks, safe materials and storage that grows with your child, from ₹1.8 lakh.',
     intro: [
       'Children’s rooms need to be safe, flexible and fun. Silver Storey designs kids’ rooms with rounded edges, low-VOC paints and finishes, bunk or trundle beds for shared rooms, study desks with proper lighting, and storage that adapts as toys give way to books and gadgets.',
       'Themes are applied in changeable layers — wall colour, decals, bedding — so the room can grow up without a full redo.',
@@ -1032,9 +1032,9 @@ const BASE_SERVICES: ServiceData[] = [
     shortName: 'Pooja Room',
     category: 'specialty',
     description:
-      'Pooja room and wall-mounted mandir design — vastu-compliant placement, carved wood, marble, brass, jaali doors and backlit temple units.',
+      'Pooja room and mandir design in Kolkata: vastu-aware placement, carved wood, marble, brass, jaali doors and backlit units, from ₹45,000.',
     intro: [
-      'A pooja space is the spiritual heart of an Indian home, and Silver Storey designs it with the same care as any other room — whether it is a dedicated pooja room in a villa or a wall-mounted mandir unit in a 2BHK. We follow vastu guidelines for orientation, use materials like teak, marble and brass, and add jaali doors, backlighting and storage for pooja essentials.',
+      'A pooja space is the spiritual heart of many Kolkata homes, and Silver Storey designs it with the same care as any other room — whether it is a dedicated pooja room in a villa or a wall-mounted mandir unit in a 2BHK. We follow vastu guidelines for orientation, use materials like teak, marble and brass, and add jaali doors, backlighting and storage for pooja essentials.',
     ],
     startingPriceINR: 45000,
     typicalRangeINR: [45000, 300000],
@@ -1083,10 +1083,10 @@ const BASE_SERVICES: ServiceData[] = [
     shortName: 'Luxury Interiors',
     category: 'package',
     description:
-      'Luxury interior design for premium apartments, penthouses and villas — bespoke joinery, natural stone, designer lighting, automation and curated art.',
+      'Luxury interior design in Kolkata for premium apartments, penthouses and villas: bespoke joinery, natural stone and designer lighting, from ₹25 lakh.',
     intro: [
       'Luxury is precision, proportion and restraint. Silver Storey’s luxury studio designs homes where every junction is detailed, every material is chosen for how it ages, and every room is lit like a gallery. We work with natural stone, book-matched veneers, hand-finished metals, custom-made furniture and designer lighting, and integrate automation so the technology disappears.',
-      'Projects are led by a principal designer with a dedicated site team, and we manage sourcing from craft clusters across India — Jaipur stone, Saharanpur carving, Kashmir walnut, Bengal cane — to give your home a genuinely Indian luxury signature.',
+      'Projects are led by a principal designer with a dedicated site team, and we manage sourcing from craft clusters such as Jaipur stone, Saharanpur carving, Kashmir walnut and Bengal cane, so the home carries a distinctive material signature.',
     ],
     startingPriceINR: 2500000,
     typicalRangeINR: [2500000, 15000000],
@@ -1137,7 +1137,7 @@ const BASE_SERVICES: ServiceData[] = [
     shortName: 'Renovation',
     category: 'package',
     description:
-      'Home renovation and remodelling — kitchen and bathroom refits, layout changes, flooring, painting, rewiring and makeovers of older flats and houses.',
+      'Home renovation in Kolkata: kitchen and bathroom refits, layout changes, flooring, rewiring and makeovers of older flats, from ₹3 lakh.',
     intro: [
       'Renovating an older home is different from fitting out a new one: there are surprises behind the walls, existing plumbing and wiring to work around, and often a family living in the house during the work. Silver Storey has renovated 1970s cooperative flats, 1990s builder floors and heritage homes, and we plan every project with a proper survey, a phased schedule and dust control.',
       'Scope can range from a kitchen and bathroom refit to a complete gut renovation with new flooring, false ceilings, rewiring and a modern layout.',
