@@ -26,20 +26,14 @@ const LINKS = [
 
 /**
  * The first words a crawler meets after the video: who the studio is, where
- * it works from and how it serves the rest of the country. A Server
+ * it works from and how it serves Kolkata and the rest of West Bengal. A Server
  * Component, so the copy is in the HTML for assistants that never run
  * JavaScript.
  */
 export default function HomeIntro() {
   const facts = keyFacts().filter((f) => STRIP_FACTS.includes(f.label));
 
-  // The outstation statement opens with the phrase this paragraph leads
-  // with, so that opener is dropped rather than read twice; only its first
-  // sentence is used here — the CTA sentence is what the links row is for.
-  const outstation = SITE.serviceModel.outstation
-    .split('. ')[0]
-    .replace(/^Outside West Bengal\s+/, '');
-  const reach = `${SITE.serviceModel.hq} Outside West Bengal, ${outstation}.`;
+  const reach = `${SITE.serviceModel.hq} ${SITE.serviceModel.westBengal}`;
 
   return (
     <section
@@ -54,8 +48,8 @@ export default function HomeIntro() {
         id="home-intro-title"
         className="mb-5 max-w-3xl text-3xl font-bold tracking-tight text-black sm:text-4xl"
       >
-        Turnkey interior design, headquartered in Kolkata and working across
-        India
+        Turnkey interior design from Tangra, Kolkata, for homes and offices
+        across West Bengal
       </h2>
       <div className="max-w-3xl space-y-4 text-base leading-relaxed text-black/70 sm:text-lg">
         <p>{brandStatement()}</p>

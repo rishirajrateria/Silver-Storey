@@ -79,7 +79,7 @@ describe('home page server markup', () => {
     const html = renderToStaticMarkup(<HeroHeader />);
     expect(html.match(/<h1/g)).toHaveLength(1);
     expect(textOf(html)).toContain(
-      'Interior Designers in Kolkata & Across India',
+      'Interior Designers in Kolkata & West Bengal',
     );
     expect(html).not.toMatch(/Fastest Growing/i);
     expect(html).toContain('poster="/videos/hero-poster.jpg"');
@@ -104,7 +104,7 @@ describe('home page server markup', () => {
     const text = textOf(html);
     expect(text).toContain(brandStatement());
     expect(text).toContain(SITE.serviceModel.hq);
-    expect(text).toContain('Outside West Bengal, we work through');
+    expect(text).toContain(SITE.serviceModel.westBengal);
     for (const href of [
       '/services',
       '/pricing-structure',

@@ -28,7 +28,7 @@ export const KOLKATA_COST_ARTICLES: Article[] = [
       {
         paragraphs: [
           'A full-home interior in Kolkata typically costs ₹5.5–12 lakh for a 2BHK, ₹8–18 lakh for a 3BHK and ₹14–35 lakh for a 4BHK or duplex. Where a home lands inside its range depends mostly on finish grade, then on how much civil work and loose furniture is included.',
-          'This guide is about Kolkata specifically: the flat types we see here, how the three finish grades split each range, what sits on top of the base figure, and which Kolkata conditions change the specification. Every figure is an indicative Kolkata baseline taken from the Silver Storey estimator, not a quote. For the national picture, see our all-India cost guide.',
+          'This guide is about Kolkata specifically: the flat types we see here, how the three finish grades split each range, what sits on top of the base figure, and which Kolkata conditions change the specification. Every figure is an indicative Kolkata baseline taken from the Silver Storey estimator, not a quote. For the wider West Bengal picture, see our general cost guide.',
         ],
       },
       {
@@ -689,7 +689,7 @@ export const KOLKATA_COST_ARTICLES: Article[] = [
       {
         paragraphs: [
           'A modular kitchen in Kolkata typically costs about ₹1.4–4.5 lakh on Silver Storey’s baseline, starting near ₹1.4 lakh for a compact 8–10 ft L-shaped kitchen in laminate. Large U-shaped or island kitchens in PU or veneer can go beyond ₹6 lakh.',
-          'This guide is about Kolkata kitchens specifically: how layout, material and finish grade interact, which choices suit a humid climate and a cooking style heavy on frying and tempering, and a worked example showing how a quote is built. Figures are indicative baselines, not quotes. Our general kitchen cost guide covers the all-India picture.',
+          'This guide is about Kolkata kitchens specifically: how layout, material and finish grade interact, which choices suit a humid climate and a cooking style heavy on frying and tempering, and a worked example showing how a quote is built. Figures are indicative baselines, not quotes. Our general kitchen cost guide covers the wider picture.',
         ],
       },
       {
@@ -738,7 +738,7 @@ export const KOLKATA_COST_ARTICLES: Article[] = [
           'Shutter finish is a matter of taste and budget. Laminate is the most economical shutter finish, acrylic gives a high-gloss look, PU a smooth painted finish and veneer a natural-wood surface. Hardware from Hettich or Ebco brings soft-close hinges and channels with their own manufacturer warranties.',
         ],
         bullets: [
-          'Countertops are specified for Indian cooking: quartz, granite or Dekton, with a full-height backsplash for easy cleaning.',
+          'Countertops are specified for Bengali home cooking: quartz, granite or Dekton, with a full-height backsplash for easy cleaning.',
           'Chimney and hob position are planned together; our Bengali kitchen guide covers ventilation, chimney choice and everyday Bengali cooking in detail.',
           'Leave a ventilation path for the room as well as the chimney.',
         ],

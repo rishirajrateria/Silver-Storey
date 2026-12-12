@@ -25,9 +25,9 @@ export const SITE = {
   url: SITE_URL,
   tagline: 'Designs for the Bold of Heart',
   description:
-    'Silver Storey is a premium interior design studio headquartered in Kolkata, delivering turnkey residential and commercial interiors across India — with complimentary 3D visualisation, transparent pricing and delivery in 45 days.',
+    'Silver Storey is a premium interior design studio headquartered in Kolkata, designing and building turnkey homes and offices in Kolkata and across West Bengal — with complimentary 3D visualisation, transparent pricing and delivery in 45 days.',
   shortDescription:
-    'Premium interior designers in India. Turnkey home & office interiors, complimentary 3D visualisation, transparent pricing, delivery in 45 days.',
+    'Kolkata interior designers with an in-house workshop in Tangra. Turnkey home & office interiors across West Bengal, free 3D visualisation, itemised pricing, delivery in 45 days.',
   phoneDisplay: '+91 83369 17221',
   phoneE164: '+918336917221',
   whatsapp: 'https://wa.me/918336917221',
@@ -180,8 +180,10 @@ export const SITE = {
   /** How the studio actually serves each market, stated honestly. */
   serviceModel: {
     hq: 'Our head office and manufacturing workshop are in Tangra, Kolkata, and Kolkata and West Bengal are our home market — site visits, showroom appointments and the shortest lead times in our network.',
+    westBengal:
+      'Across West Bengal we take up projects through site measurement, a dedicated project manager, supervised execution teams and photo and video progress updates, with every design approved in 3D before work begins. Tell us your town and we confirm timelines before you commit.',
     outstation:
-      'Outside West Bengal we work through on-site consultations, a dedicated project manager, supervised execution teams and weekly photo and video progress reports, with every design approved in 3D before work begins. Tell us your city and we confirm coverage and timelines before you commit.',
+      'Projects elsewhere in India are considered on request: tell us your city and we confirm whether and how we can take it up before you commit.',
   },
 } as const;
 
@@ -192,7 +194,7 @@ export const SITE = {
  */
 export function brandStatement(): string {
   const founders = SITE.founders.map((f) => f.name).join(' and ');
-  return `${SITE.name} is a turnkey interior design studio headquartered in ${SITE.address.locality}, ${SITE.address.city}, founded in ${SITE.foundingYear} by ${founders}. It designs and executes homes and offices across India with complimentary 3D visualisation, itemised pricing, delivery within ${SITE.stats.deliveryDays} days of design approval and a ${SITE.warranty.termYears}-year warranty on modular components and workmanship.`;
+  return `${SITE.name} is a turnkey interior design studio headquartered in ${SITE.address.locality}, ${SITE.address.city}, founded in ${SITE.foundingYear} by ${founders}. It designs and builds homes and offices in Kolkata and across West Bengal, with its own workshop in Tangra, complimentary 3D visualisation, itemised pricing, delivery within ${SITE.stats.deliveryDays} days of design approval and a ${SITE.warranty.termYears}-year warranty on modular components and workmanship.`;
 }
 
 /** Key facts as label/value pairs, for fact blocks on pages and in llms.txt. */
@@ -242,13 +244,12 @@ export function absoluteUrl(path = '/'): string {
  */
 export const PRIMARY_KEYWORDS = [
   'interior designer',
-  'best interior designer',
-  'interior designers in India',
+  'interior designers in Kolkata',
+  'interior designers in West Bengal',
   'interior design company',
   'home interior design',
   'turnkey interior design',
   'modular kitchen design',
-  'luxury interior designer',
   'interior designer near me',
   'Silver Storey',
 ];

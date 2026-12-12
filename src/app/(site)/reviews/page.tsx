@@ -16,7 +16,7 @@ export const revalidate = 3600;
 
 const PATH = '/reviews';
 const TITLE = 'Silver Storey Reviews | What Clients Say';
-const DESCRIPTION = `Reviews from Silver Storey clients, in their own words: homes and offices designed in ${SITE.address.city} and across India with free 3D design and a ${SITE.warranty.termYears}-year warranty.`;
+const DESCRIPTION = `Reviews from Silver Storey clients, in their own words: homes and offices designed from our ${SITE.address.city} studio for Kolkata and West Bengal, with free 3D design and a ${SITE.warranty.termYears}-year warranty.`;
 
 const CRUMBS = [
   { name: 'Home', path: '/' },

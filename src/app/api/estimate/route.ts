@@ -58,6 +58,11 @@ export async function POST(req: NextRequest) {
       );
 
     const city = getCity(citySlug);
+    if (citySlug && !city)
+      return NextResponse.json(
+        { error: 'Please choose a city or town from the list.' },
+        { status: 400 },
+      );
     const result = computeEstimate({
       scope,
       finish,
@@ -117,7 +122,7 @@ export async function POST(req: NextRequest) {
       const summary = `
         <div style="font-family:sans-serif;max-width:600px;margin:0 auto;padding:24px;border:1px solid #e5e5e5;border-radius:12px">
           <h2 style="margin-top:0;font-size:20px">Your Silver Storey estimate</h2>
-          <p style="color:#555">${esc(city ? `For ${city.name}` : 'Pan-India baseline')} · prepared for ${esc(name)}</p>
+          <p style="color:#555">${esc(city ? `For ${city.name}` : 'Kolkata baseline')} · prepared for ${esc(name)}</p>
           <table style="width:100%;border-collapse:collapse">${rows}
             <tr><td style="padding:10px 0;font-weight:700;border-top:1px solid #ddd">Estimated total</td><td style="padding:10px 0;font-weight:700;text-align:right;border-top:1px solid #ddd">₹${formatIndian(result.low)} – ₹${formatIndian(result.high)}</td></tr>
           </table>

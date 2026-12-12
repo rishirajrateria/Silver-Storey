@@ -53,7 +53,7 @@ describe('shared FAQ lists', () => {
     const outstation = HOW_IT_WORKS_FAQS.find((f) =>
       /outside Kolkata/i.test(f.question),
     );
-    expect(outstation?.answer).toBe(SITE.serviceModel.outstation);
+    expect(outstation?.answer).toContain(SITE.serviceModel.outstation);
   });
 
   it('pricing answers quote the catalogue rather than typed figures', () => {

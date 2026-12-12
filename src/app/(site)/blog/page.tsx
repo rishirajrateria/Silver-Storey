@@ -21,7 +21,7 @@ export const revalidate = 3600;
 const TITLE =
   'Interior Design Blog | Cost Guides, Ideas & Expert Advice – Silver Storey';
 const DESCRIPTION =
-  'Practical interior design guides from Silver Storey — cost breakdowns, modular kitchen advice, materials comparisons, vastu tips, city guides and design ideas for Indian homes and offices.';
+  'Practical interior design guides from Silver Storey — cost breakdowns, modular kitchen advice, materials comparisons, vastu tips, Kolkata cost and neighbourhood guides, and design ideas for homes and offices in Kolkata and West Bengal.';
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
@@ -29,7 +29,7 @@ export const metadata: Metadata = buildMetadata({
   path: '/blog',
   keywords: [
     'interior design blog',
-    'interior design tips India',
+    'interior design tips Kolkata',
     'home interior ideas',
     'interior design cost guide',
   ],

@@ -9,7 +9,7 @@ export const BLOG_CATEGORIES: BlogCategory[] = [
     slug: 'cost-guides',
     name: 'Interior Design Cost Guides',
     description:
-      'Transparent, itemised cost guides for kitchens, wardrobes, full homes and commercial spaces in India.',
+      'Transparent, itemised cost guides for kitchens, wardrobes, full homes and commercial spaces in Kolkata and West Bengal.',
   },
   {
     slug: 'design-ideas',
@@ -27,7 +27,7 @@ export const BLOG_CATEGORIES: BlogCategory[] = [
     slug: 'modular-kitchen',
     name: 'Modular Kitchen',
     description:
-      'Layouts, storage, appliances and costs for Indian modular kitchens.',
+      'Layouts, storage, appliances and costs for modular kitchens in Kolkata homes.',
   },
   {
     slug: 'vastu-wellbeing',
@@ -51,7 +51,7 @@ export const BLOG_CATEGORIES: BlogCategory[] = [
     slug: 'city-guides',
     name: 'City Guides',
     description:
-      'Local design considerations, material markets and costs for Indian cities.',
+      'Local design considerations, material markets and costs for Kolkata, its neighbourhoods and West Bengal.',
   },
 ];
 

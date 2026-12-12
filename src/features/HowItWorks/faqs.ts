@@ -25,7 +25,7 @@ export const HOW_IT_WORKS_FAQS: FAQ[] = [
   },
   {
     question: 'Do you work outside Kolkata?',
-    answer: SITE.serviceModel.outstation,
+    answer: `${SITE.serviceModel.westBengal} ${SITE.serviceModel.outstation}`,
   },
   {
     question: 'What is a turnkey interior project?',

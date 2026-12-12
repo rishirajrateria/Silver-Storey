@@ -252,7 +252,7 @@ redirect permanently (see `redirects()` in `next.config.ts`).
 `src/lib/seo/site.ts` is the single source of truth for the business facts
 that crawlers and AI assistants extract: founding year, founders, address,
 phone, stats, warranty terms, payment schedule, the commitment sentence and
-how outstation cities are served. Change a fact there and it changes on the
+how projects outside West Bengal are handled. Change a fact there and it changes on the
 home page, About page, every city page, the schema, `llms.txt` and the
 footer at once. Never hardcode a phone number, address or price elsewhere.
 

@@ -95,7 +95,7 @@ const FAQS: FAQ[] = [
       )
       .join(
         ', ',
-      )}, depending on finish grade and scope. Other cities are ×0.85–1.2 by our published city index.`,
+      )}, depending on finish grade and scope. The same baseline applies across West Bengal.`,
   },
   {
     question: 'How long does a turnkey project take?',
@@ -293,8 +293,8 @@ export default async function TurnkeyPage() {
             What a turnkey project costs
           </h2>
           <p className="mb-6 max-w-2xl text-sm text-black/55 sm:text-base">
-            Kolkata baseline, from an Essential to a Luxury finish; other cities
-            ×0.85–1.2 by our published city index. {SITE.commitment}
+            Kolkata baseline, also used across West Bengal, from an Essential to
+            a Luxury finish. {SITE.commitment}
           </p>
           <div className="glass-panel overflow-hidden rounded-xl">
             <table className="w-full text-left text-sm sm:text-base">

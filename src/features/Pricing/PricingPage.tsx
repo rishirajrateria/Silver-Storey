@@ -103,10 +103,10 @@ export default function PricingPage({
                 Starting prices by room and home size
               </h2>
               <p className="mb-6 text-sm leading-relaxed text-black sm:text-base">
-                Kolkata baseline; other cities ×0.85–1.2 by our published city
-                index. The range runs from an Essential finish (BWP ply,
-                laminate shutters, standard hardware) to Luxury (veneer, stone,
-                glass and bespoke joinery). Every quote is itemised.
+                Kolkata baseline, which we also use for the rest of West Bengal.
+                The range runs from an Essential finish (BWP ply, laminate
+                shutters, standard hardware) to Luxury (veneer, stone, glass and
+                bespoke joinery). Every quote is itemised.
               </p>
               <div className="glass-panel overflow-hidden rounded-xl">
                 <table className="w-full text-left text-sm sm:text-base">
@@ -160,7 +160,7 @@ export default function PricingPage({
                 <Link href="/estimate" className="underline underline-offset-2">
                   Use the estimate calculator
                 </Link>
-                , which applies your city&apos;s index and finish grade.
+                , which applies your finish grade and add-ons.
               </p>
             </div>
 
