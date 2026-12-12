@@ -29,6 +29,7 @@ import {
   getService,
   servicePath,
   serviceKolkataPath,
+  serviceSiliguriPath,
 } from '@/lib/services';
 import { cityPath, CITY_BY_SLUG } from '@/lib/locations';
 import { formatINR, lowerName } from '@/lib/locations/content';
@@ -137,6 +138,18 @@ export default async function ServicePage({ params }: Props) {
           >
             {s.shortName} in Kolkata{price ? ` · from ${price}` : ''}
           </Link>
+          <p className="mb-4 text-sm text-black/65 sm:text-base">
+            We serve Siliguri from Kolkata, with site visits planned in advance
+            and modular units trucked in from the Tangra workshop. The Siliguri
+            page for this service covers the briefs and specification particular
+            to Siliguri homes and offices.
+          </p>
+          <Link
+            href={serviceSiliguriPath(s)}
+            className="btn-bump mb-4 inline-flex items-center justify-center rounded-full border border-black/70 px-6 py-3 text-sm font-medium text-black"
+          >
+            {s.shortName} in Siliguri
+          </Link>
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-black">
             <li>
               <Link
@@ -144,6 +157,14 @@ export default async function ServicePage({ params }: Props) {
                 className="underline underline-offset-2"
               >
                 Interior designers in Kolkata
+              </Link>
+            </li>
+            <li>
+              <Link
+                href={cityPath(CITY_BY_SLUG['siliguri'])}
+                className="underline underline-offset-2"
+              >
+                Interior designers in Siliguri
               </Link>
             </li>
           </ul>

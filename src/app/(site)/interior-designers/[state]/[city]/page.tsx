@@ -53,11 +53,17 @@ import {
 } from '@/lib/locations/content';
 import { cityAreaServed } from '@/lib/locations/schema';
 import { getDistrictByName, districtPath } from '@/lib/locations/districts';
-import { SERVICES, servicePath, serviceKolkataPath } from '@/lib/services';
+import {
+  SERVICES,
+  servicePath,
+  serviceCityPath,
+  isServiceCity,
+} from '@/lib/services';
 import {
   DELIVERY_PHRASE,
   LOCATIONS_LAST_REVIEWED,
   kolkataAnswer,
+  siliguriAnswer,
   townAnswer,
 } from '@/lib/locations/meta';
 import { neighbourhoodPath } from '@/lib/locations/neighbourhoods';
@@ -97,13 +103,19 @@ export default async function CityPage({ params }: Props) {
   const projectPages = await getProjectPageLinks();
   const path = cityPath(city);
   const isHQ = city.slug === HQ_CITY_SLUG;
+  // Cities with a full service-and-neighbourhood cluster: Kolkata and Siliguri.
+  const isCluster = isServiceCity(city.slug);
   const nearby = nearbyCities(city, 6);
-  const guides = guidesForTown(city);
-  const zones = isHQ ? neighbourhoodsByZone(city.slug) : [];
+  const guides = guidesForTown(city, isHQ ? 3 : isCluster ? 6 : 3);
+  const zones = neighbourhoodsByZone(city.slug);
   const district = city.district ? getDistrictByName(city.district) : undefined;
   const faqs = profile?.faqs ?? [];
   const subtitle = cityHeroSubtitle(city);
-  const answer = isHQ ? kolkataAnswer() : townAnswer(city.name);
+  const answer = isHQ
+    ? kolkataAnswer()
+    : isCluster
+      ? siliguriAnswer()
+      : townAnswer(city.name);
   const townServices = profile
     ? servicesForBriefs(profile.briefs, [], 6)
     : servicesForBriefs([], [], 6);
@@ -178,16 +190,21 @@ export default async function CityPage({ params }: Props) {
       </PageHero>
       <PlaceIntro intro={subtitle}>{isHQ && <StudioFacts />}</PlaceIntro>
 
-      {/* Localities: Kolkata links to every neighbourhood page, by zone. */}
-      {isHQ && zones.length > 0 ? (
+      {/* Localities: Kolkata and Siliguri link to every neighbourhood page, by zone. */}
+      {zones.length > 0 ? (
         <ContentSection
           id="neighbourhoods"
-          title={`Kolkata neighbourhoods we take up`}
+          title={
+            isHQ
+              ? 'Kolkata neighbourhoods we take up'
+              : 'Browse by neighbourhood'
+          }
           width="max-w-6xl"
         >
           <p>
-            Each neighbourhood has its own page covering the homes found there,
-            access and planning notes, and the questions residents ask.
+            {isHQ
+              ? 'Each neighbourhood has its own page covering the homes found there, access and planning notes, and the questions residents ask.'
+              : `${city.name} is grouped here into ${zones.length} zones. Each neighbourhood has its own page covering the homes found there, access and planning notes, and the questions residents ask.`}
           </p>
           <div className="space-y-6">
             {zones.map((g) => (
@@ -246,7 +263,9 @@ export default async function CityPage({ params }: Props) {
             title={
               isHQ
                 ? 'How projects run from Tangra'
-                : `How we work in ${city.name}`
+                : isCluster
+                  ? `How we serve ${city.name} from Kolkata`
+                  : `How we work in ${city.name}`
             }
           >
             <p>{profile.logistics}</p>
@@ -455,23 +474,26 @@ export default async function CityPage({ params }: Props) {
           id="svc-title"
           className="mb-3 text-2xl font-bold tracking-tight text-black sm:text-3xl"
         >
-          Interior design services{isHQ ? ' in Kolkata' : ` for ${city.name}`}
+          Interior design services
+          {isCluster ? ` in ${city.name}` : ` for ${city.name}`}
         </h2>
         <p className="mb-8 max-w-2xl text-sm text-black/55 sm:text-base">
-          {isHQ
-            ? 'Each service has a Kolkata page with the briefs, specification and questions that are particular to Kolkata homes and offices.'
+          {isCluster
+            ? `Each service has a ${city.name} page with the briefs, specification and questions that are particular to ${city.name} homes and offices.`
             : `Chosen from the briefs on this page; each has its own page, and the full list is on the services page.`}
         </p>
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {(isHQ ? SERVICES : townServices).map((svc) => (
+          {(isCluster ? SERVICES : townServices).map((svc) => (
             <li key={svc.slug}>
               <Link
-                href={isHQ ? serviceKolkataPath(svc) : servicePath(svc)}
+                href={
+                  isCluster ? serviceCityPath(svc, city.slug) : servicePath(svc)
+                }
                 className="glass-panel glass-lift flex h-full flex-col rounded-xl px-5 py-4"
               >
                 <span className="text-sm font-semibold text-black">
-                  {isHQ
-                    ? `${svc.shortName} in Kolkata`
+                  {isCluster
+                    ? `${svc.shortName} in ${city.name}`
                     : `${svc.shortName} for ${city.name} homes`}
                 </span>
                 {isHQ && (
@@ -502,7 +524,11 @@ export default async function CityPage({ params }: Props) {
         <LinkGrid
           id="guides"
           title={`Before you decide: guides for ${city.name} homes`}
-          description="Reading from our blog on the costs, conditions and approvals that matter for a home like these."
+          description={
+            isCluster && !isHQ
+              ? `Reading from our blog on ${city.name} homes: the costs, conditions and approvals that matter before you start.`
+              : 'Reading from our blog on the costs, conditions and approvals that matter for a home like these.'
+          }
           columns={3}
           items={guides.map((a) => ({
             name: a.title,

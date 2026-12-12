@@ -180,6 +180,8 @@ export type AreaServed =
       type: 'City';
       name: string;
       region?: string;
+      /** District name, e.g. "Darjeeling district"; nests City in district in State. */
+      district?: string;
       geo?: { lat: number; lng: number };
     }
   | { type: 'State'; name: string }
@@ -190,6 +192,7 @@ export type AreaServed =
       name: string;
       city: string;
       region?: string;
+      district?: string;
       geo?: { lat: number; lng: number };
     }
   | {
@@ -241,6 +244,7 @@ export function placeNode(a: AreaServed): Schema {
         type: 'City',
         name: a.city,
         region: a.region,
+        district: a.district,
       }),
       ...geoNode(a.geo),
     };
@@ -257,15 +261,23 @@ export function placeNode(a: AreaServed): Schema {
     return {
       '@type': 'City',
       name: a.name,
-      ...(a.region
+      ...(a.region && a.district
         ? {
             containedInPlace: {
-              '@type': 'State',
-              name: a.region,
-              containedInPlace: { '@type': 'Country', name: 'India' },
+              '@type': 'AdministrativeArea',
+              name: a.district,
+              containedInPlace: placeNode({ type: 'State', name: a.region }),
             },
           }
-        : {}),
+        : a.region
+          ? {
+              containedInPlace: {
+                '@type': 'State',
+                name: a.region,
+                containedInPlace: { '@type': 'Country', name: 'India' },
+              },
+            }
+          : {}),
       ...(a.geo
         ? {
             geo: {
@@ -308,6 +320,10 @@ export function neighbourhoodArea(
     name: n.name,
     city: city.name,
     region: state?.name,
+    district:
+      city.district && city.district !== city.name
+        ? `${city.district} district`
+        : undefined,
     geo: n.geo,
   };
 }

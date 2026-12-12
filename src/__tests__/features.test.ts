@@ -190,7 +190,7 @@ describe('menu city shortcuts', () => {
       expect(c.href.startsWith('/interior-designers/west-bengal/')).toBe(true);
     const planned = new Set(
       NEIGHBOURHOOD_PLAN.map(
-        (n) => `/interior-designers/west-bengal/kolkata/${n.slug}`,
+        (n) => `/interior-designers/west-bengal/${n.city}/${n.slug}`,
       ),
     );
     for (const n of MENU_NEIGHBOURHOODS) expect(planned.has(n.href)).toBe(true);

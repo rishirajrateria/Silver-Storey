@@ -152,9 +152,15 @@ export function placesForArticle(a: Article, limit = 6): ArticlePlaces {
     .slice(0, 4)
     .map((h) => h.item);
 
+  // Neighbourhood names repeat across cities ("Burrabazar"), so a Siliguri
+  // area counts only in an article that names Siliguri.
+  const namesSiliguri = wordRegex('siliguri').test(text);
   const named = mentioned(
     text,
-    NEIGHBOURHOODS.filter((n) => !NEVER_MENTION.has(n.slug)),
+    NEIGHBOURHOODS.filter(
+      (n) =>
+        !NEVER_MENTION.has(n.slug) && (n.city !== 'siliguri' || namesSiliguri),
+    ),
     neighbourhoodTerms,
   );
   // "Salt Lake" is also inside "Salt Lake Sector V": count a short name only

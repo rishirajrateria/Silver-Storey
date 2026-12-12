@@ -43,11 +43,18 @@ import {
 import { neighbourhoodPath } from '@/lib/locations/neighbourhoods';
 import {
   hubNeighbourhoods,
+  siliguriHubNeighbourhoods,
   neighbourhoodsByZone,
   zoneAnchor,
 } from '@/lib/locations/neighbourhoods/content';
 import { LOCATIONS_LAST_REVIEWED, stateAnswer } from '@/lib/locations/meta';
-import { SERVICES, serviceKolkataPath } from '@/lib/services';
+import {
+  SERVICES,
+  HEADLINE_SERVICE_SLUGS,
+  getService,
+  serviceKolkataPath,
+  serviceSiliguriPath,
+} from '@/lib/services';
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -81,6 +88,13 @@ export default async function StatePage({ params }: Props) {
   const zones = neighbourhoodsByZone(HQ_CITY_SLUG);
   const featured = hubNeighbourhoods();
   const totalNeighbourhoods = zones.reduce((n, g) => n + g.items.length, 0);
+  const siliguri = CITY_BY_SLUG['siliguri'];
+  const silZones = neighbourhoodsByZone('siliguri');
+  const silFeatured = siliguriHubNeighbourhoods();
+  const silTotal = silZones.reduce((n, g) => n + g.items.length, 0);
+  const silServices = HEADLINE_SERVICE_SLUGS.map(getService).filter(
+    (x): x is NonNullable<typeof x> => Boolean(x),
+  );
   const faqs = stateFaqs(state);
   const path = statePath(state);
   const crumbs = [
@@ -197,6 +211,82 @@ export default async function StatePage({ params }: Props) {
           </p>
         </div>
       </section>
+
+      {/* Siliguri: served from Kolkata, with its own neighbourhoods and services */}
+      {siliguri && silZones.length > 0 && (
+        <section
+          id="siliguri"
+          className="mx-auto max-w-6xl px-6 py-10 sm:py-12"
+          aria-labelledby="siliguri-title"
+        >
+          <div className="glass-panel rounded-xl p-6 sm:p-8">
+            <h2
+              id="siliguri-title"
+              className="mb-3 text-2xl font-bold tracking-tight text-black sm:text-3xl"
+            >
+              Siliguri: served from Kolkata
+            </h2>
+            <p className="mb-6 max-w-3xl text-sm leading-relaxed text-black/70 sm:text-base">
+              The studio has no office in Siliguri. Site visits are planned in
+              advance, modular units are made in the Tangra workshop and trucked
+              in, and an installation team travels with them.{' '}
+              <Link
+                href={cityPath(siliguri)}
+                className="font-medium text-black underline underline-offset-2"
+              >
+                Interior designers in Siliguri
+              </Link>
+              .
+            </p>
+            <ul className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {silZones.map((g) => (
+                <li key={g.zone}>
+                  <Link
+                    href={`${cityPath(siliguri)}#${zoneAnchor(g.zone)}`}
+                    className="glass-panel glass-lift flex h-full items-center justify-between rounded-xl px-5 py-4 text-sm font-medium text-black"
+                  >
+                    <span>{g.zone}</span>
+                    <span className="text-xs text-black/60">
+                      {g.items.length} neighbourhoods
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <h3 className="mb-3 text-lg font-bold text-black">
+              Well-known neighbourhoods
+            </h3>
+            <PillLinks
+              label="Well-known Siliguri neighbourhoods"
+              items={silFeatured.map((n) => ({
+                name: n.name,
+                path: neighbourhoodPath(n),
+              }))}
+            />
+            <h3 className="mt-6 mb-3 text-lg font-bold text-black">
+              Services in Siliguri
+            </h3>
+            <PillLinks
+              label="Siliguri service pages"
+              items={silServices.map((x) => ({
+                name: `${x.shortName} in Siliguri`,
+                path: serviceSiliguriPath(x),
+              }))}
+            />
+            <p className="mt-6 text-sm text-black/70 sm:text-base">
+              All {silTotal} neighbourhood pages and all {SERVICES.length}{' '}
+              service pages are listed on the{' '}
+              <Link
+                href={cityPath(siliguri)}
+                className="font-medium text-black underline underline-offset-2"
+              >
+                Siliguri page
+              </Link>
+              .
+            </p>
+          </div>
+        </section>
+      )}
 
       <ContentSection
         id="considerations"

@@ -1,7 +1,11 @@
 import React from 'react';
 import LinkGrid from '@/components/seo/LinkGrid';
 import type { ServiceData } from '@/lib/services';
-import { servicePath, serviceKolkataPath } from '@/lib/services';
+import {
+  servicePath,
+  serviceKolkataPath,
+  serviceSiliguriPath,
+} from '@/lib/services';
 import type { CityData } from '@/lib/locations';
 import { cityPath } from '@/lib/locations';
 import { formatINR } from '@/lib/locations/content';
@@ -60,6 +64,18 @@ export default function ArticleCrossLinks({
           }))}
         />
       )}
+      {services.length > 0 && cities.some((c) => c.slug === 'siliguri') && (
+        <LinkGrid
+          id="related-siliguri-services"
+          title="The same services in Siliguri"
+          description="Each service has a Siliguri page covering the briefs, specification and questions particular to Siliguri homes, served from Kolkata."
+          columns={columnsFor(services.length)}
+          items={services.map((s) => ({
+            name: `${s.shortName} in Siliguri`,
+            path: serviceSiliguriPath(s),
+          }))}
+        />
+      )}
       {cities.length > 0 && (
         <LinkGrid
           id="related-cities"
@@ -77,9 +93,9 @@ export default function ArticleCrossLinks({
           title={
             neighbourhoodsMentioned
               ? 'Neighbourhoods this guide mentions'
-              : 'Kolkata neighbourhood guides'
+              : `${neighbourhoods[0].city === 'siliguri' ? 'Siliguri' : 'Kolkata'} neighbourhood guides`
           }
-          description="Housing types, access notes and local questions for individual Kolkata neighbourhoods."
+          description={`Housing types, access notes and local questions for individual ${neighbourhoods[0].city === 'siliguri' ? 'Siliguri' : 'Kolkata'} neighbourhoods.`}
           columns={columnsFor(neighbourhoods.length)}
           items={neighbourhoods.map((n) => ({
             name: `Interior Designers in ${n.name}`,

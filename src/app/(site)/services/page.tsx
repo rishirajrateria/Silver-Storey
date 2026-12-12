@@ -22,6 +22,7 @@ import {
   SERVICE_CATEGORIES,
   servicePath,
   serviceKolkataPath,
+  serviceSiliguriPath,
 } from '@/lib/services';
 import { formatINR } from '@/lib/locations/content';
 
@@ -78,10 +79,10 @@ export default async function ServicesPage() {
     breadcrumbSchema(crumbs),
     itemListSchema({
       name: 'Interior design services',
-      items: SERVICES.map((s) => ({
-        name: `${s.name} in Kolkata`,
-        path: serviceKolkataPath(s),
-      })),
+      items: SERVICES.flatMap((s) => [
+        { name: `${s.name} in Kolkata`, path: serviceKolkataPath(s) },
+        { name: `${s.name} in Siliguri`, path: serviceSiliguriPath(s) },
+      ]),
     }),
     faqSchema(FAQS),
   );
@@ -104,8 +105,9 @@ export default async function ServicesPage() {
             office and workshop in Tangra. Each service is a clearly scoped,
             itemised package. Pick a room, a home size or a complete package
             below: the Kolkata page for each service shows the starting price,
-            what is included and the questions Kolkata homes raise, and a
-            general page explains the materials and process.
+            what is included and the questions Kolkata homes raise, the Siliguri
+            page covers the same service for Siliguri homes (served from
+            Kolkata), and a general page explains the materials and process.
           </p>
         </Prose>
       </section>
@@ -147,12 +149,20 @@ export default async function ServicesPage() {
                           : `Kolkata, from ${formatINR(s.startingPriceINR)}`}
                       </span>
                     )}
-                    <Link
-                      href={servicePath(s)}
-                      className="mt-3 text-sm text-black/60 underline underline-offset-2"
-                    >
-                      Materials and process
-                    </Link>
+                    <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-black/60">
+                      <Link
+                        href={serviceSiliguriPath(s)}
+                        className="underline underline-offset-2"
+                      >
+                        {s.shortName} in Siliguri
+                      </Link>
+                      <Link
+                        href={servicePath(s)}
+                        className="underline underline-offset-2"
+                      >
+                        Materials and process
+                      </Link>
+                    </div>
                   </div>
                 </li>
               ))}

@@ -23,6 +23,7 @@ const LINKS = [
 ];
 
 const KOLKATA = '/interior-designers/west-bengal/kolkata';
+const SILIGURI = '/interior-designers/west-bengal/siliguri';
 const inline = 'underline underline-offset-2 hover:text-black';
 
 /**
@@ -75,6 +76,18 @@ export default function HomeIntro() {
           and{' '}
           <Link href={`${KOLKATA}/new-town`} className={inline}>
             New Town
+          </Link>
+          . In north Bengal we take up{' '}
+          <Link href={SILIGURI} className={inline}>
+            interior designers in Siliguri
+          </Link>{' '}
+          from Kolkata, including{' '}
+          <Link href={`${SILIGURI}/hill-cart-road`} className={inline}>
+            Hill Cart Road
+          </Link>{' '}
+          and{' '}
+          <Link href={`${SILIGURI}/pradhan-nagar`} className={inline}>
+            Pradhan Nagar
           </Link>
           . For the rest of the state, see the{' '}
           <Link href="/interior-designers/west-bengal" className={inline}>

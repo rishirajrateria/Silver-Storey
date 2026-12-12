@@ -25,7 +25,7 @@ export interface ServiceData {
   faqs: FAQ[];
   keywords: string[];
   related: string[];
-  /** Whether the service has a Kolkata page at /services/[service]/kolkata. True for every service. */
+  /** Whether the service has city pages at /services/[service]/kolkata and /siliguri. True for every service. */
   cityPages: boolean;
 }
 
@@ -1223,11 +1223,23 @@ export function serviceCityPath(
   return `${servicePath(service)}/${citySlug}`;
 }
 
-/** The one place services have their own page: Kolkata, the head office. */
+/** The head office: its service pages come first and carry no travel note. */
 export const SERVICE_CITY_SLUG = 'kolkata';
+
+/** Cities whose services have their own page, in display order. */
+export const SERVICE_CITY_SLUGS = ['kolkata', 'siliguri'] as const;
+export type ServiceCitySlug = (typeof SERVICE_CITY_SLUGS)[number];
+
+export function isServiceCity(slug: string): slug is ServiceCitySlug {
+  return (SERVICE_CITY_SLUGS as readonly string[]).includes(slug);
+}
 
 export function serviceKolkataPath(service: ServiceData | string) {
   return serviceCityPath(service, SERVICE_CITY_SLUG);
+}
+
+export function serviceSiliguriPath(service: ServiceData | string) {
+  return serviceCityPath(service, 'siliguri');
 }
 
 export const SERVICES_WITH_CITY_PAGES = SERVICES.filter((s) => s.cityPages);
