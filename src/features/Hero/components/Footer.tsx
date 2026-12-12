@@ -2,13 +2,22 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 
+import { SITE } from '@/lib/seo/site';
 import { FOOTER_VIDEO, FOOTER_VIDEO_POSTER, FOOTER_VIDEO_WEBM } from '../media';
 
 const VIDEO_MP4 = FOOTER_VIDEO;
 const VIDEO_WEBM = FOOTER_VIDEO_WEBM;
 const VIDEO_POSTER = FOOTER_VIDEO_POSTER;
 
-export default function Footer() {
+export default function Footer({
+  heading = 'Designs for the Bold of Heart',
+  headingLevel = 'h2',
+}: {
+  heading?: string;
+  /** The contact page makes this its page heading; elsewhere it is a closing band. */
+  headingLevel?: 'h1' | 'h2';
+} = {}) {
+  const Heading = headingLevel;
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [shouldLoad, setShouldLoad] = useState(false);
 
@@ -61,19 +70,19 @@ export default function Footer() {
         <p className="mb-4 text-xs font-semibold tracking-[0.25em] text-white/95 uppercase sm:text-sm">
           Delivering complicated craftsmanship is our expertise
         </p>
-        <h2 className="mb-12 text-4xl font-normal text-white sm:text-5xl md:text-6xl lg:text-[5rem]">
-          Designs for the Bold of Heart
-        </h2>
+        <Heading className="mb-12 text-4xl font-normal text-white sm:text-5xl md:text-6xl lg:text-[5rem]">
+          {heading}
+        </Heading>
 
         <div className="flex w-full flex-col items-center gap-4 sm:gap-5">
           <a
-            href="tel:+918336917221"
+            href={`tel:${SITE.phoneE164}`}
             className="flex w-full max-w-52 items-center justify-center rounded-full bg-white px-8 py-3.5 text-sm font-medium text-black transition-transform hover:scale-105 sm:max-w-64"
           >
-            Call +91 83369 17221
+            Call {SITE.phoneDisplay}
           </a>
           <a
-            href="https://calendly.com/silverstorey/30min"
+            href={SITE.calendly}
             target="_blank"
             rel="noopener noreferrer"
             className="flex w-full max-w-52 items-center justify-center rounded-full bg-white px-8 py-3.5 text-sm font-medium text-black transition-transform hover:scale-105 sm:max-w-64"
@@ -81,13 +90,13 @@ export default function Footer() {
             Book a meeting
           </a>
           <a
-            href="mailto:care@silverstorey.com"
+            href={`mailto:${SITE.email}`}
             className="flex w-full max-w-72 items-center justify-center rounded-full bg-white px-8 py-3.5 text-sm font-medium text-black transition-transform hover:scale-105 sm:max-w-80"
           >
-            Email - care@silverstorey.com
+            Email - {SITE.email}
           </a>
           <a
-            href="https://calendly.com/silverstorey/30min"
+            href={SITE.calendly}
             target="_blank"
             rel="noopener noreferrer"
             className="flex w-full max-w-52 items-center justify-center rounded-full bg-white px-8 py-3.5 text-sm font-medium text-black transition-transform hover:scale-105 sm:max-w-64"

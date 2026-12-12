@@ -108,14 +108,18 @@ describe('home page server markup', () => {
     for (const href of [
       '/services',
       '/pricing-structure',
-      '/gallery',
+      '/interior-designers/west-bengal',
       '/interior-designers/west-bengal/kolkata',
+      '/interior-designers/west-bengal/kolkata/ballygunge',
+      '/how-it-works',
       '/estimate',
-      '/projects',
       '/blog',
     ]) {
       expect(html).toContain(`href="${href}"`);
     }
+    // Empty pages are not promoted from the intro.
+    expect(html).not.toContain('href="/projects"');
+    expect(html).not.toContain('href="/gallery"');
     for (const label of ['Founded', 'Experience', 'Clients', 'Delivery'])
       expect(text).toContain(label);
   });
@@ -165,8 +169,11 @@ describe('home page server markup', () => {
     expect(without).not.toContain('This is the space');
     expect(without).not.toContain('Download Brochure');
     expect(without).not.toContain('href="#"');
-    expect(textOf(without)).toContain(SITE.serviceModel.hq);
-    expect(textOf(without)).toContain(`founded in ${SITE.foundingYear}`);
+    expect(textOf(without)).toContain(`in ${SITE.foundingYear}`);
+    expect(without).toContain('href="/about-us"');
+    // Each founder is rendered once, not once per marquee copy.
+    for (const f of SITE.founders)
+      expect(without.match(new RegExp(f.image, 'g'))).toHaveLength(1);
 
     const withUrl = renderToStaticMarkup(
       <FoundersSection brochureUrl="/uploads/brochure.pdf" />,

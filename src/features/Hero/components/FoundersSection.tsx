@@ -1,38 +1,29 @@
 import React from 'react';
-import { SITE, brandStatement } from '@/lib/seo/site';
+import Link from 'next/link';
+import { SITE } from '@/lib/seo/site';
 import { founders } from '../constants';
 
-// The founding sentence only — the intro higher up the page already carries
-// the delivery and warranty clause — followed by where the work is done.
-const ABOUT = `${brandStatement().split('. ')[0]}. ${SITE.serviceModel.hq}`;
-
-function FounderCard({
-  founder,
-  nameClass,
-}: {
-  founder: (typeof founders)[number];
-  nameClass: string;
-}) {
+function FounderCard({ founder }: { founder: (typeof founders)[number] }) {
   return (
-    <>
-      <div className="aspect-4/5 w-full overflow-hidden rounded-3xl bg-black/5 shadow-md">
+    <div className="flex flex-col items-center">
+      <div className="aspect-4/5 w-full max-w-md overflow-hidden rounded-3xl bg-black/5 shadow-md">
         <img
           loading="lazy"
           decoding="async"
           src={founder.image}
-          alt={founder.alt}
+          alt={`${founder.firstName} ${founder.lastName}, ${founder.role}`}
           width={624}
           height={624}
           className="h-full w-full object-cover"
         />
       </div>
-      <div className={nameClass}>
+      <div className="mt-4 text-base leading-tight font-bold text-black sm:mt-6 sm:text-xl md:text-2xl">
         {founder.firstName}
         <br />
         {founder.lastName}
       </div>
       <p className="mt-2 text-sm text-black/60">{founder.role}</p>
-    </>
+    </div>
   );
 }
 
@@ -41,57 +32,30 @@ export default function FoundersSection({
 }: {
   brochureUrl?: string;
 }) {
+  const names = SITE.founders.map((f) => f.name).join(' and ');
   return (
     <div className="cursor-default bg-white pt-0 pb-16 text-center sm:pb-24">
       <h2 className="mb-12 text-3xl font-light tracking-wide text-black sm:mb-16 sm:text-4xl">
-        Our Creative Founders
+        Our founders
       </h2>
 
-      {/* Mobile marquee */}
-      <div className="overflow-hidden sm:hidden">
-        <div
-          className="flex hover:[animation-play-state:paused]"
-          style={{ animation: 'marquee 30s linear infinite' }}
-        >
-          {(['orig', 'clone'] as const).map((copy) => (
-            <div key={copy} className="flex shrink-0 gap-6 pr-6">
-              {[...founders, ...founders, ...founders, ...founders].map(
-                (founder, i) => (
-                  <div
-                    key={`${copy}-${i}`}
-                    className="flex w-[220px] shrink-0 flex-col items-center"
-                  >
-                    <FounderCard
-                      founder={founder}
-                      nameClass="mt-4 text-center text-base leading-tight font-bold text-black"
-                    />
-                  </div>
-                ),
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Desktop grid */}
-      <div className="mx-auto hidden max-w-280 px-6 sm:block">
-        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 sm:gap-8 md:gap-16">
+      {/* Each founder is rendered once; two columns fit from phone width up. */}
+      <div className="mx-auto max-w-280 px-4 sm:px-6">
+        <div className="grid grid-cols-2 gap-4 sm:gap-8 md:gap-16">
           {founders.map((founder) => (
-            <div key={founder.alt} className="flex flex-col items-center">
-              <div className="w-full max-w-md transition-transform hover:scale-[1.01]">
-                <FounderCard
-                  founder={founder}
-                  nameClass="mt-6 text-lg leading-tight font-bold text-black sm:text-xl md:text-2xl"
-                />
-              </div>
-            </div>
+            <FounderCard key={founder.alt} founder={founder} />
           ))}
         </div>
       </div>
 
       <div className="mx-auto mt-12 max-w-4xl px-6">
         <p className="text-sm leading-relaxed font-medium text-black/70 sm:text-base">
-          {ABOUT}
+          {names} founded {SITE.name} in {SITE.foundingYear}. Read about their
+          training and roles on the{' '}
+          <Link href="/about-us" className="underline underline-offset-2">
+            about us page
+          </Link>
+          .
         </p>
 
         {/* Only offer the brochure when there is one to give. */}
