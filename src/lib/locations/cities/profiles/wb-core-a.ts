@@ -101,7 +101,7 @@ export const WB_CORE_PROFILES_A: Record<string, PlaceProfile> = {
         question:
           'My family home is old. Will you redo walls and wiring first?',
         answer:
-          'We inspect before we promise anything. If walls are damp or wiring is old, we say so in the estimate so you can decide what to repair first.',
+          'We inspect before we promise anything. If walls are damp or wiring is old, we say so in the estimate so you can decide what to repair first. Hidden problems in older buildings can change the scope, which is why repair work and new interiors stay on separate lines in the estimate.',
       },
       {
         question: 'Do you only take whole-house jobs, or one floor at a time?',

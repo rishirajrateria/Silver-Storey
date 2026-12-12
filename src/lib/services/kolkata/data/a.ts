@@ -227,7 +227,7 @@ export const KOLKATA_SERVICES_A: KolkataServiceContent[] = [
       {
         question: 'How can I cut afternoon heat in a west-facing bedroom?',
         answer:
-          'Lined curtains or blinds, light wall colours, cross-ventilation and a well-placed AC help most. Avoid dark upholstery near the window. We will check the AC position and wall exposure during the site visit.',
+          'Lined curtains or blinds, light wall colours, cross-ventilation and a well-placed AC help most. Avoid dark upholstery near the window. We will check the AC position and wall exposure during the site visit, since where the bed can go often depends on where the afternoon sun and the AC airflow fall.',
       },
       {
         question: 'Can a bedroom include a study or work corner?',

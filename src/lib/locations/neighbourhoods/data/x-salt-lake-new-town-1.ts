@@ -333,7 +333,7 @@ export const X_SALT_LAKE_NEW_TOWN_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
     summary:
       'Action Area III is another planned block of New Town, set further from the first developed areas, with apartment projects of different ages and some plots that may still be vacant.',
     housingStock:
-      'Housing is mainly apartment projects, and flats usually come bare or with minimal fitting. Completion status varies by project, so check lifts, power and common areas with your builder.',
+      'Housing is mainly apartment projects, and flats usually come bare or with minimal fitting. Completion status varies by project, so check lifts, power and common areas with your builder before interior work is scheduled. Owners include families moving in and investors who plan to let the flat, so budgets and finish choices can differ widely between neighbouring buildings.',
     homes: [
       {
         type: 'Recently handed-over 2 BHK',

@@ -79,7 +79,7 @@ export const TOWNS_4: TownData[] = [
       summary:
         'Uttarpara sits on the Hooghly bank, a short way north of Bally on the Howrah-Bardhaman rail line. It is known for the Joykrishna Public Library, founded in the nineteenth century, and for old zamindar-era houses near the river.',
       housing:
-        'Close to the station and the river, homes are often old brick houses with high ceilings, long verandahs and rooms opening off a central passage. Families often renovate rather than rebuild. Along the roads leading inland, newer three and four storey buildings with a flat on each floor have appeared. Because the town is so close to Howrah and Kolkata, buyers include working professionals and long-settled families who want a modern kitchen and storage.',
+        'Close to the station and the river, homes are often old brick houses with high ceilings, long verandahs and rooms opening off a central passage. Families often renovate rather than rebuild. Along the roads running inland, newer three and four storey buildings with a flat on each floor have appeared. Because the town is so close to Howrah and Kolkata, buyers include working professionals and long-settled families who want a modern kitchen and storage.',
       conditions:
         'River-side plots can stay damp for long stretches of the monsoon, so ground-floor walls may carry old salt and moisture marks. We recommend drying and sealing them before any laminate or veneer goes on. Many old houses also have sloping floors and walls that bow or lean out of square, so we measure each wall at several heights and make shutters to fit.',
       logistics:

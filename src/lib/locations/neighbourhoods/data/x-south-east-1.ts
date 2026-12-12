@@ -387,7 +387,7 @@ export const X_SOUTH_EAST_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
     city: 'kolkata',
     zone: 'South-East Kolkata',
     summary:
-      'Older local lanes and newer apartment blocks meet in Haltu, near the Bypass and the Ruby and Mukundapur side.',
+      'Older local lanes and newer apartment blocks meet in Haltu, near the Bypass and the Ruby and Mukundapur side, so one street can hold a house of several floors built by a local family and a recent apartment building.',
     housingStock:
       'Haltu mixes older, locally rooted houses, many now built up with extra floors, with newer apartment buildings near the main roads and the Bypass side. A modest family house can stand across the road from a modern block. Residents range from long-standing local families to people who bought a flat more recently.',
     homes: [

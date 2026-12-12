@@ -10,11 +10,7 @@ import {
   websiteSchema,
 } from '@/lib/seo/schema';
 import { SITE, SITE_URL, brandStatement, keyFacts } from '@/lib/seo/site';
-import {
-  isGalleryCategoryIndexable,
-  isServiceCityIndexable,
-  isStateIndexable,
-} from '@/lib/seo/indexing';
+import { isGalleryCategoryIndexable, isHubIndexable } from '@/lib/seo/indexing';
 import { buildLlmsTxt, buildLlmsFullTxt } from '@/lib/seo/llms';
 import { CITY_BY_SLUG } from '@/lib/locations';
 import {
@@ -114,21 +110,21 @@ describe('entity graph', () => {
   });
 
   it('a service in a city names the city, its state and the provider that exists on every page', () => {
-    const city = CITY_BY_SLUG.jaipur;
+    const city = CITY_BY_SLUG.siliguri;
     const s = serviceSchema({
-      name: 'Modular kitchen in Jaipur',
+      name: 'Modular kitchen in Siliguri',
       description: 'd',
-      path: '/services/modular-kitchen/jaipur',
+      path: '/services/modular-kitchen/siliguri',
       areaServed: [
-        { type: 'City', name: city.name, region: 'Rajasthan', geo: city.geo },
+        { type: 'City', name: city.name, region: 'West Bengal', geo: city.geo },
       ],
     }) as {
       provider: { '@id': string };
       areaServed: { name: string; containedInPlace?: { name: string } }[];
     };
     expect(s.provider['@id']).toBe(`${SITE_URL}/#organization`);
-    expect(s.areaServed[0].name).toBe('Jaipur');
-    expect(s.areaServed[0].containedInPlace?.name).toBe('Rajasthan');
+    expect(s.areaServed[0].name).toBe('Siliguri');
+    expect(s.areaServed[0].containedInPlace?.name).toBe('West Bengal');
   });
 
   it('house bylines are the organisation, not a person', () => {
@@ -150,15 +146,9 @@ describe('entity graph', () => {
 });
 
 describe('indexing policy', () => {
-  it('indexes service×city pages only in the home state by default', () => {
-    expect(isServiceCityIndexable(CITY_BY_SLUG.kolkata)).toBe(true);
-    expect(isServiceCityIndexable(CITY_BY_SLUG.howrah)).toBe(true);
-    expect(isServiceCityIndexable(CITY_BY_SLUG.pune)).toBe(false);
-  });
-
   it('keeps empty hubs and galleries out', () => {
-    expect(isStateIndexable(0)).toBe(false);
-    expect(isStateIndexable(1)).toBe(true);
+    expect(isHubIndexable(0)).toBe(false);
+    expect(isHubIndexable(1)).toBe(true);
     expect(isGalleryCategoryIndexable(0)).toBe(false);
   });
 });

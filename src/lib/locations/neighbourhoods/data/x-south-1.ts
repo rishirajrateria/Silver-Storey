@@ -268,7 +268,7 @@ export const X_SOUTH_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'Add storage under the stairs or along a corridor in an older house to free floor space in the rooms.',
     ],
     access:
-      'The crossing is usually crowded, and large vehicles may struggle at peak hours. Some buildings stand right on the main road, with limited stopping space. Smaller vehicles and early-morning deliveries often work better. Lifts are not guaranteed in older blocks, so we check the stairs and entry width on the site visit.',
+      'The crossing is usually crowded, and large vehicles may struggle at peak hours. Some buildings stand right on the main road, with limited stopping space. Smaller vehicles and early-morning deliveries often work better. Older blocks may have no lift, so we check the stairs and entry width on the site visit.',
     style:
       'A calm, low-clutter interior helps in a busy junction. Neutral colours, soft light and flat-front cabinets with simple finishes keep the rooms restful. Concealed storage works well to hide the everyday clutter of a household that is often out and about.',
     landmarks: ['Majerhat Bridge', 'Majerhat railway station'],

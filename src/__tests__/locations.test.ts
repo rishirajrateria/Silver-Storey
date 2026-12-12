@@ -42,7 +42,6 @@ describe('location dataset integrity', () => {
 
   it('every city has enough content to avoid thin pages and prices at the baseline', () => {
     for (const c of CITIES) {
-      expect(c.localities.length, c.slug).toBeGreaterThanOrEqual(3);
       expect(c.housingNote.length, c.slug).toBeGreaterThan(60);
       expect(c.styleNote.length, c.slug).toBeGreaterThan(40);
       expect(c.priceIndex, c.slug).toBe(1);

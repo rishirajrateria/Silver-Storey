@@ -395,7 +395,7 @@ export const TOWNS_1: TownData[] = [
           question:
             'Will you take on a single bedroom in Panihati or only whole houses?',
           answer:
-            'We take both. For one bedroom we measure, quote the room alone and keep to the same 45-day delivery after design sign-off.',
+            'We take both. For one bedroom we measure the room, quote it on its own and keep to the same 45-day delivery after design sign-off. A whole-flat project is itemised room by room, so you can see what each room costs before you decide the scope.',
         },
       ],
     },

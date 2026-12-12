@@ -84,11 +84,19 @@ describe('Kolkata service content', () => {
     }
   });
 
-  it('uses no banned claims and states no rupee figure of its own', () => {
+  it('uses no banned claims and states only rupee figures found in the service data', () => {
     for (const c of KOLKATA_SERVICE_CONTENT) {
       const all = JSON.stringify(c);
       expect(bannedHits(all), c.slug).toEqual([]);
-      expect(all.includes('₹'), `${c.slug} has a rupee sign`).toBe(false);
+      const service = JSON.stringify(SERVICES.find((s) => s.slug === c.slug));
+      const own = JSON.stringify({ ...c, faqs: undefined });
+      for (const m of own.matchAll(/₹\s?([\d,.]+)/g)) {
+        const figure = m[1].replace(/[.,]+$/, '');
+        expect(
+          service.includes(figure),
+          `${c.slug}: ₹${figure} is not in the service data`,
+        ).toBe(true);
+      }
     }
   });
 

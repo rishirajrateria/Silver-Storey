@@ -170,7 +170,7 @@ export const KOLKATA_SERVICES_C: KolkataServiceContent[] = [
       {
         question: 'What does a restaurant or café interior cost?',
         answer:
-          'Our service pricing is roughly ₹1,800 to ₹6,000 per sq ft of front-of-house area, excluding kitchen equipment. For a 1,500 sq ft café that works out to about ₹27 lakh at the low end, and the service guide gives ₹30 to 60 lakh as a typical total. Exhaust routing, custom seating and the façade decide where you land, and the kitchen is quoted separately once the exhaust route is agreed.',
+          'Our service pricing is roughly ₹1,800 to ₹6,000 per sq ft of front-of-house area, excluding kitchen equipment. The service guide puts a typical 1,500 sq ft café at about ₹30 to 60 lakh in total. Exhaust routing, custom seating and the façade decide where you land, and the kitchen is quoted separately once the exhaust route is agreed.',
       },
     ],
   },

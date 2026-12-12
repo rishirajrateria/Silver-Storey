@@ -253,7 +253,7 @@ export const DISTRICTS_D: DistrictData[] = [
       'Kalyaneswari Temple, Salanpur',
       'Chittaranjan Locomotive Works, Chittaranjan',
     ],
-    nearbyCities: ['asansol', 'durgapur', 'bardhaman', 'dhanbad'],
+    nearbyCities: ['asansol', 'durgapur', 'bardhaman', 'raniganj'],
     faqs: [
       {
         question:

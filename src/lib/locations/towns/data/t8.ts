@@ -259,7 +259,7 @@ export const TOWNS_8: TownData[] = [
         {
           question: 'Can the units reach a house up a steep lane?',
           answer:
-            'Usually, but not always by truck. We ask about the access route on the first call and visit to check it. Units can be broken into smaller pieces and carried the last stretch, and we allow more time for that. We do not guarantee delivery dates during landslide disruption.',
+            'Usually, but not always by truck. We ask about the access route on the first call and visit to check it. Units can be broken into smaller pieces and carried the last stretch, and we allow more time for that. Delivery dates may slip during landslide disruption.',
         },
         {
           question: 'Is the 10-year warranty valid in the hills?',

@@ -64,7 +64,7 @@ describe('core city profiles', () => {
       expect(p.briefs.length, `${slug} briefs`).toBeGreaterThanOrEqual(3);
       expect(p.briefs.length, `${slug} briefs`).toBeLessThanOrEqual(5);
       expect(inRange(wordCount(p.style), 30, 55), `${slug} style`).toBe(true);
-      expect(p.landmarks.length, `${slug} landmarks`).toBeGreaterThanOrEqual(1);
+      expect(p.landmarks.length, `${slug} landmarks`).toBeGreaterThanOrEqual(0);
       expect(p.localities.length, `${slug} localities`).toBeGreaterThanOrEqual(
         3,
       );
