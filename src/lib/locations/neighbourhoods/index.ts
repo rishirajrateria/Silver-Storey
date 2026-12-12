@@ -13,8 +13,18 @@ import { X_EAST_1_NEIGHBOURHOODS } from './data/x-east-1';
 import { X_SALT_LAKE_NEW_TOWN_1_NEIGHBOURHOODS } from './data/x-salt-lake-new-town-1';
 import { X_SALT_LAKE_NEW_TOWN_2_NEIGHBOURHOODS } from './data/x-salt-lake-new-town-2';
 import { X_NORTH_1_NEIGHBOURHOODS } from './data/x-north-1';
+import { SIL_CENTRAL_1_NEIGHBOURHOODS } from './data/sil-central-1';
+import { SIL_CENTRAL_2_NEIGHBOURHOODS } from './data/sil-central-2';
+import { SIL_NORTH_1_NEIGHBOURHOODS } from './data/sil-north-1';
+import { SIL_WEST_EAST_1_NEIGHBOURHOODS } from './data/sil-west-east-1';
 
-export type { NeighbourhoodData, HomeType, KolkataZone } from './types';
+export type {
+  NeighbourhoodData,
+  HomeType,
+  KolkataZone,
+  SiliguriZone,
+  NeighbourhoodZone,
+} from './types';
 export { NEIGHBOURHOOD_PLAN } from './plan';
 
 export const NEIGHBOURHOODS: NeighbourhoodData[] = [
@@ -32,6 +42,10 @@ export const NEIGHBOURHOODS: NeighbourhoodData[] = [
   ...X_SALT_LAKE_NEW_TOWN_1_NEIGHBOURHOODS,
   ...X_SALT_LAKE_NEW_TOWN_2_NEIGHBOURHOODS,
   ...X_NORTH_1_NEIGHBOURHOODS,
+  ...SIL_CENTRAL_1_NEIGHBOURHOODS,
+  ...SIL_CENTRAL_2_NEIGHBOURHOODS,
+  ...SIL_NORTH_1_NEIGHBOURHOODS,
+  ...SIL_WEST_EAST_1_NEIGHBOURHOODS,
 ];
 
 export const NEIGHBOURHOOD_BY_SLUG: Record<string, NeighbourhoodData> =

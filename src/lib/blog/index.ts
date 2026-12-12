@@ -5,6 +5,8 @@ import { MATERIALS_DESIGN_ARTICLES } from './articles/materials-design';
 import { PLANNING_CITY_ARTICLES } from './articles/planning-city';
 import { KOLKATA_COST_ARTICLES } from './articles/kolkata-cost';
 import { KOLKATA_LIVING_ARTICLES } from './articles/kolkata-living';
+import { SILIGURI_A_ARTICLES } from './articles/siliguri-a';
+import { SILIGURI_B_ARTICLES } from './articles/siliguri-b';
 import { PROCESS_PLANNING_ARTICLES } from './articles/process-planning';
 import { KOLKATA_MORE_ARTICLES } from './articles/kolkata-more';
 import { getBlogPosts, type BlogPostSummary } from '@/lib/db/content';
@@ -20,6 +22,8 @@ export const ARTICLES: Article[] = [
   ...KOLKATA_COST_ARTICLES,
   ...KOLKATA_LIVING_ARTICLES,
   ...PROCESS_PLANNING_ARTICLES,
+  ...SILIGURI_A_ARTICLES,
+  ...SILIGURI_B_ARTICLES,
   ...KOLKATA_MORE_ARTICLES,
 ].sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1));
 

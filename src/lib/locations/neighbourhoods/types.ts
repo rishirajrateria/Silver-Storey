@@ -8,6 +8,15 @@ export type KolkataZone =
   | 'Salt Lake and New Town'
   | 'North Kolkata';
 
+export type SiliguriZone =
+  | 'Central Siliguri'
+  | 'North Siliguri'
+  | 'West Siliguri'
+  | 'East Siliguri';
+
+/** Zone of whichever city the neighbourhood belongs to. */
+export type NeighbourhoodZone = KolkataZone | SiliguriZone;
+
 export interface HomeType {
   /** e.g. "1970s cooperative flat", "Gated-township 3BHK". */
   type: string;
@@ -27,8 +36,8 @@ export interface NeighbourhoodData {
   slug: string;
   /** Display name, e.g. "Ballygunge". */
   name: string;
-  city: 'kolkata';
-  zone: KolkataZone;
+  city: 'kolkata' | 'siliguri';
+  zone: NeighbourhoodZone;
   /**
    * Short tag (under about 14 characters) added to the H1 and title of
    * sibling pages that would otherwise differ only by a number, e.g.

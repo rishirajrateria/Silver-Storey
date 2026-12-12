@@ -1,19 +1,22 @@
-import type { KolkataZone } from './types';
+import type { NeighbourhoodZone } from './types';
 
 export interface PlannedNeighbourhood {
   slug: string;
   name: string;
-  zone: KolkataZone;
+  zone: NeighbourhoodZone;
+  /** Which city the neighbourhood belongs to. */
+  city: 'kolkata' | 'siliguri';
   /** Which data file holds the entry. */
   batch: string;
 }
 
 const p = (
   batch: string,
-  zone: KolkataZone,
+  zone: NeighbourhoodZone,
   entries: [slug: string, name: string][],
+  city: 'kolkata' | 'siliguri' = 'kolkata',
 ): PlannedNeighbourhood[] =>
-  entries.map(([slug, name]) => ({ slug, name, zone, batch }));
+  entries.map(([slug, name]) => ({ slug, name, zone, batch, city }));
 
 /** The complete list of neighbourhood pages. Each must exist in data/. */
 export const NEIGHBOURHOOD_PLAN: PlannedNeighbourhood[] = [
@@ -180,4 +183,69 @@ export const NEIGHBOURHOOD_PLAN: PlannedNeighbourhood[] = [
     ['dunlop', 'Dunlop'],
     ['patipukur', 'Patipukur'],
   ]),
+  ...p(
+    'sil-central-1',
+    'Central Siliguri',
+    [
+      ['hill-cart-road', 'Hill Cart Road'],
+      ['sevoke-road', 'Sevoke Road'],
+      ['siliguri-junction', 'Siliguri Junction'],
+      ['burrabazar-market', 'Burrabazar'],
+      ['burdwan-road', 'Burdwan Road'],
+      ['hakimpara', 'Hakimpara'],
+      ['mahabir-sthan', 'Mahabir Sthan'],
+    ],
+    'siliguri',
+  ),
+  ...p(
+    'sil-central-2',
+    'Central Siliguri',
+    [
+      ['mahananda-para', 'Mahananda Para'],
+      ['vivekananda-pally', 'Vivekananda Pally'],
+      ['desbandhu-para', 'Desbandhu Para'],
+      ['subhashpally', 'Subhashpally'],
+      ['khalpara', 'Khalpara'],
+      ['ashrampara', 'Ashrampara'],
+    ],
+    'siliguri',
+  ),
+  ...p(
+    'sil-north-1',
+    'North Siliguri',
+    [
+      ['pradhan-nagar', 'Pradhan Nagar'],
+      ['haiderpara', 'Haiderpara'],
+      ['prasanna-nagar', 'Prasanna Nagar'],
+      ['champasari', 'Champasari'],
+      ['salugara', 'Salugara'],
+      ['shivmandir', 'Shivmandir'],
+      ['sevoke-more', 'Sevoke More'],
+      ['sukna', 'Sukna'],
+      ['sushruta-nagar', 'Sushruta Nagar'],
+      ['nbu', 'NBU (Raja Rammohanpur)'],
+    ],
+    'siliguri',
+  ),
+  ...p(
+    'sil-west-east-1',
+    'West Siliguri',
+    [
+      ['matigara', 'Matigara'],
+      ['bagdogra', 'Bagdogra'],
+      ['uttorayan', 'Uttorayan'],
+    ],
+    'siliguri',
+  ),
+  ...p(
+    'sil-west-east-1',
+    'East Siliguri',
+    [
+      ['kawakhali', 'Kawakhali'],
+      ['dagapur', 'Dagapur'],
+      ['dabgram', 'Dabgram'],
+      ['shaktigarh', 'Shaktigarh'],
+    ],
+    'siliguri',
+  ),
 ];
