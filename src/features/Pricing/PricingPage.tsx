@@ -4,6 +4,7 @@ import PageShell from '@/components/seo/PageShell';
 import Breadcrumbs, { type Crumb } from '@/components/seo/Breadcrumbs';
 import CTASection from '@/components/seo/CTASection';
 import FAQSection from '@/components/seo/FAQSection';
+import { LastUpdated } from '@/components/seo/Prose';
 import { SCOPES } from '@/lib/estimate';
 import { BASE_PRICING, formatINR } from '@/lib/locations/content';
 import { SERVICES, servicePath } from '@/lib/services';
@@ -84,13 +85,12 @@ export default function PricingPage({
             <Breadcrumbs items={crumbs} />
 
             {/* Intro */}
-            <p className="mb-10 text-base leading-relaxed text-black sm:mb-12 sm:text-lg">
-              At Silver Storey, we pride ourselves on transparency and
-              flexibility when it comes to our pricing. Our structured payment
-              plans ensure clarity and confidence for our clients throughout the
-              project. Below are our starting prices, followed by the detailed
-              payment structures for our Modular and On-Site Job services.
+            <p className="mb-3 text-base leading-relaxed text-black sm:text-lg">
+              Below are our starting prices for Kolkata, followed by the payment
+              schedule for modular and on-site work. Every project is priced
+              line by line in an itemised quote.
             </p>
+            <LastUpdated className="mb-10 sm:mb-12" />
 
             {/* ── Commitment ── */}
             <p className="glass-panel mb-10 rounded-xl px-6 py-5 text-base leading-relaxed font-medium text-black sm:mb-12">
@@ -212,11 +212,8 @@ export default function PricingPage({
                 Modular Projects
               </h2>
               <p className="mb-6 text-sm leading-relaxed text-black sm:text-base">
-                For our modular projects, we follow a straightforward payment
-                plan that ensures both parties are committed and the project
-                progresses smoothly. Design and 3D visualisation are
-                complimentary and come before the contract; the payment stages
-                are as follows:
+                Modular work is paid in two stages, after you approve the design
+                and sign the contract:
               </p>
 
               <ol className="space-y-6">
@@ -230,8 +227,7 @@ export default function PricingPage({
                       {BULLET}
                       <span>
                         This payment confirms your order and allows us to begin
-                        manufacturing the approved design. It covers the initial
-                        costs of materials and production setup.
+                        manufacturing the approved design.
                       </span>
                     </li>
                     <li className="flex gap-2 text-sm text-black sm:text-base">
@@ -261,18 +257,15 @@ export default function PricingPage({
                     <li className="flex gap-2 text-sm text-black sm:text-base">
                       {BULLET}
                       <span>
-                        This payment ensures that all items are fully paid for
-                        before they leave our facility, allowing us to deliver
-                        high-quality, custom-designed pieces tailored to your
-                        specifications.
+                        The modular items are fully paid for before they leave
+                        our workshop.
                       </span>
                     </li>
                     <li className="flex gap-2 text-sm text-black sm:text-base">
                       {BULLET}
                       <span>
-                        Payment must be made once the manufacturing is completed
-                        and before the items are shipped to the project
-                        location.
+                        Payment is made once manufacturing is complete and
+                        before the items are shipped to the project location.
                       </span>
                     </li>
                   </ul>
@@ -286,10 +279,8 @@ export default function PricingPage({
                 On-Site Jobs
               </h2>
               <p className="mb-6 text-sm leading-relaxed text-black sm:text-base">
-                For our on-site jobs, we have devised a comprehensive payment
-                plan to align with the different stages of the project. This
-                phased approach ensures that the project is funded appropriately
-                at each critical milestone. The payment stages are as follows:
+                On-site work is paid in three stages, after you approve the
+                design and sign the contract:
               </p>
 
               <ol className="space-y-6">
@@ -332,14 +323,6 @@ export default function PricingPage({
                         changes.
                       </span>
                     </li>
-                    <li className="flex gap-2 text-sm text-black sm:text-base">
-                      {BULLET}
-                      <span>
-                        This stage ensures that the project continues smoothly,
-                        with all necessary resources allocated to maintain
-                        momentum.
-                      </span>
-                    </li>
                   </ul>
                 </li>
 
@@ -356,80 +339,46 @@ export default function PricingPage({
                         and handover of the project.
                       </span>
                     </li>
-                    <li className="flex gap-2 text-sm text-black sm:text-base">
-                      {BULLET}
-                      <span>
-                        This stage ensures that all final touches, quality
-                        checks, and client satisfaction have been addressed
-                        before the project is officially closed.
-                      </span>
-                    </li>
-                    <li className="flex gap-2 text-sm text-black sm:text-base">
-                      {BULLET}
-                      <span>
-                        Payment is made once you are fully satisfied with the
-                        completed work and all contractual obligations have been
-                        met.
-                      </span>
-                    </li>
                   </ul>
                 </li>
               </ol>
             </div>
 
-            {/* ── Additional Information ── */}
+            {/* ── Cancellation and refunds ── */}
             <div className="mb-10 sm:mb-12">
-              <h2 className="mb-4 text-base font-bold text-black sm:text-lg">
-                Additional Information
+              <h2 className="mb-2 text-base font-bold text-black sm:text-lg">
+                Before you pay
               </h2>
-              <ul className="space-y-3">
-                <li className="flex gap-2 text-sm text-black sm:text-base">
-                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-black/80" />
-                  <span>
-                    <strong>Flexible Payment Options:</strong> We understand
-                    that each project is unique, and we are open to discussing
-                    flexible payment options that suit your financial planning
-                    and project needs.
-                  </span>
-                </li>
-                <li className="flex gap-2 text-sm text-black sm:text-base">
-                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-black/80" />
-                  <span>
-                    <strong>Secure Transactions:</strong> All payments can be
-                    made via secure online transfers, bank deposits, or other
-                    agreed-upon methods to ensure your peace of mind.
-                  </span>
-                </li>
-                <li className="flex gap-2 text-sm text-black sm:text-base">
-                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-black/80" />
-                  <span>
-                    <strong>Transparent Invoicing:</strong> Detailed invoices
-                    and payment receipts will be provided at each stage,
-                    ensuring complete transparency and record-keeping.
-                  </span>
-                </li>
-              </ul>
+              <p className="text-sm leading-relaxed text-black sm:text-base">
+                This page sets out the payment stages only. It does not set
+                cancellation or refund terms, including whether the booking
+                token is refundable: ask us for them in writing before you pay
+                anything, on {SITE.phoneDisplay} or at {SITE.email}. Warranty
+                conditions are in the{' '}
+                <Link
+                  href="/terms-conditions"
+                  className="underline underline-offset-2"
+                >
+                  Terms &amp; Conditions
+                </Link>
+                , and the warranty summary is on the{' '}
+                <Link href="/warranty" className="underline underline-offset-2">
+                  warranty page
+                </Link>
+                . Questions?{' '}
+                <Link href="/contact" className="underline underline-offset-2">
+                  Contact us
+                </Link>
+                .
+              </p>
             </div>
-
-            {/* ── Closing paragraph ── */}
-            <p className="text-sm leading-relaxed text-black sm:text-base">
-              We are committed to providing exceptional service and quality
-              craftsmanship. Our structured payment plans are designed to
-              reflect our commitment to your project and to ensure a smooth,
-              hassle-free experience from start to finish. If you have any
-              questions or need further clarification, please do not hesitate to{' '}
-              <Link href="/contact" className="underline underline-offset-2">
-                contact us
-              </Link>
-              .
-            </p>
           </section>
         </div>
 
         <FAQSection faqs={PRICING_FAQS} />
         <CTASection
           title="Get an itemised quote for your home"
-          subtitle="Free consultation, site measurement, estimate and 3D visualisation — you pay only after you approve the design."
+          subtitle={SITE.commitment}
         />
       </div>
     </PageShell>

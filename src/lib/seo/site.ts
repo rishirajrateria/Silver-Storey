@@ -25,15 +25,17 @@ export const SITE = {
   url: SITE_URL,
   tagline: 'Designs for the Bold of Heart',
   description:
-    'Silver Storey is a premium interior design studio headquartered in Kolkata, designing and building turnkey homes and offices in Kolkata and across West Bengal — with complimentary 3D visualisation, transparent pricing and delivery in 45 days.',
+    'Silver Storey is an interior design studio headquartered in Kolkata, designing and building turnkey homes and offices in Kolkata and across West Bengal, with complimentary 3D visualisation, itemised pricing and delivery within 45 days of design sign-off.',
   shortDescription:
-    'Kolkata interior designers with an in-house workshop in Tangra. Turnkey home & office interiors across West Bengal, free 3D visualisation, itemised pricing, delivery in 45 days.',
+    'Kolkata interior designers with an in-house workshop in Tangra. Turnkey home & office interiors across West Bengal, free 3D visualisation, itemised pricing, delivery within 45 days of design sign-off.',
   phoneDisplay: '+91 83369 17221',
   phoneE164: '+918336917221',
   whatsapp: 'https://wa.me/918336917221',
   email: 'care@silverstorey.com',
   calendly: 'https://calendly.com/silverstorey/30min',
   foundingYear: 2011,
+  /** Date the price and policy pages (pricing, warranty, terms, privacy) were last reviewed. */
+  policyUpdated: '2026-12-12',
   address: {
     street:
       'Premises 117, Pragati Maidan, Sector A, Metropolitan Co-Operative Housing Society Limited, P.S. Tangra',
@@ -179,7 +181,7 @@ export const SITE = {
     'Consultation, site measurement, the itemised estimate and 3D visualisation are complimentary. A small booking token unlocks detailed design; the 50% advance is due at contract signing, after you approve the design.',
   /** How the studio actually serves each market, stated honestly. */
   serviceModel: {
-    hq: 'Our head office and manufacturing workshop are in Tangra, Kolkata, and Kolkata and West Bengal are our home market — site visits, showroom appointments and the shortest lead times in our network.',
+    hq: 'Our head office and manufacturing workshop are in Tangra, Kolkata, and Kolkata and West Bengal are our home market. Site visits and visits to the workshop are by appointment, and lead times are shortest here.',
     westBengal:
       'Across West Bengal we take up projects through site measurement, a dedicated project manager, supervised execution teams and photo and video progress updates, with every design approved in 3D before work begins. Tell us your town and we confirm timelines before you commit.',
     outstation:

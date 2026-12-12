@@ -15,8 +15,8 @@ import { PROCESS_STEPS } from '@/lib/seo/process';
 import { SITE } from '@/lib/seo/site';
 
 const PATH = '/how-it-works';
-const TITLE = 'How It Works | Silver Storey’s 6-Step Interior Design Process';
-const DESCRIPTION = `Free consultation, itemised estimate, booking token, free 3D, design approval, handover within ${SITE.stats.deliveryDays} days: how a Silver Storey project runs and when you pay.`;
+const TITLE = 'How Our Kolkata Interior Design Process Works | Silver Storey';
+const DESCRIPTION = `How a Silver Storey interior project in Kolkata runs in six steps, and when you pay. Free consultation and 3D, itemised quote, ${SITE.stats.deliveryDays}-day delivery after design sign-off.`;
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
@@ -42,7 +42,6 @@ export default async function Page() {
       name: 'How a Silver Storey interior design project works',
       description: DESCRIPTION,
       steps: PROCESS_STEPS,
-      totalTime: 'P45D',
     }),
     faqSchema(HOW_IT_WORKS_FAQS),
   );

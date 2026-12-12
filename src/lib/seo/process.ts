@@ -9,19 +9,19 @@ export const PROCESS_STEPS = [
     text: 'We measure the space and share an itemised estimate — every unit, material and finish priced line by line.',
   },
   {
-    name: 'Initial payment',
+    name: 'Booking token',
     text: 'A small token booking confirms the project and unlocks detailed design development.',
   },
   {
     name: 'Get 3D visualisation',
-    text: 'Complimentary 3D renders of every room so you can see materials, colours and layouts before anything is built.',
+    text: 'Complimentary 3D visualisation of every room, so you can see materials, colours and layouts before anything is built.',
   },
   {
     name: 'Design approval',
     text: 'Refine the design with your designer and sign off on the final drawings, materials and quote.',
   },
   {
-    name: 'Delivery in 45 days',
-    text: 'Modular units are manufactured in our workshop while site work proceeds; your home is handed over within 45 days of approval, with a 10-year warranty.',
+    name: 'Delivery within 45 days of sign-off',
+    text: 'Modular units are made in our workshop while site work proceeds. Home projects are handed over within 45 days of design sign-off; the quote states the timeline for larger or commercial projects. Modular components and workmanship carry a 10-year warranty.',
   },
 ];

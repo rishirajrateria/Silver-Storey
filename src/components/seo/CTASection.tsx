@@ -3,7 +3,7 @@ import { SITE } from '@/lib/seo/site';
 
 export default function CTASection({
   title = 'Get a free consultation and 3D design',
-  subtitle = 'Tell us about your space. We will measure, estimate and visualise it in 3D before you commit to anything.',
+  subtitle = SITE.commitment,
 }: {
   title?: string;
   subtitle?: string;
@@ -12,7 +12,8 @@ export default function CTASection({
     <section className="px-6 py-14 sm:py-20" aria-labelledby="cta-title">
       <div className="mx-auto max-w-5xl rounded-2xl bg-black px-6 py-12 text-center text-white sm:px-12 sm:py-16">
         <p className="mb-3 text-xs font-semibold tracking-[0.25em] text-white/70 uppercase">
-          Free consultation · 3D visualisation · 45-day delivery
+          Free consultation · Free 3D visualisation · 45 days from design
+          sign-off
         </p>
         <h2
           id="cta-title"

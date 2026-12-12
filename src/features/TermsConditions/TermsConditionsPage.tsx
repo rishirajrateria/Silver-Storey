@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import PageShell from '@/components/seo/PageShell';
 import Breadcrumbs, { type Crumb } from '@/components/seo/Breadcrumbs';
+import { LastUpdated } from '@/components/seo/Prose';
 import { SITE } from '@/lib/seo/site';
 
 /**
@@ -52,6 +53,7 @@ export default function TermsConditionsPage({
         <div>
           <section className="mx-auto max-w-4xl px-6 pb-24 sm:px-10 sm:pb-32 lg:px-8">
             <Breadcrumbs items={crumbs} />
+            <LastUpdated className="mb-8" />
 
             {/* ══ Payments ══ */}
             <div className="mb-12 rounded-2xl border border-black/15 p-5 sm:mb-16 sm:p-6">
