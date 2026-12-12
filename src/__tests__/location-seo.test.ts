@@ -12,6 +12,7 @@ import {
   stateMetaTitle,
 } from '@/lib/locations/content';
 import {
+  cityNameOf,
   hubNeighbourhoods,
   neighbourhoodMetaDescription,
   neighbourhoodMetaTitle,
@@ -144,10 +145,10 @@ describe('every location page title', () => {
     }
   });
 
-  it('keeps Kolkata on every neighbourhood title and drops the brand first', () => {
+  it('keeps the city on every neighbourhood title and drops the brand first', () => {
     for (const n of NEIGHBOURHOODS) {
       const t = fitTitle(neighbourhoodMetaTitle(n));
-      expect(t, n.slug).toContain('Kolkata');
+      expect(t, n.slug).toContain(cityNameOf(n));
       if (!t.includes('Silver Storey'))
         expect(t, n.slug).toBe(neighbourhoodTitle(n));
     }
