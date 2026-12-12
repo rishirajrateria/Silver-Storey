@@ -55,14 +55,9 @@ export const NEIGHBOURHOOD_PLAN: PlannedNeighbourhood[] = [
   ]),
   ...p('central', 'Central Kolkata', [
     ['park-street', 'Park Street'],
-    ['tangra', 'Tangra'],
     ['entally', 'Entally'],
     ['hazra', 'Hazra'],
     ['lansdowne', 'Lansdowne'],
-    ['maniktala', 'Maniktala'],
-    ['em-bypass', 'EM Bypass'],
-    ['beliaghata', 'Beliaghata'],
-    ['phoolbagan', 'Phoolbagan'],
   ]),
   ...p('salt-lake-new-town', 'Salt Lake and New Town', [
     ['salt-lake', 'Salt Lake (Bidhannagar)'],
@@ -135,6 +130,13 @@ export const NEIGHBOURHOOD_PLAN: PlannedNeighbourhood[] = [
     ['shakespeare-sarani', 'Shakespeare Sarani'],
     ['ho-chi-minh-sarani', 'Ho Chi Minh Sarani'],
     ['lord-sinha-road', 'Lord Sinha Road'],
+  ]),
+  ...p('central', 'East Kolkata', [
+    ['tangra', 'Tangra'],
+    ['maniktala', 'Maniktala'],
+    ['em-bypass', 'EM Bypass'],
+    ['beliaghata', 'Beliaghata'],
+    ['phoolbagan', 'Phoolbagan'],
   ]),
   ...p('x-east-1', 'East Kolkata', [
     ['topsia', 'Topsia'],

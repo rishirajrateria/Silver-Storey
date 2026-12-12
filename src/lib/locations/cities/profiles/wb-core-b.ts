@@ -10,7 +10,7 @@ export const WB_CORE_PROFILES_B: Record<string, PlaceProfile> = {
     conditions:
       'Rainfall here is heavy and the monsoon is long, so damp-resistant carpentry, sealed plywood edges and proper ventilation matter in kitchens and bathrooms. The city is in a high seismic zone, so fix tall storage firmly and support false ceilings properly, not just hang them. Summers are humid rather than dry, and some low pockets near the Mahananda and its channels hold water in heavy rain.',
     logistics:
-      'Siliguri is a long road haul from Kolkata, roughly 550 to 600 km, so we plan site visits in blocks and agree the delivery schedule in the itemised estimate. Modular units are built at our Tangra workshop and travel to site by road. Projects in nearby hill and Dooars towns can be planned into the same trip. Confirm timings with the team first.',
+      'Siliguri is a long road haul from Kolkata, roughly 550 to 600 km, so we plan site visits in blocks and agree the delivery schedule in the itemised estimate. Modular units are built at our Tangra workshop and travel to site by road. If you have a project in a nearby hill or Dooars town, tell us and we can plan the visits together. Confirm timings with the team first.',
     briefs: [
       'Warm, timber-led living rooms that echo the nearby hills, paired with a clean modular kitchen.',
       'Whole-flat interiors for a new apartment off Sevoke Road, with wardrobes and a pooja unit in the bedrooms.',

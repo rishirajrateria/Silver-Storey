@@ -39,7 +39,7 @@ export const SOUTH_EAST_NEIGHBOURHOODS: NeighbourhoodData[] = [
     style:
       'Homes here are lived in by several generations, so practical, easy-to-clean finishes with plenty of closed storage work well. Light laminates, simple handles and a clear place for a pooja shelf suit most families more than heavily detailed panelling.',
     landmarks: ['Acropolis Mall', 'Kasba Rathtala', 'Rajdanga Main Road'],
-    nearby: ['dhakuria', 'mukundapur', 'anandapur', 'jadavpur', 'em-bypass'],
+    nearby: ['dhakuria', 'mukundapur', 'anandapur', 'bosepukur', 'kalikapur'],
     faqs: [
       {
         question:
@@ -163,7 +163,7 @@ export const SOUTH_EAST_NEIGHBOURHOODS: NeighbourhoodData[] = [
     style:
       'Practical, space-saving design works best in Santoshpur homes. Light colours, mirrors and slim handles make smaller rooms feel larger, while sturdy laminates stand up to heavy daily use. A single feature wall in the living room adds character without crowding the space.',
     landmarks: ['Jadavpur University', 'Eastern Metropolitan Bypass'],
-    nearby: ['jadavpur', 'mukundapur', 'garia', 'baghajatin', 'golf-green'],
+    nearby: ['jadavpur', 'mukundapur', 'garia', 'survey-park', 'golf-green'],
     faqs: [
       {
         question:
@@ -223,7 +223,7 @@ export const SOUTH_EAST_NEIGHBOURHOODS: NeighbourhoodData[] = [
     style:
       'A warm, family-oriented look fits Baghajatin well. Teak-toned laminates, simple lines and a plain shoe-and-bag unit by the door feel natural here. Where older features like timber doors survive, they can be kept and paired with plain modern cabinets.',
     landmarks: ['Baghajatin Railway Station', 'Jadavpur University'],
-    nearby: ['jadavpur', 'patuli', 'garia', 'santoshpur', 'dhakuria'],
+    nearby: ['jadavpur', 'patuli', 'garia', 'santoshpur', 'survey-park'],
     faqs: [
       {
         question:
@@ -284,7 +284,7 @@ export const SOUTH_EAST_NEIGHBOURHOODS: NeighbourhoodData[] = [
     style:
       'Newer layouts in Patuli suit a clean, open look with light colours and smooth finishes. Good lighting, slim handles and a neutral base with one accent colour keep a flat calm. Because many buildings share a similar plan, small details such as handles or wall panels help a home feel personal.',
     landmarks: ['Eastern Metropolitan Bypass', 'Patuli Township'],
-    nearby: ['baghajatin', 'garia', 'em-bypass', 'mukundapur', 'santoshpur'],
+    nearby: ['baghajatin', 'garia', 'em-bypass', 'mukundapur', 'narendrapur'],
     faqs: [
       {
         question:

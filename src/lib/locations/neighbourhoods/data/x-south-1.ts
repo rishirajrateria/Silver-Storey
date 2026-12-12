@@ -213,7 +213,7 @@ export const X_SOUTH_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'Taratala Road carries a lot of goods traffic, so timing matters for deliveries. Side lanes can be narrow, and some blocks have no lift. The nearby metro helps our team and your visitors reach the area, but material still arrives by road. We study the access route and loading point before fixing any delivery date.',
     style:
       'With modest rooms and busy roads outside, a calm interior helps. Soft whites, wood-look laminates and simple handles create a quiet backdrop, while closed storage keeps the visual noise down.',
-    landmarks: ['Taratala Road', 'Taratala metro station'],
+    landmarks: ['Taratala metro station'],
     nearby: ['garden-reach', 'majerhat', 'behala', 'sakherbazar'],
     faqs: [
       {

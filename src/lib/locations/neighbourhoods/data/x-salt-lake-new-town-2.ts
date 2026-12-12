@@ -67,6 +67,11 @@ export const X_SALT_LAKE_NEW_TOWN_2_NEIGHBOURHOODS: NeighbourhoodData[] = [
     name: 'Salt Lake Sector IV',
     city: 'kolkata',
     zone: 'Salt Lake and New Town',
+    qualifier: 'East Side',
+    differsFrom: {
+      slug: 'salt-lake-sector-v',
+      text: 'Sector IV lies towards the Sector V side but is a residential sector of rebuilt plot blocks, while Sector V is the technology and office district at the eastern end of Salt Lake.',
+    },
     summary:
       'Sector IV is one of the numbered sectors of Bidhannagar, the planned township east of the old city. Like its neighbours it has a regular grid of blocks, wide roads and plots set back from the street.',
     housingStock:
@@ -98,7 +103,7 @@ export const X_SALT_LAKE_NEW_TOWN_2_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'Roads inside the sectors are wide, but plots are set back behind boundary walls, so vehicles may have to stop at the gate. Some rebuilt blocks have lifts, so we check lift size for tall panels. Because owners often live in the same building, agree noisy work hours with neighbours first.',
     style:
       'A quiet, family-oriented look suits these homes: wood tones, soft whites and simple handles. Where rooms get good daylight, modest colours and uncluttered storage let the daylight do the work, with a few warm accents for the living room.',
-    landmarks: ['Salt Lake Sector V'],
+    landmarks: [],
     nearby: ['salt-lake-sector-iii', 'salt-lake-sector-v', 'salt-lake'],
     faqs: [
       {

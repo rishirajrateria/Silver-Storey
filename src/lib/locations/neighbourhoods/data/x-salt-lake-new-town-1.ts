@@ -7,6 +7,11 @@ export const X_SALT_LAKE_NEW_TOWN_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
     name: 'Salt Lake Sector I',
     city: 'kolkata',
     zone: 'Salt Lake and New Town',
+    qualifier: 'North-West',
+    differsFrom: {
+      slug: 'salt-lake-sector-ii',
+      text: 'Sector I lies in the north-western corner of Bidhannagar, in lettered blocks of leased plots, while Sector II holds the Karunamoyee bus stand and mixes homes with busy road frontage.',
+    },
     summary:
       'Sector I lies in the north-western corner of Bidhannagar, laid out in lettered blocks on land reclaimed from salt marsh. Its tree-lined avenues, parks and mix of private plots and shopping make it a settled, walkable address.',
     housingStock:
@@ -74,6 +79,11 @@ export const X_SALT_LAKE_NEW_TOWN_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
     name: 'Salt Lake Sector II',
     city: 'kolkata',
     zone: 'Salt Lake and New Town',
+    qualifier: 'Karunamoyee',
+    differsFrom: {
+      slug: 'salt-lake-sector-iii',
+      text: 'Sector II holds the Karunamoyee bus stand and has busier road frontage, while Sector III lies in the central belt of Bidhannagar, close to the Salt Lake Stadium.',
+    },
     summary:
       'Sector II is the part of Bidhannagar that holds the Karunamoyee bus stand. It mixes residential blocks with busy road frontage, offices, clinics and a long run of small businesses.',
     housingStock:
@@ -139,6 +149,11 @@ export const X_SALT_LAKE_NEW_TOWN_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
     name: 'Salt Lake Sector III',
     city: 'kolkata',
     zone: 'Salt Lake and New Town',
+    qualifier: 'Stadium',
+    differsFrom: {
+      slug: 'salt-lake-sector-iv',
+      text: 'Sector III lies in the central belt of Bidhannagar near the Salt Lake Stadium, while Sector IV lies towards the Sector V side.',
+    },
     summary:
       'Sector III lies in the central belt of Bidhannagar, close to the Salt Lake Stadium. Residential blocks here sit alongside offices, sporting activity and wide arterial roads that link to Sector V and the Bypass.',
     housingStock:
@@ -202,6 +217,11 @@ export const X_SALT_LAKE_NEW_TOWN_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
     name: 'New Town Action Area I',
     city: 'kolkata',
     zone: 'Salt Lake and New Town',
+    qualifier: 'Early',
+    differsFrom: {
+      slug: 'new-town-action-area-ii',
+      text: 'Action Area I is among the earlier-developed blocks of New Town, while Action Area II is the part that contains Eco Park.',
+    },
     summary:
       'Action Area I is among the earlier-developed blocks of New Town, the planned township east of the city that grew around Rajarhat. Its grid roads, housing complexes and commercial strips reflect planned urban development rather than gradual growth.',
     housingStock:
@@ -235,11 +255,11 @@ export const X_SALT_LAKE_NEW_TOWN_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'New Town flats favour a contemporary look: clean lines, bright finishes and clever use of compact floor plans. Soft wood tones with a few darker accents add warmth to what can otherwise feel like a standard builder layout.',
     landmarks: ['Biswa Bangla Sarani'],
     nearby: [
-      'new-town-action-area-ii',
+      'salt-lake',
       'new-town',
-      'rajarhat',
-      'chinar-park',
-      'new-town-action-area-iii',
+      'em-bypass',
+      'salt-lake-sector-iv',
+      'new-town-action-area-ii',
     ],
     faqs: [
       {
@@ -265,6 +285,11 @@ export const X_SALT_LAKE_NEW_TOWN_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
     name: 'New Town Action Area II',
     city: 'kolkata',
     zone: 'Salt Lake and New Town',
+    qualifier: 'Eco Park',
+    differsFrom: {
+      slug: 'new-town-action-area-iii',
+      text: 'Action Area II contains Eco Park and its nearby complexes, offices and public buildings, while Action Area III is set further out, with apartment projects of different ages and some plots that may still be vacant.',
+    },
     summary:
       'Action Area II is the part of New Town that contains Eco Park, a large urban park with water bodies and walking paths. Residential complexes, offices and public institutions share the area with this open green space.',
     housingStock:
@@ -330,6 +355,11 @@ export const X_SALT_LAKE_NEW_TOWN_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
     name: 'New Town Action Area III',
     city: 'kolkata',
     zone: 'Salt Lake and New Town',
+    qualifier: 'Outer',
+    differsFrom: {
+      slug: 'new-town-action-area-i',
+      text: 'Action Area III is set further from the first developed areas and may have vacant plots, while Action Area I is among the earlier-developed blocks of New Town.',
+    },
     summary:
       'Action Area III is another planned block of New Town, set further from the first developed areas, with apartment projects of different ages and some plots that may still be vacant.',
     housingStock:
@@ -547,7 +577,7 @@ export const X_SALT_LAKE_NEW_TOWN_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'Roads near the main road are busy at commuting hours, and some inner lanes are narrow. Some smaller buildings have only stairs, which affects how long panels are carried. Where a lane is low, we avoid scheduling delicate deliveries on days of heavy monsoon rain and confirm entry rules with your association.',
     style:
       'Moisture-aware, low-maintenance interiors fit the area: sealed edges, easy-clean surfaces and light colours. Compact modular storage, a built-in desk and multi-use furniture make small flats more comfortable for working households here.',
-    landmarks: ['Salt Lake Sector V'],
+    landmarks: [],
     nearby: ['salt-lake-sector-v', 'chinar-park', 'new-town', 'gopalpur'],
     faqs: [
       {

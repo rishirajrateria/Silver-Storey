@@ -44,7 +44,7 @@ export const X_CENTRAL_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'elgin-road',
       'loudon-street',
       'shakespeare-sarani',
-      'lord-sinha-road',
+      'ho-chi-minh-sarani',
     ],
     faqs: [
       {
@@ -335,7 +335,7 @@ export const X_CENTRAL_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
     briefs: [
       'Rewire and replumb a small old flat, then fit a compact modular kitchen and bathroom with new waterproofing.',
       'Add storage under beds and over doors in a two-room flat so that the floor stays open for daily use.',
-      'Seal and soundproof a bedroom that faces a busy road or railway-side lane.',
+      'Seal and sound-reduce a bedroom that faces a busy road or railway-side lane.',
       'Set up a work-from-home table with shelves in a living room used as the main shared room.',
     ],
     access:
@@ -588,7 +588,7 @@ export const X_CENTRAL_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
     ],
     briefs: [
       'Furnish a guest-ready flat with a sofa bed, durable finishes and enclosed storage that hides everyday items.',
-      'Create a quiet home office with good lighting and soundproof detailing for a professional working remotely.',
+      'Create a quiet home office with good lighting and sound-reducing detailing for a professional working remotely.',
       'Update tired bathrooms and wiring in an older block flat, preserving the original room proportions.',
       'Fit a compact modular kitchen into a flat used for short stays, easy to clean and simple to maintain.',
     ],

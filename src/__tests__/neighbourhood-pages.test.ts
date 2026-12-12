@@ -13,7 +13,7 @@ import {
   neighbourhoodMetaTitle,
 } from '@/lib/locations/neighbourhoods/content';
 import { isGalleryCategoryIndexable, isHubIndexable } from '@/lib/seo/indexing';
-import { fitDescription, fitTitle } from '@/lib/seo/metadata';
+import { fitTitle } from '@/lib/seo/metadata';
 import { placeNode, neighbourhoodArea, districtArea } from '@/lib/seo/schema';
 import { CITY_BY_SLUG, STATE_BY_SLUG } from '@/lib/locations';
 import {
@@ -191,16 +191,22 @@ describe('neighbourhood page helpers', () => {
     expect(getNeighbourhood('kolkata', 'no-such-area')).toBeUndefined();
   });
 
-  it('title is unique per place and the description is the entry summary', () => {
+  it('title is unique per place and the description is composed', () => {
     expect(neighbourhoodMetaTitle(sample)).toBe(
       'Interior Designers in Sample Area, Kolkata | Silver Storey',
     );
     expect(fitTitle(neighbourhoodMetaTitle(sample)).length).toBeLessThanOrEqual(
       65,
     );
-    expect(fitDescription(neighbourhoodMetaDescription(sample))).toBe(
-      sample.summary,
+    const text = neighbourhoodMetaDescription({
+      ...sample,
+      summary: 'Sample Area is a quiet residential pocket in south Kolkata.',
+    });
+    expect(text).toContain(
+      'Sample Area is a quiet residential pocket in south Kolkata.',
     );
+    expect(text.length).toBeGreaterThanOrEqual(120);
+    expect(text.length).toBeLessThanOrEqual(155);
   });
 
   it('groups by zone in display order and drops empty zones', () => {

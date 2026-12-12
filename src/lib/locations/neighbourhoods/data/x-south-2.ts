@@ -39,7 +39,13 @@ export const X_SOUTH_2_NEIGHBOURHOODS: NeighbourhoodData[] = [
     style:
       'Practical, bright and storage-led suits these homes. Light laminates, pale walls and slim handles make small rooms feel larger, while one warm accent wall or a wooden panel keeps them from looking plain.',
     landmarks: ['Naktala Metro station'],
-    nearby: ['netaji-nagar', 'regent-park', 'jadavpur', 'garia'],
+    nearby: [
+      'netaji-nagar',
+      'regent-park',
+      'jadavpur',
+      'garia',
+      'ganguly-bagan',
+    ],
     faqs: [
       {
         question:

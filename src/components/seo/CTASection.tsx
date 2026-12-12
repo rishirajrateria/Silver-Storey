@@ -12,7 +12,8 @@ export default function CTASection({
     <section className="px-6 py-14 sm:py-20" aria-labelledby="cta-title">
       <div className="mx-auto max-w-5xl rounded-2xl bg-black px-6 py-12 text-center text-white sm:px-12 sm:py-16">
         <p className="mb-3 text-xs font-semibold tracking-[0.25em] text-white/70 uppercase">
-          Free consultation · 3D visualisation · 45-day delivery
+          Free consultation · 3D visualisation · 45-day delivery after design
+          sign-off
         </p>
         <h2
           id="cta-title"

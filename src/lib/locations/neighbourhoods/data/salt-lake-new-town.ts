@@ -49,7 +49,7 @@ export const SALT_LAKE_NEW_TOWN_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'ultadanga',
       'phoolbagan',
       'baguiati',
-      'lake-town',
+      'salt-lake-sector-i',
     ],
     faqs: [
       {
@@ -182,7 +182,13 @@ export const SALT_LAKE_NEW_TOWN_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'City Centre 2',
       'Biswa Bangla Convention Centre',
     ],
-    nearby: ['rajarhat', 'salt-lake-sector-v', 'salt-lake', 'baguiati'],
+    nearby: [
+      'rajarhat',
+      'salt-lake-sector-v',
+      'salt-lake',
+      'baguiati',
+      'new-town-action-area-iii',
+    ],
     pin: ['700156'],
     geo: { lat: 22.58, lng: 88.48 },
     faqs: [
@@ -243,7 +249,7 @@ export const SALT_LAKE_NEW_TOWN_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'Some stretches of Rajarhat are well connected by wide main roads, while older neighbourhoods may have narrower lanes where a large truck cannot reach the door. In these cases, we send material in smaller vehicles or carry it the last distance. Gated complexes have their own gate rules, so check timings with your society.',
     style:
       'Practical, family-oriented interiors work well here. Think of durable finishes, plenty of closed storage and an easy-to-clean kitchen. Owners moving into larger new flats often want a bright, open look, while renovations of older houses benefit from keeping what is sound and updating the rest.',
-    landmarks: ['Chinar Park', 'Rajarhat Chowmatha', 'Narayanpur'],
+    landmarks: ['Rajarhat Chowmatha'],
     nearby: ['new-town', 'baguiati', 'vip-road'],
     faqs: [
       {
@@ -366,7 +372,7 @@ export const SALT_LAKE_NEW_TOWN_NEIGHBOURHOODS: NeighbourhoodData[] = [
     style:
       'Understated, comfortable interiors suit this area. Soft wood tones, simple profiles and a calm colour palette work in homes that have been lived in for a long time. Many owners keep familiar furniture and update the fixed parts, such as the kitchen, wardrobes and lighting.',
     landmarks: ['Lake Town Market', 'Bangur Avenue', 'VIP Road'],
-    nearby: ['bangur', 'dum-dum-park', 'vip-road', 'kestopur', 'ultadanga'],
+    nearby: ['bangur', 'dum-dum-park', 'vip-road', 'kestopur', 'patipukur'],
     faqs: [
       {
         question:
@@ -491,9 +497,8 @@ export const SALT_LAKE_NEW_TOWN_NEIGHBOURHOODS: NeighbourhoodData[] = [
     landmarks: [
       'Netaji Subhas Chandra Bose International Airport',
       'Kaikhali crossing',
-      'Lake Town',
     ],
-    nearby: ['baguiati', 'lake-town', 'kestopur', 'ultadanga', 'dum-dum-park'],
+    nearby: ['baguiati', 'lake-town', 'kestopur', 'ultadanga', 'patipukur'],
     faqs: [
       {
         question:

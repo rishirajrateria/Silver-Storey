@@ -39,7 +39,7 @@ export const X_NORTH_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
     style:
       'A restrained look works here: warm teak-toned laminates, off-white walls and a few cane or brass touches that echo the older rooms. Tall ceilings reward slim, floor-to-ceiling storage rather than heavy ornate furniture.',
     landmarks: ['Sovabazar Rajbari', 'Ahiritola Ghat'],
-    nearby: ['bagbazar', 'shyambazar', 'girish-park', 'hatibagan'],
+    nearby: ['bagbazar', 'shyambazar', 'girish-park', 'hatibagan', 'chitpur'],
     faqs: [
       {
         question:

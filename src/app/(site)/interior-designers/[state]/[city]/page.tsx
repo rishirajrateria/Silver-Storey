@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import PageShell from '@/components/seo/PageShell';
@@ -10,6 +11,8 @@ import PillLinks from '@/components/seo/PillLinks';
 import PricingTable from '@/components/seo/PricingTable';
 import ContentSection from '@/components/seo/ContentSection';
 import ProcessSection from '@/components/seo/ProcessSection';
+import PlaceIntro from '@/components/seo/PlaceIntro';
+import StudioFacts from '@/components/seo/StudioFacts';
 import { PageHero, FeatureList } from '@/components/seo/Prose';
 import JsonLd from '@/lib/seo/JsonLd';
 import { buildMetadata } from '@/lib/seo/metadata';
@@ -27,7 +30,7 @@ import {
 import { SITE } from '@/lib/seo/site';
 import { PROCESS_STEPS } from '@/lib/seo/process';
 import { getProjectPageLinks } from '@/lib/db/content';
-import { articlesForCity } from '@/lib/related';
+import { guidesForTown, servicesForBriefs } from '@/lib/related';
 import { articlePath } from '@/lib/blog';
 import {
   CITIES,
@@ -43,20 +46,25 @@ import {
   cityMetaTitle,
   cityPricing,
   cityPricingNote,
+  cityPricingTitle,
   cityTitle,
   openingHoursLabel,
   studioMapUrl,
 } from '@/lib/locations/content';
 import { cityAreaServed } from '@/lib/locations/schema';
 import { getDistrictByName, districtPath } from '@/lib/locations/districts';
+import { SERVICES, servicePath, serviceKolkataPath } from '@/lib/services';
 import {
-  HEADLINE_SERVICE_SLUGS,
-  SERVICES,
-  servicePath,
-  serviceKolkataPath,
-} from '@/lib/services';
+  DELIVERY_PHRASE,
+  LOCATIONS_LAST_REVIEWED,
+  kolkataAnswer,
+  townAnswer,
+} from '@/lib/locations/meta';
 import { neighbourhoodPath } from '@/lib/locations/neighbourhoods';
-import { neighbourhoodsByZone } from '@/lib/locations/neighbourhoods/content';
+import {
+  neighbourhoodsByZone,
+  zoneAnchor,
+} from '@/lib/locations/neighbourhoods/content';
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -90,11 +98,15 @@ export default async function CityPage({ params }: Props) {
   const path = cityPath(city);
   const isHQ = city.slug === HQ_CITY_SLUG;
   const nearby = nearbyCities(city, 6);
-  const guides = articlesForCity(city);
+  const guides = guidesForTown(city);
   const zones = isHQ ? neighbourhoodsByZone(city.slug) : [];
   const district = city.district ? getDistrictByName(city.district) : undefined;
   const faqs = profile?.faqs ?? [];
   const subtitle = cityHeroSubtitle(city);
+  const answer = isHQ ? kolkataAnswer() : townAnswer(city.name);
+  const townServices = profile
+    ? servicesForBriefs(profile.briefs, [], 6)
+    : servicesForBriefs([], [], 6);
 
   const crumbs = [
     { name: 'Home', path: '/' },
@@ -110,7 +122,7 @@ export default async function CityPage({ params }: Props) {
 
   const service = serviceSchema({
     name: `Interior Design Services in ${city.name}`,
-    description: subtitle,
+    description: `Turnkey interior design for homes and offices in ${city.name}: free 3D visualisation, an itemised estimate, our own Tangra workshop and ${DELIVERY_PHRASE}.`,
     path,
     areaServed: [],
   });
@@ -120,6 +132,7 @@ export default async function CityPage({ params }: Props) {
       name: cityTitle(city),
       description: cityMetaDescription(city),
       path,
+      dateModified: LOCATIONS_LAST_REVIEWED,
     }),
     breadcrumbSchema(crumbs),
     // The head office is a real place only on its own city's page.
@@ -132,13 +145,14 @@ export default async function CityPage({ params }: Props) {
         ],
       }),
     { ...service, areaServed: [cityAreaServed(city, state)] },
-    howToSchema({
-      name: `How to get your ${city.name} home designed by Silver Storey`,
-      description:
-        'Our six-step process from free consultation to handover in 45 days.',
-      steps: PROCESS_STEPS,
-      totalTime: 'P45D',
-    }),
+    // The six steps are printed in full only on the Kolkata page; town pages
+    // show a short summary, so they carry no HowTo.
+    isHQ &&
+      howToSchema({
+        name: `How to get your ${city.name} home designed by Silver Storey`,
+        description: `Our six-step process from free consultation to delivery ${DELIVERY_PHRASE}.`,
+        steps: PROCESS_STEPS,
+      }),
     zones.length > 0 &&
       itemListSchema({
         name: `Interior designers in ${city.name} by neighbourhood`,
@@ -158,10 +172,11 @@ export default async function CityPage({ params }: Props) {
       <PageHero
         eyebrow={`Interior designers · ${state.name}${city.district && city.district !== city.name ? ` · ${city.district} district` : ''}`}
         title={cityTitle(city)}
-        subtitle={subtitle}
+        subtitle={answer}
       >
         <Breadcrumbs items={crumbs} />
       </PageHero>
+      <PlaceIntro intro={subtitle}>{isHQ && <StudioFacts />}</PlaceIntro>
 
       {/* Localities: Kolkata links to every neighbourhood page, by zone. */}
       {isHQ && zones.length > 0 ? (
@@ -177,7 +192,12 @@ export default async function CityPage({ params }: Props) {
           <div className="space-y-6">
             {zones.map((g) => (
               <div key={g.zone}>
-                <h3 className="mb-3 text-lg font-bold text-black">{g.zone}</h3>
+                <h3
+                  id={zoneAnchor(g.zone)}
+                  className="mb-3 scroll-mt-24 text-lg font-bold text-black"
+                >
+                  {g.zone}
+                </h3>
                 <PillLinks
                   label={g.zone}
                   items={g.items.map((n) => ({
@@ -190,7 +210,8 @@ export default async function CityPage({ params }: Props) {
           </div>
         </ContentSection>
       ) : (
-        profile && (
+        profile &&
+        profile.localities.length > 0 && (
           <ContentSection
             id="localities"
             title={`Areas of ${city.name} we take up`}
@@ -229,6 +250,42 @@ export default async function CityPage({ params }: Props) {
             }
           >
             <p>{profile.logistics}</p>
+            {!isHQ && (nearby.length > 0 || district) && (
+              <p>
+                {district && (
+                  <>
+                    {city.name} is in{' '}
+                    <Link
+                      href={districtPath(district)}
+                      className="underline underline-offset-2"
+                    >
+                      {district.name} district
+                    </Link>
+                    .{' '}
+                  </>
+                )}
+                {nearby.length > 0 && (
+                  <>
+                    Nearby towns with their own pages:{' '}
+                    {nearby.slice(0, 4).map((n, i, arr) => (
+                      <React.Fragment key={n.slug}>
+                        <Link
+                          href={cityPath(n)}
+                          className="underline underline-offset-2"
+                        >
+                          {n.name}
+                        </Link>
+                        {i < arr.length - 2
+                          ? ', '
+                          : i === arr.length - 2
+                            ? ' and '
+                            : '.'}
+                      </React.Fragment>
+                    ))}
+                  </>
+                )}
+              </p>
+            )}
           </ContentSection>
         </>
       )}
@@ -363,7 +420,7 @@ export default async function CityPage({ params }: Props) {
             <p>{profile.style}</p>
           </ContentSection>
 
-          {profile.landmarks.length > 0 && (
+          {!isHQ && profile.landmarks.length > 0 && (
             <ContentSection
               id="landmarks"
               title={`Landmarks in and around ${city.name}`}
@@ -382,11 +439,7 @@ export default async function CityPage({ params }: Props) {
       )}
 
       <PricingTable
-        title={
-          isHQ
-            ? 'Interior design cost in Kolkata'
-            : `Interior design cost for ${city.name} homes`
-        }
+        title={cityPricingTitle(city)}
         rows={cityPricing()}
         note={cityPricingNote(city)}
         compact={!isHQ}
@@ -407,22 +460,19 @@ export default async function CityPage({ params }: Props) {
         <p className="mb-8 max-w-2xl text-sm text-black/55 sm:text-base">
           {isHQ
             ? 'Each service has a Kolkata page with the briefs, specification and questions that are particular to Kolkata homes and offices.'
-            : 'Headline services, each with its own page; the full list is on the services page.'}
+            : `Chosen from the briefs on this page; each has its own page, and the full list is on the services page.`}
         </p>
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {(isHQ
-            ? SERVICES
-            : SERVICES.filter((svc) =>
-                HEADLINE_SERVICE_SLUGS.includes(svc.slug),
-              )
-          ).map((svc) => (
+          {(isHQ ? SERVICES : townServices).map((svc) => (
             <li key={svc.slug}>
               <Link
                 href={isHQ ? serviceKolkataPath(svc) : servicePath(svc)}
                 className="glass-panel glass-lift flex h-full flex-col rounded-xl px-5 py-4"
               >
                 <span className="text-sm font-semibold text-black">
-                  {isHQ ? `${svc.shortName} in Kolkata` : svc.name}
+                  {isHQ
+                    ? `${svc.shortName} in Kolkata`
+                    : `${svc.shortName} for ${city.name} homes`}
                 </span>
                 {isHQ && (
                   <span className="mt-1 line-clamp-2 text-xs text-black/50">
@@ -451,8 +501,8 @@ export default async function CityPage({ params }: Props) {
       {guides.length > 0 && (
         <LinkGrid
           id="guides"
-          title={`Guides for ${city.name}`}
-          description="Reading from our blog that speaks to this place: costs, materials and how to choose a designer."
+          title={`Before you decide: guides for ${city.name} homes`}
+          description="Reading from our blog on the costs, conditions and approvals that matter for a home like these."
           columns={3}
           items={guides.map((a) => ({
             name: a.title,

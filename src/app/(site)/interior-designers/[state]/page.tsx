@@ -8,6 +8,7 @@ import CTASection from '@/components/seo/CTASection';
 import LinkGrid from '@/components/seo/LinkGrid';
 import PillLinks from '@/components/seo/PillLinks';
 import ContentSection from '@/components/seo/ContentSection';
+import PlaceIntro from '@/components/seo/PlaceIntro';
 import { PageHero, FeatureList } from '@/components/seo/Prose';
 import JsonLd from '@/lib/seo/JsonLd';
 import { buildMetadata } from '@/lib/seo/metadata';
@@ -40,7 +41,12 @@ import {
   stateTitle,
 } from '@/lib/locations/content';
 import { neighbourhoodPath } from '@/lib/locations/neighbourhoods';
-import { neighbourhoodsByZone } from '@/lib/locations/neighbourhoods/content';
+import {
+  hubNeighbourhoods,
+  neighbourhoodsByZone,
+  zoneAnchor,
+} from '@/lib/locations/neighbourhoods/content';
+import { LOCATIONS_LAST_REVIEWED, stateAnswer } from '@/lib/locations/meta';
 import { SERVICES, serviceKolkataPath } from '@/lib/services';
 
 export const revalidate = 3600;
@@ -73,6 +79,8 @@ export default async function StatePage({ params }: Props) {
   const cities = citiesInState(state.slug);
   const kolkata = CITY_BY_SLUG[HQ_CITY_SLUG];
   const zones = neighbourhoodsByZone(HQ_CITY_SLUG);
+  const featured = hubNeighbourhoods();
+  const totalNeighbourhoods = zones.reduce((n, g) => n + g.items.length, 0);
   const faqs = stateFaqs(state);
   const path = statePath(state);
   const crumbs = [
@@ -95,6 +103,7 @@ export default async function StatePage({ params }: Props) {
       description: stateMetaDescription(state),
       path,
       type: 'CollectionPage',
+      dateModified: LOCATIONS_LAST_REVIEWED,
     }),
     breadcrumbSchema(crumbs),
     serviceSchema({
@@ -121,10 +130,11 @@ export default async function StatePage({ params }: Props) {
       <PageHero
         eyebrow={`Kolkata and ${state.name} · Head office and workshop in Tangra`}
         title={stateTitle(state)}
-        subtitle={state.intro}
+        subtitle={stateAnswer(state.name)}
       >
         <Breadcrumbs items={crumbs} />
       </PageHero>
+      <PlaceIntro intro={state.intro} />
 
       {/* Kolkata flagship */}
       <section
@@ -149,20 +159,42 @@ export default async function StatePage({ params }: Props) {
             </Link>
             .
           </p>
-          <div className="space-y-6">
+          <ul className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {zones.map((g) => (
-              <div key={g.zone}>
-                <h3 className="mb-3 text-lg font-bold text-black">{g.zone}</h3>
-                <PillLinks
-                  label={g.zone}
-                  items={g.items.map((n) => ({
-                    name: n.name,
-                    path: neighbourhoodPath(n),
-                  }))}
-                />
-              </div>
+              <li key={g.zone}>
+                <Link
+                  href={`${cityPath(kolkata)}#${zoneAnchor(g.zone)}`}
+                  className="glass-panel glass-lift flex h-full items-center justify-between rounded-xl px-5 py-4 text-sm font-medium text-black"
+                >
+                  <span>{g.zone}</span>
+                  <span className="text-xs text-black/60">
+                    {g.items.length} neighbourhoods
+                  </span>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
+          <h3 className="mb-3 text-lg font-bold text-black">
+            Well-known neighbourhoods
+          </h3>
+          <PillLinks
+            label="Well-known Kolkata neighbourhoods"
+            items={featured.map((n) => ({
+              name: n.name,
+              path: neighbourhoodPath(n),
+            }))}
+          />
+          <p className="mt-6 text-sm text-black/70 sm:text-base">
+            All {totalNeighbourhoods} neighbourhood pages are listed by zone on
+            the{' '}
+            <Link
+              href={cityPath(kolkata)}
+              className="font-medium text-black underline underline-offset-2"
+            >
+              Kolkata page
+            </Link>
+            .
+          </p>
         </div>
       </section>
 

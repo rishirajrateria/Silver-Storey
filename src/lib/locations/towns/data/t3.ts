@@ -34,7 +34,7 @@ export const TOWNS_3: TownData[] = [
           question:
             'Is Budge Budge too far from Kolkata for a full interior project?',
           answer:
-            'No. It is roughly an hour or so by road, and we take up projects across Kolkata and the districts around it. We measure the site, agree a visit schedule with you, build the units in Tangra and bring them by truck. Delivery is 45 days after design sign-off.',
+            'No. It is roughly an hour or so by road, and we take up projects across Kolkata and the districts around it. We measure the site, agree a visit schedule with you, build the units in Tangra and bring them by truck. Delivery is within 45 days of design sign-off.',
         },
         {
           question:
@@ -94,7 +94,7 @@ export const TOWNS_3: TownData[] = [
         {
           question: 'Can the team handle a project this far from Kolkata?',
           answer:
-            'Yes. Distance is mostly a matter of planning. We schedule measurement and installation visits ahead of time, and you still receive the same free consultation, estimate and 3D visualisation as anyone in Kolkata. Delivery is 45 days after design sign-off.',
+            'Yes. Distance is mostly a matter of planning. We schedule measurement and installation visits ahead of time, and you still receive the same free consultation, estimate and 3D visualisation as anyone in Kolkata. Delivery is within 45 days of design sign-off.',
         },
         {
           question:
@@ -208,7 +208,7 @@ export const TOWNS_3: TownData[] = [
           question:
             'How long will delivery take for a house in Joynagar Majilpur?',
           answer:
-            'Delivery is 45 days after design sign-off. Because the team travels from Kolkata, we agree visit dates early. Structural changes, delayed approvals or access issues on site can add time, and we tell you before work begins.',
+            'Delivery is within 45 days of design sign-off. Because the team travels from Kolkata, we agree visit dates early. Structural changes, delayed approvals or access issues on site can add time, and we tell you before work begins.',
         },
         {
           question: 'Can you work within a small budget on an older house?',
@@ -249,7 +249,7 @@ export const TOWNS_3: TownData[] = [
         {
           question: 'Do you travel as far as Kakdwip?',
           answer:
-            'Yes, though we plan carefully. The journey is long, so we schedule the measurement visit and installation dates in advance and group the work. The consultation and measurement are free, and delivery is 45 days from design sign-off.',
+            'Yes, though we plan carefully. The journey is long, so we schedule the measurement visit and installation dates in advance and group the work. The consultation and measurement are free, and delivery is within 45 days of design sign-off.',
         },
         {
           question: 'How does cyclone risk change what you recommend?',
@@ -314,7 +314,7 @@ export const TOWNS_3: TownData[] = [
         {
           question: 'How long does delivery take after I approve the design?',
           answer:
-            'Delivery is 45 days from design sign-off. Our team travels from Kolkata, so we agree visits in advance. Changes to the design after sign-off, or site delays such as unfinished plastering, can extend the timeline, and we tell you before work starts.',
+            'Delivery is within 45 days of design sign-off. Our team travels from Kolkata, so we agree visits in advance. Changes to the design after sign-off, or site delays such as unfinished plastering, can extend the timeline, and we tell you before work starts.',
         },
         {
           question:
@@ -373,7 +373,7 @@ export const TOWNS_3: TownData[] = [
         {
           question: 'How soon can we start, since Bally is close to Kolkata?',
           answer:
-            'Being close to Kolkata helps with site visits, but delivery is still 45 days after design sign-off, because units are custom-made. After the free consultation and site measurement, you receive an itemised estimate and 3D visualisation. We then agree a schedule that suits your household.',
+            'Being close to Kolkata helps with site visits, but delivery is still within 45 days of design sign-off, because units are custom-made. After the free consultation and site measurement, you receive an itemised estimate and 3D visualisation. We then agree a schedule that suits your household.',
         },
       ],
     },
@@ -425,7 +425,7 @@ export const TOWNS_3: TownData[] = [
         {
           question: 'How far in advance should we book a visit from Kolkata?',
           answer:
-            "Dates depend on the team's schedule, so tell us your preferred window at the consultation. The consultation and measurement are free, and delivery takes 45 days after you approve the design. We then fix visit and installation dates around your household.",
+            "Dates depend on the team's schedule, so tell us your preferred window at the consultation. The consultation and measurement are free, and delivery is within 45 days of design sign-off. We then fix visit and installation dates around your household.",
         },
       ],
     },
@@ -482,7 +482,7 @@ export const TOWNS_3: TownData[] = [
           question:
             'Is a Serampore flat suitable for a full modular kitchen and wardrobes?',
           answer:
-            'Yes. We measure the flat, plan the layout to fit the real room sizes and prepare an itemised estimate and 3D visualisation. Delivery is 45 days after design sign-off. Apartment owners should confirm any society rules on working hours and materials access.',
+            'Yes. We measure the flat, plan the layout to fit the real room sizes and prepare an itemised estimate and 3D visualisation. Delivery is within 45 days of design sign-off. Apartment owners should confirm any society rules on working hours and materials access.',
         },
       ],
     },

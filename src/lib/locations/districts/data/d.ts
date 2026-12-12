@@ -155,7 +155,7 @@ export const DISTRICTS_D: DistrictData[] = [
         question:
           'Do you take on interiors in Dooars towns like Mal Bazar or Dhupguri?',
         answer:
-          'Yes, towns across Jalpaiguri district are within our area. The distance from Kolkata is large, so measurement dates and delivery are agreed in advance, and the 45 days run from design sign-off. Send us the town and what kind of building it is, and we will say how we would handle it.',
+          'Yes, towns across Jalpaiguri district are within our area. The distance from Kolkata is large, so measurement dates and delivery are agreed in advance, and delivery is within 45 days of design sign-off. Send us the town and what kind of building it is, and we will say how we would handle it.',
       },
       {
         question: 'Is termite damage a concern for new modular wardrobes here?',
@@ -208,7 +208,7 @@ export const DISTRICTS_D: DistrictData[] = [
       {
         question: 'How soon can a visit happen if we are in Memari or Guskara?',
         answer:
-          'Memari lies on the main Howrah-Bardhaman corridor and Guskara on the Bardhaman-Katwa line, so both are straightforward to reach. After the free consultation we fix a measurement date together. The 45 days of delivery start once you sign off the design, and we tell you early if anything shifts.',
+          'Memari lies on the main Howrah-Bardhaman corridor and Guskara on the Bardhaman-Katwa line, so both are straightforward to reach. After the free consultation we fix a measurement date together. Delivery is within 45 days of design sign-off, and we tell you early if anything shifts.',
       },
       {
         question:
@@ -269,9 +269,9 @@ export const DISTRICTS_D: DistrictData[] = [
       },
       {
         question:
-          'Is Paschim Bardhaman too far from Kolkata for the 45-day delivery?',
+          'Is Paschim Bardhaman too far from Kolkata for delivery within 45 days of design sign-off?',
         answer:
-          'The 45 days run from design sign-off. Distance is handled by planning visits ahead and sending units by road from Tangra. If a site problem such as wall repairs could affect the schedule, we raise it with you before installation begins.',
+          'Delivery is within 45 days of design sign-off. Distance is handled by planning visits ahead and sending units by road from Tangra. If a site problem such as wall repairs could affect the schedule, we raise it with you before installation begins.',
       },
     ],
     geo: { lat: 23.685, lng: 86.974 },

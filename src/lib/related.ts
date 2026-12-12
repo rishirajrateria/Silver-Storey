@@ -143,3 +143,223 @@ export function citiesForArticle(a: Article, limit = 4): CityData[] {
     .sort((x, y) => x.tier - y.tier || x.name.localeCompare(y.name))
     .slice(0, limit);
 }
+
+/* ────────────────────────────────────────────────────────────────────────── */
+/* Location pages: guides and services chosen by what the page itself says     */
+/* ────────────────────────────────────────────────────────────────────────── */
+
+type GuideRule = { slug: string; pattern: RegExp; weight: number };
+
+/** Guides that exist in the blog, with the page content that makes each relevant. */
+const GUIDE_RULES: GuideRule[] = [
+  {
+    slug: 'old-south-kolkata-flat-renovation-cost',
+    pattern:
+      /\b(older|old|ageing|1950s|1960s|1970s|1980s|cooperative|rewiring|seepage|redevelop\w*)\b/g,
+    weight: 2,
+  },
+  {
+    slug: 'heritage-old-kolkata-house-interiors-keep-and-modernise',
+    pattern:
+      /\b(heritage|mansion|ancestral|century|lime plaster|red oxide|high ceilings?|courtyard|colonial)\b/g,
+    weight: 3,
+  },
+  {
+    slug: 'new-town-rajarhat-interior-cost',
+    pattern:
+      /\b(new town|rajarhat|action area|gated|township|bare shell|builder|handover|high-rise)\b/g,
+    weight: 3,
+  },
+  {
+    slug: 'new-flat-handover-to-move-in-checklist',
+    pattern:
+      /\b(handover|handed over|bare shell|possession|snagging|new flat)\b/g,
+    weight: 3,
+  },
+  {
+    slug: 'damp-seepage-fixes-before-interiors-kolkata-flat',
+    pattern:
+      /\b(damp|seepage|monsoon|waterlogg\w*|flood\w*|canal|wetland|moisture|leak\w*|humid\w*)\b/g,
+    weight: 2,
+  },
+  {
+    slug: 'housing-society-permission-for-interior-work',
+    pattern:
+      /\b(society|association|permission|noc|working hours|lift|gated|rule sheet)\b/g,
+    weight: 1,
+  },
+  {
+    slug: 'office-interior-cost-kolkata-per-sq-ft',
+    pattern: /\b(offices?|clinics?|commercial|professional|sector v)\b/g,
+    weight: 1,
+  },
+  {
+    slug: 'thakur-ghar-pooja-room-design-bengali-homes',
+    pattern: /\b(pooja|puja|thakur|mandir|shrine)\b/g,
+    weight: 2,
+  },
+  {
+    slug: 'modular-kitchen-cost-in-kolkata',
+    pattern: /\bkitchens?\b/g,
+    weight: 1,
+  },
+  {
+    slug: 'interior-design-for-humid-coastal-cities',
+    pattern: /\b(coastal|salinity|salt air|sea|humid\w*|rain\w*)\b/g,
+    weight: 2,
+  },
+];
+
+/** Always-available fallbacks, in the order they are used. */
+const GUIDE_FALLBACKS = [
+  'interior-design-cost-in-kolkata',
+  'how-to-read-an-interior-design-quote',
+  'interior-designers-in-kolkata-guide',
+];
+
+/**
+ * Guides a place page should link to, chosen from what the page says about
+ * its own homes, conditions and briefs. Only blog posts that exist are
+ * returned, and a page that says nothing matching gets the cost and quote
+ * guides rather than an unrelated one.
+ */
+export function guidesForPlaceText(
+  text: string,
+  options: { zoneHint?: string; limit?: number } = {},
+): Article[] {
+  const { zoneHint = '', limit = 3 } = options;
+  const lower = norm(text);
+  const scored = GUIDE_RULES.map((r) => {
+    const hits = lower.match(r.pattern)?.length ?? 0;
+    let score = Math.min(hits, 4) * r.weight;
+    if (
+      r.slug === 'heritage-old-kolkata-house-interiors-keep-and-modernise' &&
+      zoneHint === 'North Kolkata'
+    )
+      score += 3;
+    if (
+      r.slug === 'new-town-rajarhat-interior-cost' &&
+      zoneHint === 'Salt Lake and New Town'
+    )
+      score += 3;
+    return { slug: r.slug, score };
+  })
+    .filter((x) => x.score >= 2)
+    .sort((a, b) => b.score - a.score);
+  const order = [...scored.map((x) => x.slug), ...GUIDE_FALLBACKS];
+  const out: Article[] = [];
+  for (const slug of order) {
+    const a = ARTICLES.find((x) => x.slug === slug);
+    if (a && !out.includes(a)) out.push(a);
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+
+/** Guides for a Kolkata neighbourhood page. */
+export function guidesForNeighbourhood(
+  n: NeighbourhoodData,
+  limit = 3,
+): Article[] {
+  const text = [
+    n.summary,
+    n.housingStock,
+    n.access,
+    n.style,
+    ...n.briefs,
+    ...n.homes.map((h) => `${h.type} ${h.note}`),
+  ].join(' ');
+  return guidesForPlaceText(text, { zoneHint: n.zone, limit });
+}
+
+/** Guides for a town page: its own matches first, then those its conditions call for. */
+export function guidesForTown(city: CityData, limit = 3): Article[] {
+  const p = city.profile;
+  const named = articlesForCity(city, limit);
+  const text = p
+    ? [p.housing, p.conditions, ...p.briefs].join(' ')
+    : `${city.housingNote} ${city.styleNote}`;
+  const out = [...named];
+  for (const a of guidesForPlaceText(text, { limit: limit + named.length }))
+    if (!out.some((x) => x.slug === a.slug)) out.push(a);
+  return out.slice(0, limit);
+}
+
+/** What each service page answers, as words a brief might use. */
+const SERVICE_BRIEF_TERMS: Record<string, RegExp> = {
+  'modular-kitchen': /\bkitchens?\b|\bchimney\b|\bcountertop/g,
+  'wardrobe-design': /\bwardrobes?\b|\bstorage\b|\bcupboards?\b/g,
+  'bathroom-interiors': /\bbath(room)?s?\b|\btoilets?\b|\bwashrooms?\b/g,
+  'false-ceiling-design': /\bfalse ceilings?\b|\bcove\b|\bceiling\b/g,
+  'pooja-room-design': /\bpooja\b|\bpuja\b|\bthakur\b|\bmandir\b/g,
+  'renovation-remodeling':
+    /\brenovat\w*|\bremodel\w*|\bold(er)?\b|\brewir\w*|\bseepage\b|\bredevelop\w*|\brefresh\b|\brefurbish\w*/g,
+  'commercial-office-interiors':
+    /\boffices?\b|\bclinics?\b|\bconsult\w*|\bprofessional\b/g,
+  'home-office-interiors':
+    /\bhome office\b|\bstudy\b|\bwork(ing)? (from home|remotely)\b/g,
+  'living-room-interiors': /\bliving\b|\bdrawing room\b|\bhall\b|\btv unit\b/g,
+  'bedroom-interiors': /\bbedrooms?\b/g,
+  'kids-room-interiors': /\bkids?\b|\bchild\w*|\bnursery\b/g,
+  'dining-room-interiors': /\bdining\b|\bcrockery\b/g,
+  '1bhk-interior-design': /\b1 ?bhk\b|\bcompact\b|\bstudio flat\b/g,
+  '2bhk-interior-design': /\b2 ?bhk\b/g,
+  '3bhk-interior-design': /\b3 ?bhk\b/g,
+  '4bhk-interior-design': /\b4 ?bhk\b|\bduplex\b|\bpenthouse\b/g,
+  'villa-interior-design': /\bvillas?\b|\bbungalows?\b|\bindependent house\b/g,
+  'full-home-interiors':
+    /\bbare shell\b|\bturnkey\b|\bfull[- ]home\b|\bcomplete\b|\bhandover\b|\bnew flat\b/g,
+  'retail-store-interiors': /\bshops?\b|\bshowrooms?\b|\bboutiques?\b/g,
+  'restaurant-cafe-interiors': /\bcafes?\b|\brestaurants?\b/g,
+};
+
+/** Defaults used only to fill a short list. */
+const SERVICE_FILL = [
+  'full-home-interiors',
+  'modular-kitchen',
+  'wardrobe-design',
+  'renovation-remodeling',
+  'bedroom-interiors',
+  'living-room-interiors',
+];
+
+/**
+ * Services chosen by a page's own briefs (and, more lightly, its home types),
+ * not the same eight for everyone. Returns at least `min` services so a page
+ * with few briefs still has somewhere to send the reader.
+ */
+export function servicesForBriefs(
+  briefs: string[],
+  homes: string[] = [],
+  limit = 6,
+  min = 4,
+): ServiceData[] {
+  const scored = SERVICES.map((s) => {
+    const re = SERVICE_BRIEF_TERMS[s.slug];
+    if (!re) return { s, score: 0 };
+    const inBriefs = norm(briefs.join(' ')).match(re)?.length ?? 0;
+    const inHomes = norm(homes.join(' ')).match(re)?.length ?? 0;
+    return { s, score: inBriefs * 3 + inHomes };
+  })
+    .filter((x) => x.score > 0)
+    .sort((x, y) => y.score - x.score || x.s.name.localeCompare(y.s.name))
+    .map((x) => x.s);
+  const out = scored.slice(0, limit);
+  for (const slug of SERVICE_FILL) {
+    if (out.length >= Math.max(min, Math.min(limit, 4))) break;
+    const s = SERVICES.find((x) => x.slug === slug);
+    if (s && !out.includes(s)) out.push(s);
+  }
+  return out.slice(0, limit);
+}
+
+export function servicesForNeighbourhood(
+  n: NeighbourhoodData,
+  limit = 6,
+): ServiceData[] {
+  return servicesForBriefs(
+    n.briefs,
+    n.homes.map((h) => `${h.type} ${h.note}`),
+    limit,
+  );
+}

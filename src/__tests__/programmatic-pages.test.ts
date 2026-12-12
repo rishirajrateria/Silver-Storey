@@ -64,11 +64,13 @@ describe('meta copy', () => {
     expect(seen.size).toBe(CITIES.length);
   });
 
-  it('city descriptions are the place’s own summary, not a template', () => {
+  it('city descriptions are composed: keyword, place, 120–155 characters', () => {
     for (const c of CITIES.filter((x) => x.profile)) {
       const d = cityMetaDescription(c);
-      expect(d, c.slug).toBe(c.profile!.summary);
-      expect(fitDescription(d).length, c.slug).toBeLessThanOrEqual(155);
+      expect(d, c.slug).toContain(c.name);
+      expect(d, c.slug).toMatch(/interior designers/i);
+      expect(d.length, c.slug).toBeGreaterThanOrEqual(120);
+      expect(fitDescription(d), c.slug).toBe(d);
       expect(d, c.slug).not.toMatch(/Kitchens from/);
     }
   });

@@ -13,7 +13,7 @@ export default function PricingTable({
   title: string;
   rows: PriceRow[];
   note?: string;
-  /** Three headline rows and a link to the full pricing page, for pages that must not repeat the whole table. */
+  /** Three headline rows with one "starting from" column, for pages that must not repeat the whole table. */
   compact?: boolean;
 }) {
   const shown = compact ? rows.slice(0, 3) : rows;
@@ -40,13 +40,7 @@ export default function PricingTable({
                 Scope
               </th>
               <th scope="col" className="px-5 py-3 font-semibold">
-                Starting from
-              </th>
-              <th
-                scope="col"
-                className="hidden px-5 py-3 font-semibold sm:table-cell"
-              >
-                Typical range
+                {compact ? 'Starting from (Kolkata baseline)' : 'Typical range'}
               </th>
             </tr>
           </thead>
@@ -62,26 +56,27 @@ export default function PricingTable({
                   </Link>
                 </td>
                 <td className="px-5 py-3 font-semibold text-[#6b1a1a]">
-                  {formatINR(r.from)}
-                </td>
-                <td className="hidden px-5 py-3 text-black/60 sm:table-cell">
-                  {formatINR(r.from)} – {formatINR(r.to)}
+                  {compact
+                    ? formatINR(r.from)
+                    : `${formatINR(r.from)} – ${formatINR(r.to)}`}
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      {compact && (
-        <p className="mt-4 text-sm text-black/60">
-          <Link
-            href="/pricing-structure"
-            className="underline underline-offset-2"
-          >
-            All starting prices and payment terms
-          </Link>
-        </p>
-      )}
+      <p className="mt-4 text-sm text-black/60">
+        <Link
+          href="/pricing-structure"
+          className="underline underline-offset-2"
+        >
+          All starting prices and payment terms
+        </Link>
+        {' · '}
+        <Link href="/estimate" className="underline underline-offset-2">
+          Cost calculator
+        </Link>
+      </p>
     </section>
   );
 }

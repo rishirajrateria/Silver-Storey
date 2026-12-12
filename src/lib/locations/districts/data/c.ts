@@ -44,7 +44,7 @@ export const DISTRICTS_C: DistrictData[] = [
       {
         question: 'How long does a project in Bankura take?',
         answer:
-          'Our standard timeline is 45 days of delivery after you sign off the design. Travel from Kolkata is planned into that schedule. Civil work such as plastering or flooring done by other contractors can affect the start date, so we confirm readiness of the site before delivery.',
+          'Our standard timeline is delivery within 45 days of design sign-off. Travel from Kolkata is planned into that schedule. Civil work such as plastering or flooring done by other contractors can affect the start date, so we confirm readiness of the site before delivery.',
       },
     ],
     geo: { lat: 23.232, lng: 87.075 },

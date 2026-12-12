@@ -10,7 +10,7 @@ export const WB_CORE_PROFILES_A: Record<string, PlaceProfile> = {
     conditions:
       'Monsoon rain regularly floods low roads, and ground-floor flats and old basements can stay damp for weeks, so we avoid raw timber and plain MDF near floors and specify waterproofing and moisture-resistant boards. Humidity is high most of the year. Old buildings often have uneven walls and aging wiring, and many societies restrict hours for noisy work or demand deposits and permission letters before any civil change.',
     logistics:
-      'Our head office and in-house workshop are in Tangra, so for a Kolkata home the design, workshop and installation work are run from one base. Delivery is 45 days after design sign-off. Narrow lanes, lift sizes and society parking rules decide how we schedule deliveries, and the 10-year warranty covers modular components and workmanship.',
+      'Our head office and in-house workshop are in Tangra, so for a Kolkata home the design, workshop and installation work are run from one base. Delivery is within 45 days of design sign-off. Narrow lanes, lift sizes and society parking rules decide how we schedule deliveries, and the 10-year warranty covers modular components and workmanship.',
     briefs: [
       'Renovating an inherited flat in the older north or central lanes while keeping tall windows, original floors or a carved door worth saving.',
       'Fitting a full modular kitchen and wardrobes into a compact two-bedroom apartment in a cooperative building from the 1970s or 1980s.',
@@ -58,7 +58,7 @@ export const WB_CORE_PROFILES_A: Record<string, PlaceProfile> = {
         question:
           'How long does a full home take after the design is approved?',
         answer:
-          'Delivery is 45 days after design sign-off for the scope we have agreed. Before that comes a free consultation, site measurement, an itemised estimate and a 3D visualisation, so you can see what is being built. Society restrictions on work hours can affect the installation schedule.',
+          'Delivery is within 45 days of design sign-off for the scope we have agreed. Before that comes a free consultation, site measurement, an itemised estimate and a 3D visualisation, so you can see what is being built. Society restrictions on work hours can affect the installation schedule.',
       },
     ],
   },
@@ -162,7 +162,7 @@ export const WB_CORE_PROFILES_A: Record<string, PlaceProfile> = {
       {
         question: 'Does the train-line traffic affect your schedule?',
         answer:
-          'The main variable is road time on BT Road and Jessore Road, so we book measurement and installation visits outside the morning and evening peaks. Design discussions can happen at our Tangra office or over video. Delivery is 45 days after design sign-off for the agreed scope.',
+          'The main variable is road time on BT Road and Jessore Road, so we book measurement and installation visits outside the morning and evening peaks. Design discussions can happen at our Tangra office or over video. Delivery is within 45 days of design sign-off for the agreed scope.',
       },
     ],
   },
@@ -174,7 +174,7 @@ export const WB_CORE_PROFILES_A: Record<string, PlaceProfile> = {
     conditions:
       'Salt in the air near the estuary corrodes metal, loosens paint and swells thin boards, so stainless steel, powder-coated hardware and sealed edges matter. Cyclone season brings heavy rain and strong wind, and the land is low and flat. Humidity stays high for much of the year, so wardrobes should be built with ventilation gaps.',
     logistics:
-      'Haldia is roughly 120 km from Kolkata by road, a drive of a few hours. We therefore combine visits where we can and plan deliveries from our Tangra workshop in as few trips as the scope allows. Our 45-day delivery after sign-off and 10-year warranty apply to the agreed scope.',
+      'Haldia is roughly 120 km from Kolkata by road, a drive of a few hours. We therefore combine visits where we can and plan deliveries from our Tangra workshop in as few trips as the scope allows. Delivery within 45 days of design sign-off and the 10-year warranty apply to the agreed scope.',
     briefs: [
       'Fitting out a transferred engineer’s flat quickly with practical storage, a modular kitchen and a bedroom that is easy to maintain.',
       'Corrosion-aware kitchens with stainless hardware and sealed edges for a home close to the estuary.',
@@ -205,7 +205,7 @@ export const WB_CORE_PROFILES_A: Record<string, PlaceProfile> = {
       {
         question: 'Will you travel for a smaller job?',
         answer:
-          'Haldia is a long day trip from Kolkata, so we try to combine measurement and a design review into one visit and confirm access and lift or stair details beforehand. Delivery is 45 days after design sign-off for the agreed scope.',
+          'Haldia is a long day trip from Kolkata, so we try to combine measurement and a design review into one visit and confirm access and lift or stair details beforehand. Delivery is within 45 days of design sign-off for the agreed scope.',
       },
       {
         question: 'Can I get a quick fit-out for a short posting?',
@@ -222,7 +222,7 @@ export const WB_CORE_PROFILES_A: Record<string, PlaceProfile> = {
     conditions:
       'Summers are hot and dry and the monsoon is heavy, so older ground-floor walls can show damp at the base after the rains. Colony quarters often have high ceilings and large windows that help ventilation, but their flooring and wiring may be dated. Dust from the dry months settles on open shelving.',
     logistics:
-      'Kharagpur lies roughly 115 to 120 km from Kolkata, reached by rail and by road, and the Kharagpur-Kolkata route is the one our team and deliveries take. Visits are planned in advance, modular units are built in our Tangra workshop, and we plan deliveries in as few trips as the scope allows. Delivery is 45 days after design sign-off.',
+      'Kharagpur lies roughly 115 to 120 km from Kolkata, reached by rail and by road, and the Kharagpur-Kolkata route is the one our team and deliveries take. Visits are planned in advance, modular units are built in our Tangra workshop, and we plan deliveries in as few trips as the scope allows. Delivery is within 45 days of design sign-off.',
     briefs: [
       'A faculty or staff residence where a spare room becomes a study with shelving for books and a proper desk.',
       'Updating a railway-era quarter with a modular kitchen and fresh storage, within the limits of what the landlord permits.',
@@ -254,7 +254,7 @@ export const WB_CORE_PROFILES_A: Record<string, PlaceProfile> = {
       {
         question: 'Can the design be reviewed without many trips?',
         answer:
-          'Yes. Measurement is done on site, and reviews of the 3D visualisation can be done over video, so trips are kept for measurement, delivery and installation. Delivery is 45 days after design sign-off for the agreed scope.',
+          'Yes. Measurement is done on site, and reviews of the 3D visualisation can be done over video, so trips are kept for measurement, delivery and installation. Delivery is within 45 days of design sign-off for the agreed scope.',
       },
       {
         question: 'How do you handle damp in older houses?',
