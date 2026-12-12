@@ -7,8 +7,10 @@ import {
   CATEGORY_BY_SLUG,
   categoryPath,
   getBlogItemsByCategory,
+  getArticle,
   articlePath,
 } from '@/lib/blog';
+import { categoryMetaTitle } from '@/lib/blog/categories';
 import JsonLd from '@/lib/seo/JsonLd';
 import { buildMetadata } from '@/lib/seo/metadata';
 import {
@@ -32,8 +34,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = CATEGORY_BY_SLUG[category];
   if (!c) return {};
   return buildMetadata({
-    title: `${c.name} | Silver Storey Blog`,
-    description: c.description,
+    title: categoryMetaTitle(c),
+    description: c.metaDescription,
     path: categoryPath(c.slug),
   });
 }
@@ -53,8 +55,8 @@ export default async function CategoryPage({ params }: Props) {
   ];
   const jsonLd = graph(
     webPageSchema({
-      name: c.name,
-      description: c.description,
+      name: c.headline,
+      description: c.metaDescription,
       path: categoryPath(c.slug),
       type: 'CollectionPage',
     }),
@@ -71,8 +73,22 @@ export default async function CategoryPage({ params }: Props) {
         posts={posts}
         crumbs={crumbs}
         projectPages={projectPages}
-        title={c.name}
+        title={c.headline}
         subtitle={c.description}
+        intro={c.intro}
+        featured={c.featured.flatMap((slug) => {
+          const a = getArticle(slug);
+          return a
+            ? [
+                {
+                  title: a.title,
+                  description: a.description,
+                  href: articlePath(a.slug),
+                },
+              ]
+            : [];
+        })}
+        featuredHeading="Read these first"
         categories={[
           { name: 'All articles', slug: 'all', href: '/blog' },
           ...BLOG_CATEGORIES.map((x) => ({

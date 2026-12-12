@@ -22,56 +22,71 @@ export default function ArticleCrossLinks({
   services,
   cities,
   neighbourhoods = [],
+  neighbourhoodsMentioned = true,
 }: {
   services: ServiceData[];
   cities: CityData[];
   neighbourhoods?: NeighbourhoodData[];
+  /** False when some neighbourhoods are there by topic, not named in the text. */
+  neighbourhoodsMentioned?: boolean;
 }) {
   if (!services.length && !cities.length && !neighbourhoods.length) return null;
   return (
     <>
-      <LinkGrid
-        id="related-services"
-        title="Related services"
-        description="What the studio designs and delivers for the rooms and homes this guide covers, with starting prices."
-        columns={columnsFor(services.length)}
-        items={services.map((s) => ({
-          name: s.name,
-          path: servicePath(s),
-          meta: s.startingPriceINR
-            ? `from ${formatINR(s.startingPriceINR)}`
-            : undefined,
-        }))}
-      />
-      <LinkGrid
-        id="related-kolkata-services"
-        title="The same services in Kolkata"
-        description="Each service has a Kolkata page covering the briefs, specification and questions particular to Kolkata homes."
-        columns={columnsFor(services.length)}
-        items={services.map((s) => ({
-          name: `${s.shortName} in Kolkata`,
-          path: serviceKolkataPath(s),
-        }))}
-      />
-      <LinkGrid
-        id="related-cities"
-        title="Interior designers in the places this guide mentions"
-        columns={columnsFor(cities.length)}
-        items={cities.map((c) => ({
-          name: `Interior Designers in ${c.name}`,
-          path: cityPath(c),
-        }))}
-      />
-      <LinkGrid
-        id="related-neighbourhoods"
-        title="Kolkata neighbourhood guides"
-        description="Housing types, access notes and local questions for individual Kolkata neighbourhoods."
-        columns={columnsFor(neighbourhoods.length)}
-        items={neighbourhoods.map((n) => ({
-          name: `Interior Designers in ${n.name}`,
-          path: neighbourhoodPath(n),
-        }))}
-      />
+      {services.length > 0 && (
+        <LinkGrid
+          id="related-services"
+          title="Related services"
+          description="What the studio designs and delivers for the rooms and homes this guide covers, with starting prices."
+          columns={columnsFor(services.length)}
+          items={services.map((s) => ({
+            name: s.name,
+            path: servicePath(s),
+            meta: s.startingPriceINR
+              ? `from ${formatINR(s.startingPriceINR)}`
+              : undefined,
+          }))}
+        />
+      )}
+      {services.length > 0 && (
+        <LinkGrid
+          id="related-kolkata-services"
+          title="The same services in Kolkata"
+          description="Each service has a Kolkata page covering the briefs, specification and questions particular to Kolkata homes."
+          columns={columnsFor(services.length)}
+          items={services.map((s) => ({
+            name: `${s.shortName} in Kolkata`,
+            path: serviceKolkataPath(s),
+          }))}
+        />
+      )}
+      {cities.length > 0 && (
+        <LinkGrid
+          id="related-cities"
+          title="Cities and towns this guide mentions"
+          columns={columnsFor(cities.length)}
+          items={cities.map((c) => ({
+            name: `Interior Designers in ${c.name}`,
+            path: cityPath(c),
+          }))}
+        />
+      )}
+      {neighbourhoods.length > 0 && (
+        <LinkGrid
+          id="related-neighbourhoods"
+          title={
+            neighbourhoodsMentioned
+              ? 'Neighbourhoods this guide mentions'
+              : 'Kolkata neighbourhood guides'
+          }
+          description="Housing types, access notes and local questions for individual Kolkata neighbourhoods."
+          columns={columnsFor(neighbourhoods.length)}
+          items={neighbourhoods.map((n) => ({
+            name: `Interior Designers in ${n.name}`,
+            path: neighbourhoodPath(n),
+          }))}
+        />
+      )}
     </>
   );
 }

@@ -1,4 +1,5 @@
 import type { Article } from '../types';
+import { MARKET_PRICE_NOTE } from '../notes';
 
 const AUTHOR = 'Silver Storey';
 
@@ -7,8 +8,9 @@ export const COST_GUIDE_ARTICLES: Article[] = [
     slug: 'interior-design-cost-in-india',
     title:
       'Interior Design Cost in Kolkata & West Bengal (2026): Room-by-Room Price Guide',
+    metaTitle: 'Interior Design Cost in Kolkata and West Bengal (2026)',
     description:
-      'What interior design really costs in Kolkata and across West Bengal in 2026 — modular kitchens, wardrobes, living rooms, 1/2/3/4 BHK packages and villas — with the factors that move the price and how to read a quote.',
+      'Interior design cost in Kolkata and West Bengal in 2026, room by room, with what moves the price. Itemised quote, free 3D design.',
     category: 'cost-guides',
     tags: [
       'interior design cost',
@@ -18,11 +20,12 @@ export const COST_GUIDE_ARTICLES: Article[] = [
       'modular kitchen cost',
     ],
     publishedAt: '2026-01-12',
-    updatedAt: '2026-08-20',
+    updatedAt: '2026-12-12',
+    priceNote: MARKET_PRICE_NOTE,
     author: AUTHOR,
     keyTakeaways: [
       'A complete 2BHK interior in Kolkata typically costs ₹5.5–12 lakh; a 3BHK ₹8–18 lakh; a 4BHK or duplex ₹14–35 lakh.',
-      'Modular kitchens start around ₹1.4 lakh and wardrobes around ₹65,000 — these two items usually make up 40–50% of a home’s budget.',
+      'Modular kitchens start around ₹1.4 lakh and wardrobes around ₹65,000, and they are two of the largest line items in a full-home quote.',
       'Finish grade (laminate → acrylic → PU → veneer) is the biggest lever on price after carpet area.',
       'A good quote is itemised per unit with material specifications; a lump-sum “per sq ft” number hides more than it reveals.',
     ],
@@ -143,17 +146,19 @@ export const COST_GUIDE_ARTICLES: Article[] = [
       },
     ],
     related: [
+      'interior-design-cost-in-kolkata',
       'modular-kitchen-cost-guide',
+      'interior-design-cost-per-sq-ft-kolkata',
       '2bhk-interior-design-cost',
       '3bhk-interior-design-cost',
-      'how-to-read-an-interior-design-quote',
     ],
   },
   {
     slug: 'modular-kitchen-cost-guide',
     title: 'Modular Kitchen Cost in Kolkata: Complete 2026 Price Breakdown',
+    metaTitle: 'Modular Kitchen Price in Kolkata: 2026 Breakdown',
     description:
-      'Modular kitchen prices explained — by layout (L, U, parallel, island), by material (plywood, HDHMR, MDF), by finish (laminate, acrylic, PU) and by accessories — with real starting prices.',
+      'Modular kitchen price in Kolkata by layout, material and finish, with real starting prices from ₹1.4 lakh. Itemised quote, 10-year warranty.',
     category: 'modular-kitchen',
     tags: [
       'modular kitchen cost',
@@ -162,7 +167,8 @@ export const COST_GUIDE_ARTICLES: Article[] = [
       'kitchen renovation cost',
     ],
     publishedAt: '2026-02-03',
-    updatedAt: '2026-08-05',
+    updatedAt: '2026-12-12',
+    priceNote: MARKET_PRICE_NOTE,
     author: AUTHOR,
     keyTakeaways: [
       'A compact straight or L-shaped modular kitchen in laminate starts around ₹1.4 lakh; a large U-shaped or island kitchen in PU or veneer can exceed ₹6 lakh.',
@@ -273,6 +279,8 @@ export const COST_GUIDE_ARTICLES: Article[] = [
     ],
     related: [
       'modular-kitchen-layouts-guide',
+      'modular-kitchen-cost-in-kolkata',
+      'interior-warranty-kolkata-what-it-covers',
       'plywood-vs-hdhmr-vs-mdf',
       'interior-design-cost-in-india',
     ],
@@ -281,8 +289,9 @@ export const COST_GUIDE_ARTICLES: Article[] = [
     slug: '2bhk-interior-design-cost',
     title:
       '2BHK Interior Design Cost: What ₹5.5 Lakh vs ₹12 Lakh Actually Gets You',
+    metaTitle: '2BHK Interior Cost in Kolkata: ₹5.5–12 Lakh Explained',
     description:
-      'A line-by-line look at 2BHK interior budgets — what a ₹5.5 lakh, ₹8 lakh and ₹12 lakh package includes, where the money goes and how to prioritise.',
+      '2BHK interior design cost in Kolkata: what a ₹5.5 lakh, ₹8 lakh and ₹12 lakh package includes. Delivery within 45 days of design sign-off.',
     category: 'cost-guides',
     tags: [
       '2BHK interior cost',
@@ -382,6 +391,8 @@ export const COST_GUIDE_ARTICLES: Article[] = [
     ],
     related: [
       '3bhk-interior-design-cost',
+      '1bhk-interior-design-cost-kolkata',
+      'how-long-do-home-interiors-take-2bhk-3bhk',
       'interior-design-cost-in-india',
       'modular-kitchen-cost-guide',
     ],
@@ -389,8 +400,9 @@ export const COST_GUIDE_ARTICLES: Article[] = [
   {
     slug: '3bhk-interior-design-cost',
     title: '3BHK Interior Design Cost in Kolkata: Detailed Budget Guide (2026)',
+    metaTitle: '3BHK Interior Design Cost in Kolkata (2026 Guide)',
     description:
-      'How much a 3BHK interior costs in 2026 — ₹8 to ₹18 lakh explained room by room, with what changes a 3BHK quote in Kolkata flats.',
+      '3BHK interior design cost in Kolkata: ₹8 to ₹18 lakh explained room by room, with what moves a quote. Delivery within 45 days of design sign-off.',
     category: 'cost-guides',
     tags: [
       '3BHK interior cost',
@@ -399,6 +411,7 @@ export const COST_GUIDE_ARTICLES: Article[] = [
       '3BHK package price',
     ],
     publishedAt: '2026-04-02',
+    updatedAt: '2026-12-11',
     author: AUTHOR,
     keyTakeaways: [
       'A complete 3BHK interior costs ₹8–18 lakh depending on carpet area and finish grade.',
@@ -497,6 +510,8 @@ export const COST_GUIDE_ARTICLES: Article[] = [
     ],
     related: [
       '2bhk-interior-design-cost',
+      'new-town-rajarhat-interior-cost',
+      'interior-design-cost-per-sq-ft-kolkata',
       'interior-design-cost-in-india',
       'how-to-read-an-interior-design-quote',
     ],

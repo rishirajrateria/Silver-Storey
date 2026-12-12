@@ -6,6 +6,7 @@ import { PLANNING_CITY_ARTICLES } from './articles/planning-city';
 import { KOLKATA_COST_ARTICLES } from './articles/kolkata-cost';
 import { KOLKATA_LIVING_ARTICLES } from './articles/kolkata-living';
 import { PROCESS_PLANNING_ARTICLES } from './articles/process-planning';
+import { KOLKATA_MORE_ARTICLES } from './articles/kolkata-more';
 import { getBlogPosts, type BlogPostSummary } from '@/lib/db/content';
 import { CATEGORY_BY_SLUG } from './categories';
 
@@ -19,6 +20,7 @@ export const ARTICLES: Article[] = [
   ...KOLKATA_COST_ARTICLES,
   ...KOLKATA_LIVING_ARTICLES,
   ...PROCESS_PLANNING_ARTICLES,
+  ...KOLKATA_MORE_ARTICLES,
 ].sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1));
 
 export const ARTICLE_BY_SLUG: Record<string, Article> = Object.fromEntries(
@@ -54,6 +56,19 @@ export function articleWordCount(a: Article): number {
 
 export function articleReadMinutes(a: Article) {
   return Math.max(1, Math.round(articleWordCount(a) / 200));
+}
+
+const BRAND = ' | Silver Storey';
+const MAX_META_TITLE = 62;
+
+/**
+ * Search title: the article's own short title (or its H1), with the brand
+ * suffix only when the whole thing fits. The suffix goes before any words do,
+ * so the topic and the place always survive.
+ */
+export function articleMetaTitle(a: Pick<Article, 'title' | 'metaTitle'>) {
+  const lead = a.metaTitle ?? a.title;
+  return lead.length + BRAND.length <= MAX_META_TITLE ? lead + BRAND : lead;
 }
 
 export function relatedArticles(a: Article, limit = 3): Article[] {

@@ -7,8 +7,9 @@ export const PLANNING_CITY_ARTICLES: Article[] = [
     slug: 'how-to-choose-an-interior-designer-in-india',
     title:
       'How to Choose an Interior Designer in Kolkata: A 10-Point Checklist',
+    metaTitle: 'How to Choose an Interior Designer in Kolkata',
     description:
-      'The questions to ask, the red flags to avoid and the documents to insist on before hiring an interior designer or design-build firm in Kolkata or elsewhere in West Bengal.',
+      'How to choose an interior designer in Kolkata: questions to ask, red flags and documents to insist on. Free 3D design, itemised quote.',
     category: 'planning-process',
     tags: [
       'how to choose interior designer',
@@ -17,7 +18,7 @@ export const PLANNING_CITY_ARTICLES: Article[] = [
       'best interior designer',
     ],
     publishedAt: '2026-01-28',
-    updatedAt: '2026-07-12',
+    updatedAt: '2026-12-11',
     author: AUTHOR,
     keyTakeaways: [
       'Insist on seeing a 3D design and an itemised quote before paying anything beyond a small token.',
@@ -101,15 +102,17 @@ export const PLANNING_CITY_ARTICLES: Article[] = [
     ],
     related: [
       'how-to-read-an-interior-design-quote',
-      'interior-design-cost-in-india',
+      'interior-designer-vs-contractor-vs-design-build-firm',
       'interior-designers-in-kolkata-guide',
+      'interior-design-cost-in-india',
     ],
   },
   {
     slug: 'how-to-read-an-interior-design-quote',
     title: 'How to Read an Interior Design Quote (and Compare Two Fairly)',
+    metaTitle: 'How to Read an Interior Design Quote in Kolkata',
     description:
-      'A line-by-line guide to interior design quotes in Kolkata: what each section means, the specifications that must be present, common hidden costs and a template for comparing quotes.',
+      'How to read an interior design quote in Kolkata: each line, the specifications that must be present and hidden costs. Our quotes are itemised.',
     category: 'planning-process',
     tags: [
       'interior design quote',
@@ -118,6 +121,7 @@ export const PLANNING_CITY_ARTICLES: Article[] = [
       'hidden costs',
     ],
     publishedAt: '2026-04-20',
+    updatedAt: '2026-12-12',
     author: AUTHOR,
     sections: [
       {
@@ -177,14 +181,14 @@ export const PLANNING_CITY_ARTICLES: Article[] = [
           ],
         },
         callout:
-          'Every Silver Storey quote is itemised with board grade, finish and hardware brand per unit, GST-inclusive, with exclusions listed plainly and a 10-year warranty in writing.',
+          'Every Silver Storey quote is itemised with board grade, finish and hardware brand per unit, with exclusions listed plainly and a 10-year warranty in writing.',
       },
     ],
     faqs: [
       {
         question: 'Should GST be included in an interior design quote?',
         answer:
-          'It should be clearly stated either way. Silver Storey quotes are GST-inclusive so the number you see is the number you pay.',
+          'It should be clearly stated either way, so ask before you sign. If a quote does not say, treat the number as exclusive of GST until the designer confirms it in writing.',
       },
       {
         question: 'Why do two quotes for the same house differ so much?',
@@ -194,6 +198,7 @@ export const PLANNING_CITY_ARTICLES: Article[] = [
     ],
     related: [
       'how-to-choose-an-interior-designer-in-india',
+      'interior-designer-vs-contractor-vs-design-build-firm',
       'interior-design-cost-in-india',
       'plywood-vs-hdhmr-vs-mdf',
     ],
@@ -202,8 +207,9 @@ export const PLANNING_CITY_ARTICLES: Article[] = [
     slug: 'vastu-tips-for-home-interiors',
     title:
       'Vastu Tips for Home Interiors: A Practical, Non-Superstitious Guide',
+    metaTitle: 'Vastu Tips for Home Interiors in Kolkata Flats',
     description:
-      'Room-by-room vastu guidance — entrance, kitchen, bedroom, pooja room, living room — explained in terms of light, ventilation and layout, and how designers integrate it without compromising design.',
+      'Practical vastu tips for home interiors in Kolkata flats, explained through light, ventilation and layout. Free 3D design, itemised quote.',
     category: 'vastu-wellbeing',
     tags: [
       'vastu tips',
@@ -284,6 +290,7 @@ export const PLANNING_CITY_ARTICLES: Article[] = [
       },
     ],
     related: [
+      'thakur-ghar-pooja-room-design-bengali-homes',
       'modular-kitchen-layouts-guide',
       'living-room-design-ideas',
       'false-ceiling-design-guide',
@@ -293,8 +300,9 @@ export const PLANNING_CITY_ARTICLES: Article[] = [
     slug: 'interior-design-for-humid-coastal-cities',
     title:
       'Interior Design for Humid Kolkata and Coastal West Bengal: What to Specify',
+    metaTitle: 'Humid Kolkata Interior Design: What to Specify',
     description:
-      'Why interiors fail in Kolkata’s humid climate and how to specify them right — boards, hardware, finishes, ventilation and paint — with notes for old south Kolkata flats, new-town apartments and coastal or delta districts of West Bengal.',
+      'Why interiors fail in Kolkata’s humid climate and what to specify: boards, hardware, finishes and ventilation. Backed by a 10-year warranty.',
     category: 'city-guides',
     tags: [
       'humid climate interiors',
@@ -304,6 +312,7 @@ export const PLANNING_CITY_ARTICLES: Article[] = [
       'monsoon proof interiors',
     ],
     publishedAt: '2026-07-08',
+    updatedAt: '2026-12-11',
     author: AUTHOR,
     keyTakeaways: [
       'Moisture is a leading cause of interior failure in Kolkata’s climate — swollen boards, rusted hinges, peeling laminates and fungal growth.',
@@ -367,16 +376,17 @@ export const PLANNING_CITY_ARTICLES: Article[] = [
     ],
     related: [
       'plywood-vs-hdhmr-vs-mdf',
-      'interior-designers-in-kolkata-guide',
+      'damp-seepage-fixes-before-interiors-kolkata-flat',
       'laminate-vs-acrylic-vs-pu-vs-veneer',
+      'interior-designers-in-kolkata-guide',
     ],
   },
   {
     slug: 'interior-designers-in-kolkata-guide',
-    title:
-      'Interior Designers in Kolkata: Costs, Neighbourhood Notes and What to Expect (2026)',
+    title: 'Interior Designers by Kolkata Neighbourhood: What to Expect (2026)',
+    metaTitle: 'Kolkata Interior Designers by Neighbourhood: What to Ask',
     description:
-      'A local guide to interior design in Kolkata — price ranges for 2BHK/3BHK flats, notes on Ballygunge, Salt Lake, New Town, Rajarhat and Behala, monsoon-proof materials and how to hire well.',
+      'How interior design differs by Kolkata neighbourhood, from Ballygunge to New Town, with price ranges and what to ask. Itemised quotes, free 3D design.',
     category: 'city-guides',
     tags: [
       'interior designers in Kolkata',
@@ -385,6 +395,7 @@ export const PLANNING_CITY_ARTICLES: Article[] = [
       'Salt Lake interior design',
     ],
     publishedAt: '2026-08-12',
+    updatedAt: '2026-12-12',
     author: AUTHOR,
     keyTakeaways: [
       'A complete 2BHK interior in Kolkata costs ₹5.5–12 lakh; a 3BHK ₹8–18 lakh; modular kitchens start at ₹1.4 lakh.',
@@ -394,7 +405,7 @@ export const PLANNING_CITY_ARTICLES: Article[] = [
     sections: [
       {
         paragraphs: [
-          'Kolkata is where Silver Storey was founded and where our workshop sits, so this is the city we know best. The interior market here is unusual: a dense stock of heritage homes and 1970s cooperative flats in the south and centre, and a booming high-rise belt along EM Bypass, New Town and Rajarhat. Each needs a different approach.',
+          'Kolkata is where Silver Storey was founded and where our workshop sits, so this is the city we know best. The interior market here is unusual: a dense stock of heritage homes and 1970s cooperative flats in the south and centre, and a booming high-rise belt along EM Bypass, New Town and Rajarhat. Each needs a different approach. This guide covers how the work differs by neighbourhood and what to ask; the city page on interior designers in Kolkata lists the neighbourhoods we cover.',
         ],
       },
       {
@@ -411,7 +422,7 @@ export const PLANNING_CITY_ARTICLES: Article[] = [
           ],
         },
         paragraphs: [
-          'Kolkata is our pricing baseline; most other metros run 5–20% higher for the same specification because of labour and logistics.',
+          'These are the Kolkata figures from our price book; the final quote depends on the building, the finish grade and the scope, and is itemised.',
         ],
       },
       {
@@ -453,17 +464,20 @@ export const PLANNING_CITY_ARTICLES: Article[] = [
       },
     ],
     related: [
-      'interior-design-for-humid-coastal-cities',
+      'interior-design-cost-in-kolkata',
+      'how-interior-designers-charge-in-kolkata',
+      'heritage-old-kolkata-house-interiors-keep-and-modernise',
       'how-to-choose-an-interior-designer-in-india',
-      '3bhk-interior-design-cost',
+      'interior-design-for-humid-coastal-cities',
     ],
   },
   {
     slug: 'office-interior-design-guide',
     title:
       'Office Interior Design in Kolkata: Layouts, Costs per Sq Ft and a Fit-Out Timeline',
+    metaTitle: 'Office Interior Design in Kolkata: Layouts and Costs',
     description:
-      'A practical guide to office fit-outs — space planning ratios, workstation density, cabins and meeting rooms, acoustics, cost per sq ft and a realistic 6–10 week timeline.',
+      'Office interior design in Kolkata: space planning, workstation density, acoustics, cost per sq ft and a 6–10 week fit-out timeline. Free 3D design.',
     category: 'commercial',
     tags: [
       'office interior design',
@@ -472,6 +486,7 @@ export const PLANNING_CITY_ARTICLES: Article[] = [
       'coworking design',
     ],
     publishedAt: '2026-08-26',
+    updatedAt: '2026-12-12',
     author: AUTHOR,
     keyTakeaways: [
       'Office fit-outs in Kolkata cost ₹1,200–3,500 per sq ft depending on density, finish and MEP scope.',
@@ -532,14 +547,14 @@ export const PLANNING_CITY_ARTICLES: Article[] = [
           'Week 9–10: IT commissioning, snagging, deep clean, handover.',
         ],
         callout:
-          'Silver Storey commercial fit-outs are scheduled backwards from your lease and IT commissioning dates, with a single project manager and fixed pricing per sq ft.',
+          'Silver Storey commercial fit-outs are scheduled backwards from your lease and IT commissioning dates, with a single project manager and itemised pricing.',
       },
     ],
     faqs: [
       {
         question: 'How much does it cost to design a 2,000 sq ft office?',
         answer:
-          'Typically ₹30–50 lakh for a mid-range fit-out with cabins, a meeting room, reception and workstations, excluding HVAC and IT if not provided by the landlord.',
+          'At mid-range, ₹1,800–2,600 per sq ft gives ₹36–52 lakh for 2,000 sq ft; across economy to premium grades (₹1,200–3,500 per sq ft) it is ₹24–70 lakh. That is for cabins, a meeting room, reception and workstations, excluding HVAC and IT if the landlord does not provide them.',
       },
       {
         question: 'How long does an office interior take?',
@@ -548,9 +563,10 @@ export const PLANNING_CITY_ARTICLES: Article[] = [
       },
     ],
     related: [
+      'office-interior-cost-kolkata-per-sq-ft',
       'how-to-read-an-interior-design-quote',
-      'interior-design-cost-in-india',
       'false-ceiling-design-guide',
+      'interior-design-cost-in-india',
     ],
   },
 ];

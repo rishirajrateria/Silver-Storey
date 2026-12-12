@@ -7,6 +7,8 @@ import type { CityData } from '@/lib/locations';
 import { NEIGHBOURHOODS } from '@/lib/locations/neighbourhoods';
 import type { NeighbourhoodData } from '@/lib/locations/neighbourhoods';
 import { neighbourhoodsByZone } from '@/lib/locations/neighbourhoods/content';
+import { SERVICE_GUIDES } from '@/lib/blog/service-guides';
+import { placesForArticle } from '@/lib/blog/places';
 
 /**
  * Cross-links between the three content layers — services, cities and the
@@ -64,6 +66,8 @@ export function articlesForService(service: ServiceData, limit = 3): Article[] {
       score += 5;
     if (cats.includes(a.category)) score += 2;
     for (const t of terms) if (t.length > 3 && text.includes(t)) score += 3;
+    const chosen = (SERVICE_GUIDES[service.slug] ?? []).indexOf(a.slug);
+    if (chosen >= 0) score += 20 - chosen;
     return { a, score };
   })
     .filter((x) => x.score > 0)
@@ -142,4 +146,41 @@ export function citiesForArticle(a: Article, limit = 4): CityData[] {
   return CITIES.filter((c) => cityTerms(c).some((t) => hasTerm(text, t)))
     .sort((x, y) => x.tier - y.tier || x.name.localeCompare(y.name))
     .slice(0, limit);
+}
+
+/**
+ * Guides for a Kolkata neighbourhood page: articles that name the area in
+ * their text, or whose topic is about housing of that kind (see
+ * `placesForArticle`). Most-specific first: articles that name the area come
+ * before those linked by topic.
+ */
+export function articlesForNeighbourhood(
+  n: NeighbourhoodData,
+  limit = 3,
+): Article[] {
+  return ARTICLES.map((a) => {
+    const places = placesForArticle(a, 12);
+    const i = places.neighbourhoods.findIndex((x) => x.slug === n.slug);
+    const name = norm(n.name.replace(/\s*\(.*\)\s*$/, ''));
+    const inTitle = hasTerm(
+      norm(`${a.title} ${a.slug.replace(/-/g, ' ')}`),
+      name,
+    );
+    return {
+      a,
+      rank: i < 0 ? -1 : i,
+      mentioned: places.allMentioned,
+      inTitle,
+    };
+  })
+    .filter((x) => x.rank >= 0)
+    .sort(
+      (x, y) =>
+        Number(y.inTitle) - Number(x.inTitle) ||
+        Number(y.mentioned) - Number(x.mentioned) ||
+        x.rank - y.rank ||
+        x.a.title.localeCompare(y.a.title),
+    )
+    .slice(0, limit)
+    .map((x) => x.a);
 }
