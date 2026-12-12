@@ -102,7 +102,7 @@ export function clauseCandidates(source: string): string[] {
     )) {
       const cut = tidy(first.slice(0, m.index));
       if (
-        cut.length >= 40 &&
+        cut.length >= 35 &&
         !/^(and|or|but)\b/i.test(first.slice((m.index ?? 0) + m[0].length)) &&
         !DANGLING.test(cut) &&
         HAS_VERB.test(cut)
@@ -110,7 +110,7 @@ export function clauseCandidates(source: string): string[] {
         out.add(cut);
     }
   return [...out]
-    .filter((c) => c.length >= 40 && HAS_VERB.test(c))
+    .filter((c) => c.length >= 35 && HAS_VERB.test(c))
     .sort((a, b) => b.length - a.length);
 }
 
