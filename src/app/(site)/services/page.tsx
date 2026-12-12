@@ -30,7 +30,7 @@ export const revalidate = 3600;
 const PATH = '/services';
 const TITLE = 'Interior Design Services in Kolkata | Silver Storey';
 const DESCRIPTION =
-  'Interior design services in Kolkata and West Bengal: full homes, 1 to 4BHK, kitchens, wardrobes, villas and offices, with starting prices and free 3D design.';
+  'Interior design services in Kolkata and West Bengal: full homes, 1 to 4BHK, kitchens, wardrobes, villas and offices, with prices and free 3D design.';
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
