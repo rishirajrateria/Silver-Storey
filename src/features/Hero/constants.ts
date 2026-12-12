@@ -30,13 +30,13 @@ export const processSteps = [
     image: '/images/Get%20free%20Estimate.avif',
   },
   {
-    name: 'Initial Payment',
-    label: 'Initial\nPayment',
+    name: 'Booking Token',
+    label: 'Booking\nToken',
     image: '/images/Initial%20Payment.avif',
   },
   {
-    name: 'Get 3D Visualization',
-    label: 'Get 3D\nVisualization',
+    name: 'Get 3D Visualisation',
+    label: 'Get 3D\nVisualisation',
     image: '/images/logo3.avif',
   },
   {
@@ -45,8 +45,8 @@ export const processSteps = [
     image: '/images/Design%20Approval.avif',
   },
   {
-    name: 'Delivery in 45 Days!',
-    label: 'Delivery in\n45 Days!',
+    name: 'Delivery within 45 Days of Sign-off',
+    label: 'Delivery in\n45 Days',
     image: '/images/Delivery%20in%2045%20Days!.avif',
   },
 ];

@@ -143,7 +143,7 @@ export default function SiteFooter({
             </div>
           </div>
           <div className="grid gap-8 sm:grid-cols-2 lg:col-span-7">
-            <Column title="Head office">
+            <Column title="Head office and workshop">
               <address className="text-sm leading-relaxed text-white/75 not-italic">
                 {SITE.address.street},<br />
                 {SITE.address.city}, {SITE.address.region}{' '}
@@ -175,14 +175,14 @@ export default function SiteFooter({
               <ul className="space-y-1.5 text-sm text-white/75">
                 <li>Complimentary 3D visualisation</li>
                 <li>Transparent, itemised pricing</li>
-                <li>Delivery in 45 days</li>
+                <li>Delivery within 45 days of design sign-off</li>
                 <li>10-year warranty</li>
                 <li>
                   {SITE.stats.yearsExperience} years ·{' '}
                   {SITE.stats.sqftTransformed} sq ft delivered
                 </li>
                 <li className="text-white/50">
-                  Partners: {SITE.brandPartners.join(', ')}
+                  Brands we specify: {SITE.brandPartners.join(', ')}
                 </li>
               </ul>
             </Column>

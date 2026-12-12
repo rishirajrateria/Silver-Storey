@@ -16,6 +16,7 @@ import {
   webPageSchema,
   type FAQ,
 } from '@/lib/seo/schema';
+import { SITE } from '@/lib/seo/site';
 import {
   getProjectPage,
   getProjectPageLinks,
@@ -25,9 +26,9 @@ import {
 export const revalidate = 300;
 
 const PATH = '/3d-visualisation';
-const TITLE = 'Free 3D Interior Visualisation | Silver Storey';
+const TITLE = 'Free 3D Interior Design in Kolkata | Silver Storey';
 const DESCRIPTION =
-  'Every Silver Storey project includes complimentary photorealistic 3D visualisation — walk through your kitchen, bedrooms and living room, change finishes and approve the design before manufacturing starts.';
+  'Free 3D interior visualisation from Silver Storey in Kolkata: see every room in its real materials and approve the design before manufacturing starts.';
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
@@ -45,7 +46,7 @@ export const metadata: Metadata = buildMetadata({
 const STEPS = [
   {
     name: 'Site measurement',
-    text: 'We laser-measure every wall, window, beam and outlet so the model matches your home to the centimetre.',
+    text: 'We measure every wall, window, beam and outlet at your site so the model is built on the real dimensions of your home.',
   },
   {
     name: 'Layout in 3D',
@@ -53,42 +54,41 @@ const STEPS = [
   },
   {
     name: 'Materials and lighting',
-    text: 'Real product libraries from our brand partners: laminates, acrylic, veneer, stone, tiles and the exact lighting scheme.',
+    text: 'Laminates, acrylic, veneer, stone, tiles and the lighting scheme, chosen from the products we specify and shown in the model.',
   },
   {
     name: 'Photorealistic renders',
-    text: 'Every room is rendered from several angles, at day and night, so you see what the finished home actually looks like.',
+    text: 'Every room is rendered from several angles so you can see what the finished room is meant to look like.',
   },
   {
     name: 'Revise until it is right',
-    text: 'Change a shutter colour, swap a countertop, move a wall — revisions are part of the process, not an extra.',
+    text: 'Change a shutter colour, swap a countertop or move a unit. Design changes are made on screen before manufacturing starts.',
   },
   {
     name: 'Approve and build',
-    text: 'The approved model becomes the production drawing. What is built is what you saw.',
+    text: 'The approved design becomes the production drawing, and the workshop builds from it.',
   },
 ];
 
 const FAQS: FAQ[] = [
   {
     question: 'Is 3D visualisation really free?',
-    answer:
-      'Yes, for residential projects it is included in every engagement after the token booking. There is no design fee; you pay only for execution.',
-  },
-  {
-    question: 'How long do the renders take?',
-    answer:
-      'The first set typically arrives within 7–10 days of site measurement, and revisions within 2–3 working days.',
+    answer: `${SITE.commitment} There is no separate design fee; you pay for execution, priced line by line in the itemised quote.`,
   },
   {
     question: 'Will the finished home look like the render?',
     answer:
-      'That is the point. We render with the actual material codes we order, and the approved 3D model is what our workshop manufactures from. Small differences in natural light and photography aside, clients consistently tell us the home matches the render.',
+      'The render is made from the materials and unit sizes in your quote, and the approved design is what our workshop manufactures from. Natural light, camera and finish samples always differ a little from a screen, so we recommend checking material samples before you approve.',
   },
   {
-    question: 'Can I see the 3D design of a project done for someone else?',
+    question: 'Can I ask for changes to the 3D design?',
     answer:
-      'Yes — the gallery on this page shows renders from real Silver Storey projects, alongside the finished photographs where available.',
+      'Yes. Tell your designer what to change, such as a shutter colour, a countertop or the position of a unit, and the design is revised before you sign it off. Manufacturing starts only after you approve the design.',
+  },
+  {
+    question: 'Do I get 3D visualisation for a single room?',
+    answer:
+      'Ask when you book the consultation. We take up single rooms as well as full homes, and we confirm what is included for your scope in the itemised estimate.',
   },
 ];
 
@@ -112,7 +112,7 @@ export default async function VisualisationPage() {
     breadcrumbSchema(crumbs),
     howToSchema({
       name: 'How Silver Storey 3D visualisation works',
-      description: 'From measurement to photorealistic renders and approval.',
+      description: 'From site measurement to a 3D design you approve.',
       steps: STEPS,
     }),
     imageGallerySchema({
@@ -127,9 +127,9 @@ export default async function VisualisationPage() {
     <PageShell projectPages={projectPages}>
       <JsonLd data={jsonLd} />
       <PageHero
-        eyebrow="Complimentary with every project"
+        eyebrow="Complimentary 3D visualisation"
         title="See Your Home in 3D Before It Is Built"
-        subtitle="Photorealistic renders of every room, in the exact materials we will use — so you approve a home you have already seen, not a drawing you have to imagine."
+        subtitle="3D renders of every room, in the materials we will use, so you approve a design you have already seen instead of a drawing you have to imagine."
       >
         <Breadcrumbs items={crumbs} />
       </PageHero>
@@ -168,14 +168,15 @@ export default async function VisualisationPage() {
         <section className="mx-auto max-w-6xl px-6 py-8">
           <div className="glass-panel rounded-2xl p-8 text-center">
             <p className="mb-2 font-semibold text-black">
-              Render gallery coming soon
+              No sample renders are published here yet
             </p>
             <p className="mx-auto max-w-md text-sm text-black/60">
-              Until then, the{' '}
-              <Link href="/gallery" className="underline">
-                room gallery
-              </Link>{' '}
-              shows finished spaces that started as 3D models.
+              Your designer shows you the 3D design of your own rooms during the
+              consultation process. To see what a project costs first, use the{' '}
+              <Link href="/estimate" className="underline">
+                free estimate calculator
+              </Link>
+              .
             </p>
           </div>
         </section>
@@ -185,13 +186,15 @@ export default async function VisualisationPage() {
         <Prose>
           <h2>Why we visualise everything</h2>
           <p>
-            Most interior disputes come from a gap between what was imagined and
-            what was built. A photorealistic model closes that gap: you see the
-            shutter colour against your floor tile, how the false ceiling
-            lighting falls on the dining table, whether the wardrobe leaves room
-            to open the balcony door. Decisions become easy, revisions happen on
-            screen instead of on site, and the production drawings come straight
-            from the approved model — which is how we deliver in 45 days.
+            Many disagreements on interior projects come from a gap between what
+            was imagined and what was built. A 3D model narrows that gap: you
+            see the shutter colour against your floor tile, how the false
+            ceiling lighting falls on the dining table, whether the wardrobe
+            leaves room to open the balcony door. Decisions become easy,
+            revisions happen on screen instead of on site, and the production
+            drawings come straight from the approved model — which is how we
+            keep delivery to {SITE.stats.deliveryDays} days from design
+            sign-off.
           </p>
           <h2>How it works</h2>
           <ol>
@@ -206,22 +209,18 @@ export default async function VisualisationPage() {
           <FeatureList
             title="What you receive"
             items={[
-              'Renders of every room from multiple angles',
-              'Day and night lighting studies',
-              'Material and colour boards matched to real product codes',
-              'Dimensioned layout drawings',
-              'Unlimited revisions until sign-off',
-              'A single approved model that becomes the production drawing',
+              'Renders of every room',
+              'Material and colour choices shown in the design',
+              'Layout drawings',
+              'Design changes before you sign off',
+              'An approved design that becomes the production drawing',
             ]}
           />
         </div>
       </section>
 
       <FAQSection faqs={FAQS} />
-      <CTASection
-        title="See your own home in 3D"
-        subtitle="Book a free consultation. We measure, model and render before you commit to anything."
-      />
+      <CTASection title="See your own home in 3D" subtitle={SITE.commitment} />
     </PageShell>
   );
 }

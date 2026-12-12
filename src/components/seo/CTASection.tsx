@@ -3,7 +3,7 @@ import { SITE } from '@/lib/seo/site';
 
 export default function CTASection({
   title = 'Get a free consultation and 3D design',
-  subtitle = 'Tell us about your space. We will measure, estimate and visualise it in 3D before you commit to anything.',
+  subtitle = SITE.commitment,
 }: {
   title?: string;
   subtitle?: string;

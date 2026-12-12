@@ -19,6 +19,7 @@ import {
   getAllProjectSlugs,
   getCategoriesWithImages,
   getLookbooks,
+  getProjectPageSummaries,
   getTestimonials,
   RESERVED_PROJECT_SLUGS,
 } from '@/lib/db/content';
@@ -64,11 +65,6 @@ export default async function sitemap(props: {
         priority: 0.9,
       },
       {
-        url: absoluteUrl('/gallery'),
-        changeFrequency: 'weekly',
-        priority: 0.8,
-      },
-      {
         url: absoluteUrl('/pricing-structure'),
         changeFrequency: 'monthly',
         priority: 0.8,
@@ -79,16 +75,6 @@ export default async function sitemap(props: {
         priority: 0.8,
       },
       { url: absoluteUrl('/blog'), changeFrequency: 'weekly', priority: 0.8 },
-      {
-        url: absoluteUrl('/projects'),
-        changeFrequency: 'monthly',
-        priority: 0.7,
-      },
-      {
-        url: absoluteUrl('/lookbooks'),
-        changeFrequency: 'weekly',
-        priority: 0.7,
-      },
       {
         url: absoluteUrl('/about-us'),
         changeFrequency: 'monthly',
@@ -130,13 +116,41 @@ export default async function sitemap(props: {
         priority: 0.3,
       },
     ];
-    // /reviews is noindex until the admin panel has a review, so it only
-    // belongs in the sitemap once there is one.
-    if ((await getTestimonials()).length > 0) {
+    // /reviews, /projects, /gallery and /lookbooks are noindex while they
+    // have nothing to show, so each belongs in the sitemap only once it does.
+    const [testimonials, projectSummaries, lookbookRows, categories] =
+      await Promise.all([
+        getTestimonials(),
+        getProjectPageSummaries(),
+        getLookbooks(),
+        getCategoriesWithImages(),
+      ]);
+    if (testimonials.length > 0) {
       core.push({
         url: absoluteUrl('/reviews'),
         changeFrequency: 'weekly',
         priority: 0.7,
+      });
+    }
+    if (projectSummaries.length > 0) {
+      core.push({
+        url: absoluteUrl('/projects'),
+        changeFrequency: 'monthly',
+        priority: 0.7,
+      });
+    }
+    if (lookbookRows.length > 0) {
+      core.push({
+        url: absoluteUrl('/lookbooks'),
+        changeFrequency: 'weekly',
+        priority: 0.7,
+      });
+    }
+    if (categories.some((c) => c.images.length > 0)) {
+      core.push({
+        url: absoluteUrl('/gallery'),
+        changeFrequency: 'weekly',
+        priority: 0.8,
       });
     }
     const services: Entry[] = SERVICES.map((s) => ({
@@ -152,13 +166,13 @@ export default async function sitemap(props: {
         changeFrequency: 'monthly',
         priority: 0.6,
       }));
-    const lookbooks: Entry[] = (await getLookbooks()).map((l) => ({
+    const lookbooks: Entry[] = lookbookRows.map((l) => ({
       url: absoluteUrl(`/lookbooks/${l.slug}`),
       lastModified: l.updatedAt,
       changeFrequency: 'monthly',
       priority: 0.6,
     }));
-    const gallery: Entry[] = (await getCategoriesWithImages())
+    const gallery: Entry[] = categories
       .filter((c) => isGalleryCategoryIndexable(c.images.length))
       .map((category) => ({
         url: absoluteUrl(`/gallery/${category.slug}`),

@@ -16,6 +16,7 @@ import {
   type FAQ,
 } from '@/lib/seo/schema';
 import { getProjectPageLinks } from '@/lib/db/content';
+import { SITE } from '@/lib/seo/site';
 import { CITIES, cityPath } from '@/lib/locations';
 import { SERVICES, servicePath } from '@/lib/services';
 
@@ -25,7 +26,7 @@ const PATH = '/estimate';
 const LINK_CITIES = ['kolkata', 'howrah', 'siliguri', 'durgapur', 'asansol'];
 const TITLE = 'Interior Design Cost Calculator Kolkata | Silver Storey';
 const DESCRIPTION =
-  'Estimate your home interior cost in 60 seconds. Pick your home size and finish level for an instant ₹ range with EMI, based on Silver Storey’s published price book — free 3D design and itemised quote to follow.';
+  'Estimate your home interior cost in Kolkata in a minute: pick home size and finish for a ₹ range with EMI. Free 3D design and itemised quote follow.';
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
@@ -51,7 +52,7 @@ const FAQS: FAQ[] = [
   {
     question: 'What does a "full home" estimate include?',
     answer:
-      'Modular kitchen, wardrobes in every bedroom, TV and storage units, false ceiling with lighting in the living and bedrooms, and wall paint. Loose furniture, civil changes and electrical rework are optional add-ons because not every home needs them.',
+      'Modular kitchen, wardrobes in every bedroom, TV and storage units, and false ceiling with lighting in the living and bedrooms. Painting, electrical rework, civil changes and loose furniture are optional add-ons, quoted separately, because not every home needs them.',
   },
   {
     question:
@@ -67,7 +68,7 @@ const FAQS: FAQ[] = [
   {
     question: 'Is there a design fee?',
     answer:
-      'No. Consultation, measurement and 3D visualisation are complimentary for residential projects. You pay only for execution, as per the quote you approve.',
+      'No. Consultation, measurement, the itemised estimate and 3D visualisation are complimentary. A small booking token unlocks detailed design, and you pay for execution as per the quote you approve.',
   },
 ];
 
@@ -113,14 +114,14 @@ export default async function EstimatePage() {
             Kolkata price book — for example a 2BHK full home from ₹5.5 lakh and
             a modular kitchen from ₹1.4 lakh — and then places the estimate
             within the band according to the finish you choose. Add-ons such as
-            civil work or loose furniture are added as a share of the base,
-            which is how they typically land on real projects.
+            painting, civil work or loose furniture are added as a share of the
+            base, which is how they typically land on real projects.
           </p>
           <p>
             The result is deliberately shown as a range. Two 3BHKs of the same
             size can differ by 40% once shutter finishes, countertop stone and
-            lighting are chosen — which is exactly what the free 3D
-            visualisation stage settles before anything is manufactured.
+            lighting are chosen — which is what the 3D design stage settles
+            before anything is manufactured.
           </p>
         </Prose>
       </section>
@@ -147,7 +148,7 @@ export default async function EstimatePage() {
       <FAQSection faqs={FAQS} />
       <CTASection
         title="Turn the estimate into a real quote"
-        subtitle="Book a free consultation. We measure, design in 3D and send an itemised quote — no design fee."
+        subtitle={SITE.commitment}
       />
     </PageShell>
   );

@@ -14,15 +14,16 @@ const STRIP_FACTS = [
 const LINKS = [
   { label: 'Services & prices', href: '/services' },
   { label: 'Pricing structure', href: '/pricing-structure' },
-  { label: 'Gallery', href: '/gallery' },
   {
     label: 'Interior designers in Kolkata',
     href: '/interior-designers/west-bengal/kolkata',
   },
   { label: 'Cost calculator', href: '/estimate' },
-  { label: 'Projects', href: '/projects' },
   { label: 'Blog', href: '/blog' },
 ];
+
+const KOLKATA = '/interior-designers/west-bengal/kolkata';
+const inline = 'underline underline-offset-2 hover:text-black';
 
 /**
  * The first words a crawler meets after the video: who the studio is, where
@@ -54,6 +55,45 @@ export default function HomeIntro() {
       <div className="max-w-3xl space-y-4 text-base leading-relaxed text-black/70 sm:text-lg">
         <p>{brandStatement()}</p>
         <p>{reach}</p>
+        <p>
+          Start with our{' '}
+          <Link href={KOLKATA} className={inline}>
+            interior designers in Kolkata
+          </Link>{' '}
+          page, or find your area among the{' '}
+          <Link href={KOLKATA} className={inline}>
+            Kolkata neighbourhoods
+          </Link>{' '}
+          we cover, such as{' '}
+          <Link href={`${KOLKATA}/ballygunge`} className={inline}>
+            Ballygunge
+          </Link>
+          ,{' '}
+          <Link href={`${KOLKATA}/salt-lake`} className={inline}>
+            Salt Lake
+          </Link>{' '}
+          and{' '}
+          <Link href={`${KOLKATA}/new-town`} className={inline}>
+            New Town
+          </Link>
+          . For the rest of the state, see the{' '}
+          <Link href="/interior-designers/west-bengal" className={inline}>
+            West Bengal towns and districts
+          </Link>
+          . Browse our{' '}
+          <Link href="/services" className={inline}>
+            services
+          </Link>{' '}
+          and{' '}
+          <Link href="/pricing-structure" className={inline}>
+            starting prices
+          </Link>
+          , or read{' '}
+          <Link href="/how-it-works" className={inline}>
+            how a project runs
+          </Link>
+          .
+        </p>
       </div>
 
       <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">

@@ -66,8 +66,8 @@ export default function ReviewsPage({
           title="Silver Storey Reviews"
           subtitle={
             rows.length
-              ? `What clients say about the homes and offices we designed and delivered${avg ? ` — ${rows.length} published ${rows.length === 1 ? 'review' : 'reviews'}, average ${avg} out of 5` : ''}.`
-              : 'What clients say about the homes and offices we designed and delivered.'
+              ? `What clients say about their projects with Silver Storey${avg ? `: ${rows.length} published ${rows.length === 1 ? 'review' : 'reviews'}, average ${avg} out of 5` : ''}.`
+              : 'No client reviews are published here yet.'
           }
         >
           <Breadcrumbs items={crumbs} />
@@ -133,11 +133,11 @@ export default function ReviewsPage({
           ) : (
             <div className="glass-panel rounded-xl px-6 py-10 text-center">
               <p className="text-lg font-semibold text-black">
-                We publish reviews here as clients share them.
+                No reviews are published yet.
               </p>
               <p className="mx-auto mt-2 max-w-xl text-sm text-black/60 sm:text-base">
-                Every review on this page is entered by the studio from a
-                client&rsquo;s own words; none are written for us.
+                Reviews will appear here when clients share them, in their own
+                words.
                 {SITE.googleBusinessProfile && (
                   <>
                     {' '}
@@ -147,8 +147,8 @@ export default function ReviewsPage({
               </p>
               <p className="mt-4 text-sm text-black/60">
                 Meanwhile, see{' '}
-                <Link href="/projects" className="underline underline-offset-2">
-                  our completed projects
+                <Link href="/services" className="underline underline-offset-2">
+                  our services and prices
                 </Link>
                 .
               </p>
@@ -156,10 +156,7 @@ export default function ReviewsPage({
           )}
         </section>
 
-        <CTASection
-          title="Talk to us about your home"
-          subtitle="Free consultation, site measurement, itemised estimate and 3D visualisation before you commit to anything."
-        />
+        <CTASection title="Talk to us about your home" />
       </div>
     </PageShell>
   );

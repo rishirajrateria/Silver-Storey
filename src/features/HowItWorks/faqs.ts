@@ -8,7 +8,7 @@ import { SITE } from '@/lib/seo/site';
 export const HOW_IT_WORKS_FAQS: FAQ[] = [
   {
     question: 'How long does a Silver Storey project take?',
-    answer: `Your home is handed over within ${SITE.stats.deliveryDays} days of design approval. Modular units are manufactured in our ${SITE.address.city} workshop while site work proceeds in parallel, which is what keeps the timeline short. The design stage before approval depends on how quickly we agree the layout and finishes together.`,
+    answer: `Home projects are handed over within ${SITE.stats.deliveryDays} days of design sign-off. Modular units are manufactured in our ${SITE.address.city} workshop while site work proceeds in parallel, which is what keeps the timeline short. The design stage before approval depends on how quickly we agree the layout and finishes together.`,
   },
   {
     question: 'Is the 3D visualisation really free?',
@@ -21,7 +21,7 @@ export const HOW_IT_WORKS_FAQS: FAQ[] = [
   {
     question: 'What if I want to change the design?',
     answer:
-      'Before approval, change as much as you like — layouts, finishes and units are revised in 3D until you are happy, at no cost. After approval the drawings become the production set, so a later change is priced and agreed in writing before it is made.',
+      'Before approval, layouts, finishes and units are revised in 3D until you are happy with the design. After approval the drawings become the production set, so a later change is priced and agreed in writing before it is made.',
   },
   {
     question: 'Do you work outside Kolkata?',

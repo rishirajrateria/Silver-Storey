@@ -169,12 +169,24 @@ describe('facts an assistant can quote', () => {
   });
 
   it('llms.txt states prices, warranty and payment; the full file carries article text', () => {
-    const short = buildLlmsTxt(new Date('2026-09-26'));
-    expect(short).toContain('Last updated: 2026-09-26');
+    const short = buildLlmsTxt();
+    expect(short).toContain(
+      `Prices and policies last reviewed: ${SITE.policyUpdated}`,
+    );
+    // One outstation sentence, taken from the site record; no denial.
+    expect(short).toContain(SITE.serviceModel.outstation);
+    expect(short).not.toMatch(/only, and|does not take up projects outside/i);
+    expect(short).not.toContain('Languages:');
+    // Pages with nothing to show are not advertised.
+    expect(short).not.toContain('/lookbooks');
+    expect(short).not.toContain('/projects');
+    expect(buildLlmsTxt({ lookbooks: true, projects: true })).toContain(
+      '/lookbooks',
+    );
     expect(short).toContain('## What it costs');
     expect(short).toContain('## Warranty');
     expect(short).toContain(SITE.payment.modular);
-    const full = buildLlmsFullTxt(new Date('2026-09-26'));
+    const full = buildLlmsFullTxt();
     expect(full).toContain('# Articles');
     expect(full).toContain(ARTICLES[0].title);
     expect(full.length).toBeGreaterThan(short.length * 3);

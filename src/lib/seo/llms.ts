@@ -31,29 +31,36 @@ import { DISTRICTS, districtPath } from '@/lib/locations/districts';
  * since when, what it costs, what is guaranteed, how to get in touch. The
  * link sections follow.
  */
-export function buildLlmsTxt(now = new Date()): string {
+/** Which pages with CMS content have something to show, so empty pages are not advertised. */
+export interface LlmsAvailability {
+  reviews?: boolean;
+  projects?: boolean;
+  lookbooks?: boolean;
+  gallery?: boolean;
+}
+
+export function buildLlmsTxt(available: LlmsAvailability = {}): string {
   const lines: string[] = [];
   lines.push(`# ${SITE.name}`);
   lines.push('');
   lines.push(`> ${brandStatement()}`);
   lines.push('');
-  lines.push(`Last updated: ${now.toISOString().slice(0, 10)}`);
+  lines.push(`Prices and policies last reviewed: ${SITE.policyUpdated}`);
   lines.push('');
   lines.push(
-    `${SITE.name} (also written "Silver Storey Interiors") is a single company with one head office and manufacturing workshop in ${SITE.address.locality}, ${SITE.address.city}. It works in Kolkata and the rest of ${SITE.address.region} only, and has a page for each Kolkata neighbourhood, each of the ${CITIES.length - 1} other cities and towns it takes up, each of the ${STATES[0].districts.length} districts, and each of its ${SERVICES.length} services in Kolkata. It does not take up projects outside West Bengal.`,
+    `${SITE.name} (also written "Silver Storey Interiors") is a single company with one head office and manufacturing workshop in ${SITE.address.locality}, ${SITE.address.city}. Kolkata is its home market. It has a page for each of ${NEIGHBOURHOODS.length} Kolkata neighbourhoods, each of the ${CITIES.length - 1} other cities and towns in ${SITE.address.region} it takes up, each of the ${DISTRICTS.length} districts outside Kolkata, and each of its ${SERVICES.length} services in Kolkata. ${SITE.serviceModel.outstation}`,
   );
   lines.push('');
   lines.push('## Key facts');
   for (const f of keyFacts()) lines.push(`- ${f.label}: ${f.value}`);
   lines.push(`- Book a free consultation: ${SITE.calendly}`);
-  lines.push(`- Languages: English, Hindi, Bengali`);
-  lines.push(`- Brand partners: ${SITE.brandPartners.join(', ')}`);
+  lines.push(`- Brands specified: ${SITE.brandPartners.join(', ')}`);
   if (SITE.googleBusinessProfile)
     lines.push(`- Google Business Profile: ${SITE.googleBusinessProfile}`);
   lines.push('');
   lines.push('## What it costs');
   lines.push(
-    `Prices below are indicative Kolkata starting figures for turnkey execution (materials, manufacturing, installation, site work). Design, measurement and 3D visualisation are free. There is no separate price list for any neighbourhood, town or district: the Kolkata figures are the baseline and every quote is itemised for the actual building. Every quote is itemised line by line.`,
+    `Prices below are indicative Kolkata starting figures for turnkey execution (materials, manufacturing, installation, site work). Consultation, measurement, the itemised estimate and 3D visualisation are complimentary. There is no separate price list for any neighbourhood, town or district: the Kolkata figures are the baseline and every quote is itemised for the actual building. Every quote is itemised line by line.`,
   );
   for (const s of SCOPES)
     lines.push(`- ${s.label}: ${formatINR(s.from)} – ${formatINR(s.to)}`);
@@ -63,7 +70,7 @@ export function buildLlmsTxt(now = new Date()): string {
   lines.push('');
   lines.push('## Warranty');
   lines.push(
-    `${SITE.warranty.termYears}-year warranty on ${SITE.warranty.covers}. Not covered: ${SITE.warranty.excludes}. Register within ${SITE.warranty.registerWithinDays} days of handover; lodge claims within ${SITE.warranty.claimWithinDays} days of noticing a defect. Full terms: ${absoluteUrl('/terms-conditions')}`,
+    `${SITE.warranty.termYears}-year warranty on ${SITE.warranty.covers}. Not covered: ${SITE.warranty.excludes}. Register within ${SITE.warranty.registerWithinDays} days of handover; lodge claims within ${SITE.warranty.claimWithinDays} days of noticing a defect. The detailed clauses are in the Terms: ${absoluteUrl('/terms-conditions')}`,
   );
   lines.push('');
   lines.push('## Process');
@@ -148,11 +155,16 @@ export function buildLlmsTxt(now = new Date()): string {
     `- [Pricing and payment schedule](${absoluteUrl('/pricing-structure')}): starting prices by room and home size, and when payments fall due`,
   );
   lines.push(
-    `- [3D visualisation](${absoluteUrl('/3d-visualisation')}): complimentary photorealistic renders on every project`,
+    `- [3D visualisation](${absoluteUrl('/3d-visualisation')}): complimentary 3D visualisation of every room`,
   );
-  lines.push(
-    `- [Lookbooks](${absoluteUrl('/lookbooks')}): downloadable PDF design catalogues`,
-  );
+  if (available.lookbooks)
+    lines.push(
+      `- [Lookbooks](${absoluteUrl('/lookbooks')}): downloadable PDF design catalogues`,
+    );
+  if (available.gallery)
+    lines.push(
+      `- [Gallery](${absoluteUrl('/gallery')}): photographs by room, with starting prices`,
+    );
   lines.push(
     `- [10-year warranty](${absoluteUrl('/warranty')}): coverage, registration and claims`,
   );
@@ -165,10 +177,16 @@ export function buildLlmsTxt(now = new Date()): string {
   lines.push('');
   lines.push('## Company pages');
   lines.push(
-    `- [About Us](${absoluteUrl('/about-us')}): founders, history, registrations`,
+    `- [About Us](${absoluteUrl('/about-us')}): founders, history${
+      SITE.registrations.gstin || SITE.registrations.cin
+        ? ', registrations'
+        : ''
+    }`,
   );
-  lines.push(`- [Reviews](${absoluteUrl('/reviews')}): client testimonials`);
-  lines.push(`- [Projects](${absoluteUrl('/projects')}): case studies`);
+  if (available.reviews)
+    lines.push(`- [Reviews](${absoluteUrl('/reviews')}): client testimonials`);
+  if (available.projects)
+    lines.push(`- [Projects](${absoluteUrl('/projects')}): case studies`);
   lines.push(`- [How it Works](${absoluteUrl('/how-it-works')})`);
   lines.push(`- [Contact](${absoluteUrl('/contact')})`);
   lines.push(`- [Privacy Policy](${absoluteUrl('/privacy-policy')})`);
@@ -223,15 +241,12 @@ function articleText(a: Article): string[] {
  * every Kolkata service page, every city, town, neighbourhood and district, and every built-in article — so a model that fetches one
  * URL has the whole site to reason over.
  */
-export function buildLlmsFullTxt(now = new Date()): string {
-  const lines: string[] = [buildLlmsTxt(now), '', '---', ''];
+export function buildLlmsFullTxt(available: LlmsAvailability = {}): string {
+  const lines: string[] = [buildLlmsTxt(available), '', '---', ''];
 
   lines.push('# About the studio', '');
   lines.push(brandStatement(), '');
-  lines.push(
-    'Our head office and manufacturing workshop are in Tangra, Kolkata. Kolkata and the rest of West Bengal are the only places we take up projects.',
-    '',
-  );
+  lines.push(`${SITE.serviceModel.hq} ${SITE.serviceModel.outstation}`, '');
   for (const f of SITE.founders)
     lines.push(
       `- ${f.name}, ${f.role}${f.credentials ? ` — ${f.credentials}` : ''}`,
