@@ -49,7 +49,12 @@ import {
 } from '@/lib/locations/content';
 import { cityAreaServed } from '@/lib/locations/schema';
 import { getDistrictByName, districtPath } from '@/lib/locations/districts';
-import { SERVICES, servicePath, serviceKolkataPath } from '@/lib/services';
+import {
+  HEADLINE_SERVICE_SLUGS,
+  SERVICES,
+  servicePath,
+  serviceKolkataPath,
+} from '@/lib/services';
 import { neighbourhoodPath } from '@/lib/locations/neighbourhoods';
 import { neighbourhoodsByZone } from '@/lib/locations/neighbourhoods/content';
 
@@ -384,6 +389,7 @@ export default async function CityPage({ params }: Props) {
         }
         rows={cityPricing()}
         note={cityPricingNote(city)}
+        compact={!isHQ}
       />
 
       {/* Services: Kolkata has its own page for each; elsewhere the general service page. */}
@@ -401,10 +407,15 @@ export default async function CityPage({ params }: Props) {
         <p className="mb-8 max-w-2xl text-sm text-black/55 sm:text-base">
           {isHQ
             ? 'Each service has a Kolkata page with the briefs, specification and questions that are particular to Kolkata homes and offices.'
-            : 'Room-wise, BHK-wise and complete home packages, plus commercial interiors, all with free 3D design.'}
+            : 'Headline services, each with its own page; the full list is on the services page.'}
         </p>
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map((svc) => (
+          {(isHQ
+            ? SERVICES
+            : SERVICES.filter((svc) =>
+                HEADLINE_SERVICE_SLUGS.includes(svc.slug),
+              )
+          ).map((svc) => (
             <li key={svc.slug}>
               <Link
                 href={isHQ ? serviceKolkataPath(svc) : servicePath(svc)}
@@ -413,9 +424,11 @@ export default async function CityPage({ params }: Props) {
                 <span className="text-sm font-semibold text-black">
                   {isHQ ? `${svc.shortName} in Kolkata` : svc.name}
                 </span>
-                <span className="mt-1 line-clamp-2 text-xs text-black/50">
-                  {svc.description}
-                </span>
+                {isHQ && (
+                  <span className="mt-1 line-clamp-2 text-xs text-black/50">
+                    {svc.description}
+                  </span>
+                )}
               </Link>
             </li>
           ))}
@@ -424,6 +437,7 @@ export default async function CityPage({ params }: Props) {
 
       <ProcessSection
         title={`How to get your ${city.name} home designed by Silver Storey`}
+        compact={!isHQ}
       />
 
       {faqs.length > 0 && (

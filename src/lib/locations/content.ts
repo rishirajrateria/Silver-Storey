@@ -134,7 +134,9 @@ export function cityPricingNote(city: Pick<CityData, 'slug' | 'name'>) {
     city.slug === HQ_CITY_SLUG
       ? 'Kolkata baseline: these figures are the starting points for a typical Kolkata home.'
       : `Kolkata baseline: we do not keep a separate price list for ${city.name}.`;
-  return `${lead} Your quote is itemised for the actual building, its access and the scope you approve. Design and 3D visualisation are free.`;
+  return city.slug === HQ_CITY_SLUG
+    ? `${lead} Your quote is itemised for the actual building, its access and the scope you approve. Design and 3D visualisation are free.`
+    : `${lead} Your quote is itemised for the actual building.`;
 }
 
 /* ────────────────────────────────────────────────────────────────────────── */

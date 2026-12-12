@@ -54,5 +54,5 @@ export function nearbyNeighbourhoods(
  * price of its own, so the note says so plainly before the table is read.
  */
 export function neighbourhoodPricingNote(n: NeighbourhoodData): string {
-  return `These are our Kolkata baseline figures, shown here for orientation; they are not a price for ${n.name} specifically. Your itemised quote reflects the actual building, the access to it and the scope you approve. Design and 3D visualisation are free.`;
+  return `Kolkata baseline figures, for orientation only. They are not a price for ${n.name}: your quote is itemised for the actual building.`;
 }

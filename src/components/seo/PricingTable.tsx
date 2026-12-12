@@ -8,11 +8,15 @@ export default function PricingTable({
   title,
   rows,
   note,
+  compact = false,
 }: {
   title: string;
   rows: PriceRow[];
   note?: string;
+  /** Three headline rows and a link to the full pricing page, for pages that must not repeat the whole table. */
+  compact?: boolean;
 }) {
+  const shown = compact ? rows.slice(0, 3) : rows;
   return (
     <section
       className="mx-auto max-w-5xl px-6 py-14 sm:py-20"
@@ -47,7 +51,7 @@ export default function PricingTable({
             </tr>
           </thead>
           <tbody className="divide-y divide-black/10">
-            {rows.map((r) => (
+            {shown.map((r) => (
               <tr key={r.key}>
                 <td className="px-5 py-3 text-black">
                   <Link
@@ -68,6 +72,16 @@ export default function PricingTable({
           </tbody>
         </table>
       </div>
+      {compact && (
+        <p className="mt-4 text-sm text-black/60">
+          <Link
+            href="/pricing-structure"
+            className="underline underline-offset-2"
+          >
+            All starting prices and payment terms
+          </Link>
+        </p>
+      )}
     </section>
   );
 }

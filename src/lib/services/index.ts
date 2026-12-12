@@ -73,7 +73,7 @@ const BASE_SERVICES: ServiceData[] = [
           'Everything needed to hand you a finished home: layout planning, modular kitchen, wardrobes and storage, false ceiling and lighting, wall finishes, loose furniture, soft furnishings and styling, plus coordination of electrical and plumbing work. You get a single itemised quote and one project manager.',
       },
       {
-        question: 'How much does full home interior design cost in India?',
+        question: 'How much does full home interior design cost in Kolkata?',
         answer:
           'Silver Storey full home packages start around ₹5.5 lakh for a compact 2BHK and typically range up to ₹25 lakh for a large 4BHK with premium finishes. Cost depends on carpet area, the number of modular units, finish grade (laminate vs. acrylic vs. veneer) and loose furniture. We share an itemised estimate before you commit.',
       },
@@ -224,7 +224,7 @@ const BASE_SERVICES: ServiceData[] = [
           'Silver Storey living room packages start at ₹2.4 lakh, covering a TV unit, false ceiling, lighting and wall finish. Adding loose furniture, panelling and premium stone cladding typically brings the total to ₹4–8 lakh.',
       },
       {
-        question: 'What is trending in living room design in India?',
+        question: 'What is trending in living room design in Kolkata?',
         answer:
           'Fluted wood panels, warm neutral palettes, curved sofas, cove-lit ceilings, large-format stone TV walls and indoor greenery are dominant. We adapt trends to your home’s light and proportions rather than copying a catalogue.',
       },
@@ -358,7 +358,7 @@ const BASE_SERVICES: ServiceData[] = [
       'bathroom interior design',
       'bathroom renovation',
       'bathroom vanity design',
-      'modern bathroom design India',
+      'modern bathroom design Kolkata',
       'bathroom remodeling cost',
     ],
     related: [
@@ -821,7 +821,7 @@ const BASE_SERVICES: ServiceData[] = [
       {
         question: 'Do you handle villa projects outside Kolkata?',
         answer:
-          'Yes. We run villa projects across India with on-site supervision, a dedicated project manager and weekly video walkthroughs for clients who live elsewhere or abroad.',
+          'Yes, across West Bengal, with on-site supervision, a dedicated project manager and weekly video walkthroughs for clients who live elsewhere or abroad. A villa project outside West Bengal is considered on request.',
       },
     ],
     keywords: [
@@ -1086,7 +1086,7 @@ const BASE_SERVICES: ServiceData[] = [
       'Luxury interior design for premium apartments, penthouses and villas — bespoke joinery, natural stone, designer lighting, automation and curated art.',
     intro: [
       'Luxury is precision, proportion and restraint. Silver Storey’s luxury studio designs homes where every junction is detailed, every material is chosen for how it ages, and every room is lit like a gallery. We work with natural stone, book-matched veneers, hand-finished metals, custom-made furniture and designer lighting, and integrate automation so the technology disappears.',
-      'Projects are led by a principal designer with a dedicated site team, and we manage sourcing from India’s best craft clusters — Jaipur stone, Saharanpur carving, Kashmir walnut, Bengal cane — to give your home a genuinely Indian luxury signature.',
+      'Projects are led by a principal designer with a dedicated site team, and we manage sourcing from craft clusters across India — Jaipur stone, Saharanpur carving, Kashmir walnut, Bengal cane — to give your home a genuinely Indian luxury signature.',
     ],
     startingPriceINR: 2500000,
     typicalRangeINR: [2500000, 15000000],
@@ -1122,7 +1122,7 @@ const BASE_SERVICES: ServiceData[] = [
       'luxury interior designer',
       'high end interior design',
       'premium home interiors',
-      'best luxury interior designers in India',
+      'luxury interior designers in Kolkata',
     ],
     related: [
       'villa-interior-design',
@@ -1161,7 +1161,7 @@ const BASE_SERVICES: ServiceData[] = [
     ],
     faqs: [
       {
-        question: 'How much does home renovation cost in India?',
+        question: 'How much does home renovation cost in Kolkata?',
         answer:
           'Partial renovations (kitchen + bathrooms + paint) typically cost ₹3–8 lakh; full renovations with flooring, rewiring and new interiors ₹10–30 lakh depending on size.',
       },
@@ -1190,6 +1190,18 @@ export const SERVICES: ServiceData[] = BASE_SERVICES.map((s) => ({
   ...s,
   faqs: [...s.faqs, ...(EXTRA_FAQS[s.slug] ?? [])],
 }));
+
+/** The services shown as links on place pages, so those pages do not repeat the full catalogue. */
+export const HEADLINE_SERVICE_SLUGS = [
+  'full-home-interiors',
+  'modular-kitchen',
+  '2bhk-interior-design',
+  '3bhk-interior-design',
+  'wardrobe-design',
+  'false-ceiling-design',
+  'bathroom-interiors',
+  'renovation-remodeling',
+];
 
 export const SERVICE_BY_SLUG: Record<string, ServiceData> = Object.fromEntries(
   SERVICES.map((s) => [s.slug, s]),

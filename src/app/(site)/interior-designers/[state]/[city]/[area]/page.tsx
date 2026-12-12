@@ -35,7 +35,11 @@ import {
   neighbourhoodPricingNote,
   neighbourhoodTitle,
 } from '@/lib/locations/neighbourhoods/content';
-import { SERVICES, serviceKolkataPath } from '@/lib/services';
+import {
+  HEADLINE_SERVICE_SLUGS,
+  SERVICES,
+  serviceKolkataPath,
+} from '@/lib/services';
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -198,16 +202,18 @@ export default async function NeighbourhoodPage({ params }: Props) {
         title={`What a project costs in ${n.name}`}
         rows={cityPricing()}
         note={neighbourhoodPricingNote(n)}
+        compact
       />
 
-      <ProcessSection title={`How a ${n.name} project runs`} />
+      <ProcessSection title={`How a ${n.name} project runs`} compact />
 
       <LinkGrid
         id="services"
         title={`Interior design services in ${city.name}`}
-        description={`Each of these has its own ${city.name} page with starting prices and what is included.`}
         columns={3}
-        items={SERVICES.map((svc) => ({
+        items={SERVICES.filter((svc) =>
+          HEADLINE_SERVICE_SLUGS.includes(svc.slug),
+        ).map((svc) => ({
           name: `${svc.shortName} in ${city.name}`,
           path: serviceKolkataPath(svc),
         }))}
