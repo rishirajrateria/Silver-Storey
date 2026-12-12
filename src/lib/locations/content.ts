@@ -2,6 +2,7 @@ import type { CityData, StateData } from './types';
 import type { FAQ } from '@/lib/seo/schema';
 import { SITE } from '@/lib/seo/site';
 import { SCOPES } from '@/lib/estimate';
+import { composeDescription, placeTitle } from './meta';
 
 /* ────────────────────────────────────────────────────────────────────────── */
 /* Formatting                                                                 */
@@ -130,13 +131,16 @@ export function priceRow(key: string): PriceRow {
  * other building is itemised for that building.
  */
 export function cityPricingNote(city: Pick<CityData, 'slug' | 'name'>) {
-  const lead =
-    city.slug === HQ_CITY_SLUG
-      ? 'Kolkata baseline: these figures are the starting points for a typical Kolkata home.'
-      : `Kolkata baseline: we do not keep a separate price list for ${city.name}.`;
   return city.slug === HQ_CITY_SLUG
-    ? `${lead} Your quote is itemised for the actual building, its access and the scope you approve. Design and 3D visualisation are free.`
-    : `${lead} Your quote is itemised for the actual building.`;
+    ? 'Kolkata baseline: these figures are the typical range for a Kolkata home. Your quote is itemised for the actual building, its access and the scope you approve. Design and 3D visualisation are free.'
+    : `Figures are the Kolkata baseline: we do not keep a separate price list for ${city.name}. Your quote is itemised for the actual building, and transport and site access for towns far from Kolkata are itemised in it.`;
+}
+
+/** Heading of the cost block: it says whose prices the table shows. */
+export function cityPricingTitle(city: Pick<CityData, 'slug' | 'name'>) {
+  return city.slug === HQ_CITY_SLUG
+    ? 'Interior design cost in Kolkata'
+    : `Indicative costs (Kolkata baseline) for a ${city.name} home`;
 }
 
 /* ────────────────────────────────────────────────────────────────────────── */
@@ -148,15 +152,32 @@ export function cityTitle(city: CityData) {
 }
 
 export function cityMetaTitle(city: CityData) {
-  return `Interior Designers in ${city.name} | Silver Storey`;
+  return placeTitle(cityTitle(city));
 }
 
 /**
- * The profile's own summary (the place-specific sentence), never a swapped
- * template; the metadata builder trims it to the SERP width.
+ * Kolkata and every town: "Interior designers in X" lead, one clause fitted
+ * from the profile summary at a boundary, and the fixed differentiator.
+ * Between 120 and 155 characters and never ends on an ellipsis.
  */
 export function cityMetaDescription(city: CityData) {
-  return city.profile?.summary ?? city.housingNote;
+  if (city.slug === HQ_CITY_SLUG)
+    return composeDescription({
+      lead: 'Interior designers in Kolkata, with our own head office and workshop in Tangra.',
+      key: `/${city.slug}`,
+    });
+  const where =
+    city.district && city.district !== city.name
+      ? `${city.name}, ${city.district} district`
+      : city.name;
+  return composeDescription({
+    lead: [
+      `Interior designers in ${where}.`,
+      `Interior designers in ${city.name}.`,
+    ],
+    source: city.profile?.summary ?? city.housingNote,
+    key: `/${city.slug}`,
+  });
 }
 
 /** The sentence under the breadcrumb on a city or town page. */
@@ -178,11 +199,16 @@ export function stateTitle(state: StateData) {
 }
 
 export function stateMetaTitle(state: StateData) {
-  return `Interior Designers in ${state.name} | Silver Storey`;
+  return placeTitle(stateTitle(state));
 }
 
 export function stateMetaDescription(state: StateData) {
-  return `Interior designers for Kolkata and ${state.name}: neighbourhoods, towns and districts, built in our Tangra workshop. Free 3D design, 45-day delivery.`;
+  return composeDescription({
+    lead: `Interior designers in Kolkata and ${state.name}.`,
+    source:
+      'Our head office and workshop are in Tangra, with a page for every Kolkata neighbourhood, town and district we take up',
+    key: `/${state.slug}`,
+  });
 }
 
 /** The paragraph under "How we work in West Bengal". */

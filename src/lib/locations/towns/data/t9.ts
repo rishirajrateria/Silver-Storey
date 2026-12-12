@@ -18,7 +18,7 @@ export const TOWNS_9: TownData[] = [
       conditions:
         'Salt in the sea wind is the main problem here. Bare steel fittings rust quickly, paint blisters, and anything fixed near a window takes the spray. We specify stainless or coated hardware, sealed board edges and washable finishes, and we steer clear of cheap hinges. The beachfront also faces cyclone season and shoreline change, so ask your building owner about past erosion.',
       logistics:
-        'A trip to Digha from Kolkata is a long one, about four to five hours on the road depending on traffic through Kolaghat and Contai. For that reason the measurement visit is booked well in advance and, where we can, paired with other coastal enquiries. Fitted units are manufactured at Tangra and trucked down together, with the fitters riding along.',
+        'A trip to Digha from Kolkata is a long one, about four to five hours on the road depending on traffic through Kolaghat and Contai. For that reason the measurement visit is booked well in advance, and if neighbours or family also have work to plan we can survey on the same trip. Fitted units are manufactured at Tangra and trucked down together, with the fitters riding along.',
       briefs: [
         'Refitting a family-run guest house with washable wardrobes, wall-mounted luggage racks and bedside storage that stands up to heavy turnover of guests.',
         'A holiday flat for a Kolkata family, with a compact kitchen, sealed storage and furniture that copes with being closed up for weeks.',
@@ -44,7 +44,7 @@ export const TOWNS_9: TownData[] = [
           question:
             'Can you refit rooms in my hotel or guest house between seasons?',
           answer:
-            'Yes, we can plan around your quiet months. After measurement and design sign-off, delivery is 45 days, and we agree an installation window with you in advance. Fixing room by room means part of the property can stay open, subject to what your own bookings and local rules allow.',
+            'Yes, we can plan around your quiet months. After measurement, delivery is within 45 days of design sign-off, and we agree an installation window with you in advance. Fixing room by room means part of the property can stay open, subject to what your own bookings and local rules allow.',
         },
         {
           question:
@@ -98,7 +98,7 @@ export const TOWNS_9: TownData[] = [
         {
           question: 'How do you get furniture to Panskura from Kolkata?',
           answer:
-            'Our Tangra workshop makes the units, and they reach you along the Kharagpur road before a crew from Kolkata fits them. Dates are agreed after the site visit, and the 45-day delivery period starts at design sign-off.',
+            'Our Tangra workshop makes the units, and they reach you along the Kharagpur road before a crew from Kolkata fits them. Dates are agreed after the site visit, and delivery is within 45 days of design sign-off.',
         },
         {
           question: 'Can you design a combined shop and home interior?',
@@ -206,7 +206,7 @@ export const TOWNS_9: TownData[] = [
           question:
             'How does a Kolkata studio manage work in a rural-edge town like Singur?',
           answer:
-            'We visit once to measure, prepare the design and itemised estimate, and build everything at the Tangra workshop. Units come by truck, and the installers travel with them. The 45-day delivery starts after you sign off the design, and we share dates early.',
+            'We visit once to measure, prepare the design and itemised estimate, and build everything at the Tangra workshop. Units come by truck, and the installers travel with them. Delivery is within 45 days of design sign-off, and we share dates early.',
         },
         {
           question:
@@ -260,7 +260,7 @@ export const TOWNS_9: TownData[] = [
         {
           question: 'How far is Amta for your installation team?',
           answer:
-            'It is a road journey of roughly two hours from Kolkata, depending on traffic and season. We schedule the visits in advance and carry out installation in planned stages. Units come from Tangra by truck, and delivery is 45 days from design sign-off.',
+            'It is a road journey of roughly two hours from Kolkata, depending on traffic and season. We schedule the visits in advance and carry out installation in planned stages. Units come from Tangra by truck, and delivery is within 45 days of design sign-off.',
         },
         {
           question: 'Can modular interiors cope with Amta humidity?',
@@ -313,7 +313,7 @@ export const TOWNS_9: TownData[] = [
         {
           question: 'Is Taki too remote for a Kolkata interior studio?',
           answer:
-            'It is a longer drive, roughly three hours, so we do not promise same-day work. After one planned site visit and design sign-off, the units are made in Tangra and travel with the installers. The 45-day delivery clock starts at sign-off, and we agree dates early.',
+            'It is a longer drive, roughly three hours, so we do not promise same-day work. After one planned site visit and design sign-off, the units are made in Tangra and travel with the installers. Delivery is within 45 days of design sign-off, and we agree dates early.',
         },
         {
           question:
@@ -368,7 +368,7 @@ export const TOWNS_9: TownData[] = [
           question:
             'How soon can interiors be finished if I live in Haringhata?',
           answer:
-            'Delivery is 45 days from sign-off. The distance is manageable, so visit dates can be set well ahead. Delays can come from late approvals, or from site conditions that need repair before fitting.',
+            'Delivery is within 45 days of design sign-off. The distance is manageable, so visit dates can be set well ahead. Delays can come from late approvals, or from site conditions that need repair before fitting.',
         },
         {
           question:

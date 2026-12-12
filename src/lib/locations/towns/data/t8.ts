@@ -104,7 +104,7 @@ export const TOWNS_8: TownData[] = [
         {
           question: 'How long does a complete interior take?',
           answer:
-            'The 45-day delivery period starts at design sign-off, not at site measurement. Because our team travels from Kolkata, we agree installation dates with you in advance. Delays in site readiness, such as unfinished plastering or wiring, can push the schedule, and we tell you early if that looks likely.',
+            'Delivery is within 45 days of design sign-off, not at site measurement. Because our team travels from Kolkata, we agree installation dates with you in advance. Delays in site readiness, such as unfinished plastering or wiring, can push the schedule, and we tell you early if that looks likely.',
         },
       ],
     },
@@ -157,7 +157,7 @@ export const TOWNS_8: TownData[] = [
           question:
             'Is there a warranty if the units are installed so far away?',
           answer:
-            'Yes, the warranty covers a home here as it does in Kolkata: ten years on modular components and workmanship. If something needs attention, a visit is arranged from Kolkata and the date is agreed with you, since the journey north is long.',
+            'Yes, the warranty is the same as in Kolkata: ten years on modular components and workmanship. If something needs attention, a visit is arranged from Kolkata and the date is agreed with you, since the journey north is long. Labour, installation and transport charges on a claim are not covered by the warranty, so for a distant town ask us for the written terms first.',
         },
       ],
     },
@@ -212,7 +212,7 @@ export const TOWNS_8: TownData[] = [
         {
           question: 'Will the delivery vehicle reach my lane?',
           answer:
-            'Many lanes are steep and narrow, so we ask about access during the site visit. Units can be moved in flat-packed sections and carried the final stretch, with extra time planned for it. Planned delivery follows the 45 days from sign-off, with spare days allowed for hill roads and weather.',
+            'Many lanes are steep and narrow, so we ask about access during the site visit. Units can be moved in flat-packed sections and carried the final stretch, with extra time planned for it. Delivery is within 45 days of design sign-off; for a hill site the installation dates are agreed in writing in the estimate.',
         },
       ],
     },
@@ -264,7 +264,7 @@ export const TOWNS_8: TownData[] = [
         {
           question: 'Is the 10-year warranty valid in the hills?',
           answer:
-            'Yes. The warranty on modular components and workmanship applies wherever we install. Any repair visit from Kolkata has to be scheduled, particularly in the hills where roads can close, so we agree on a time with you rather than promising a quick call-out.',
+            'Yes. The 10-year warranty on modular components and workmanship applies to what we install. Any repair visit from Kolkata has to be scheduled, particularly in the hills where roads can close, so we agree on a time with you rather than promising a quick call-out. Labour, installation and transport charges on a claim are not covered by the warranty, so for a distant town ask us for the written terms first.',
         },
       ],
     },

@@ -58,7 +58,7 @@ export const TOWNS_1: TownData[] = [
           question:
             'How do modular units reach Barasat from your Tangra workshop?',
           answer:
-            'Panels and carcasses are made in Tangra, packed and sent by road, then assembled on site by our team. We agree a delivery day beforehand so someone is home and the lift or staircase is free. Work completes within 45 days of design sign-off.',
+            'Panels and carcasses are made in Tangra, packed and sent by road, then assembled on site by our team. We agree a delivery day beforehand so someone is home and the lift or staircase is free. Delivery is within 45 days of design sign-off.',
         },
       ],
     },
@@ -168,7 +168,7 @@ export const TOWNS_1: TownData[] = [
           question:
             'How are old joint-family houses handled when several people share the decision?',
           answer:
-            'We prepare one itemised estimate and a 3D design, so everyone sees the same plan. Changes are noted before sign-off, and the 45-day delivery period starts only after the design is approved. A written scope avoids later disagreement over rooms or finishes.',
+            'We prepare one itemised estimate and a 3D design, so everyone sees the same plan. Changes are noted before sign-off, and delivery is within 45 days of design sign-off. A written scope avoids later disagreement over rooms or finishes.',
         },
       ],
     },
@@ -275,7 +275,7 @@ export const TOWNS_1: TownData[] = [
         {
           question: 'Do you take on small jobs, like one kitchen, in Titagarh?',
           answer:
-            'Yes. We take up single rooms as well as full homes. After measurement you get an itemised estimate for just that room, and the 45-day delivery window after design sign-off applies to it as well.',
+            'Yes. We take up single rooms as well as full homes. After measurement you get an itemised estimate for just that room, and delivery is within 45 days of design sign-off for that room as well.',
         },
         {
           question:
@@ -395,7 +395,7 @@ export const TOWNS_1: TownData[] = [
           question:
             'Will you take on a single bedroom in Panihati or only whole houses?',
           answer:
-            'We take both. For one bedroom we measure the room, quote it on its own and keep to the same 45-day delivery after design sign-off. A whole-flat project is itemised room by room, so you can see what each room costs before you decide the scope.',
+            'We take both. For one bedroom we measure the room, quote it on its own and keep to the same delivery: within 45 days of design sign-off. A whole-flat project is itemised room by room, so you can see what each room costs before you decide the scope.',
         },
       ],
     },

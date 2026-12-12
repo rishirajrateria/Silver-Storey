@@ -148,7 +148,7 @@ export const TOWNS_5: TownData[] = [
           question:
             'We live in a builder-floor house in Ranaghat. Can you work floor by floor?',
           answer:
-            'Yes. Many families here finish one floor at a time. We prepare an itemised estimate for the floor you want first and keep the style and materials consistent, so later floors match. Delivery is 45 days from design sign-off for each agreed scope.',
+            'Yes. Many families here finish one floor at a time. We prepare an itemised estimate for the floor you want first and keep the style and materials consistent, so later floors match. Delivery is within 45 days of design sign-off for each agreed scope.',
         },
         {
           question:
@@ -326,7 +326,7 @@ export const TOWNS_5: TownData[] = [
         {
           question: 'Does festival crowding affect when work can be done?',
           answer:
-            'It can. Roads and lanes get heavy around Rash Purnima and other major festivals, which affects deliveries. We plan visits in advance and avoid those peak days. Delivery is 45 days from design sign-off, and we agree dates with you so family events are not disrupted.',
+            'It can. Roads and lanes get heavy around Rash Purnima and other major festivals, which affects deliveries. We plan visits in advance and avoid those peak days. Delivery is within 45 days of design sign-off, and we agree dates with you so family events are not disrupted.',
         },
         {
           question: 'Is the river a risk for ground-floor interiors?',

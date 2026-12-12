@@ -215,7 +215,7 @@ export const NORTH_NEIGHBOURHOODS: NeighbourhoodData[] = [
     style:
       'Understated, practical interiors suit Baranagar. Light colours help rooms with limited sunlight, and moisture-tolerant materials matter more here than ornate detailing. Simple, well-ventilated storage with easy-to-clean surfaces keeps homes comfortable through the humid months.',
     landmarks: ['Barrackpore Trunk Road', 'Baranagar Math'],
-    nearby: ['sinthee', 'shyambazar', 'belgharia', 'nagerbazar'],
+    nearby: ['sinthee', 'shyambazar', 'belgharia', 'nagerbazar', 'dunlop'],
     faqs: [
       {
         question:
@@ -334,7 +334,7 @@ export const NORTH_NEIGHBOURHOODS: NeighbourhoodData[] = [
     style:
       'Light finishes, mirrors and slim profiles help narrow rooms feel less cramped. Furniture with built-in storage works better here than free-standing pieces, and a restrained colour scheme keeps small spaces calm even on a noisy main road.',
     landmarks: ['Sinthee More crossing', 'B.T. Road'],
-    nearby: ['baranagar', 'shyambazar', 'belgharia', 'nagerbazar'],
+    nearby: ['baranagar', 'shyambazar', 'belgharia', 'nagerbazar', 'dunlop'],
     faqs: [
       {
         question:
@@ -388,7 +388,7 @@ export const NORTH_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'Streets within Bangur’s blocks are generally more regular than in the older north Kolkata lanes, which helps a delivery vehicle get close. Parking space varies by lane and building, and many independent houses have narrow stairs and no lift. Apartment blocks may or may not have one. We confirm all this at the site visit.',
     style:
       'A refined, understated style suits Bangur: neutral palettes, quality timber tones and clean lines. Owners who are updating older family homes often keep a few heirloom pieces, and we design joinery to sit around them instead of competing with them.',
-    landmarks: ['Bangur Avenue', 'VIP Road'],
+    landmarks: ['VIP Road'],
     nearby: ['lake-town', 'dum-dum-park', 'kestopur', 'vip-road', 'nagerbazar'],
     faqs: [
       {
@@ -500,7 +500,7 @@ export const NORTH_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'Traffic around the Ultadanga crossing is heavy for much of the day, and roadside stopping is brief. Many buildings have a shared staircase and may lack a lift. Where lanes flood in heavy rain, deliveries are best planned for dry days. We check access, stair width and floor level during the site visit and plan around them.',
     style:
       'Durable, moisture-tolerant finishes and uncluttered layouts work best. Light wall colours and good lighting help rooms in crowded buildings feel open, and wall-mounted or raised furniture is easier to live with where floors occasionally get wet.',
-    landmarks: ['Ultadanga crossing', 'VIP Road', 'Ultadanga Main Road'],
+    landmarks: ['Ultadanga crossing', 'VIP Road'],
     nearby: [
       'kankurgachi',
       'maniktala',

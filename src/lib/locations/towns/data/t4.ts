@@ -62,7 +62,7 @@ export const TOWNS_4: TownData[] = [
         {
           question: 'How long does delivery take for a home in Chandannagar?',
           answer:
-            'From design sign-off, delivery is 45 days. The units come out of our Tangra workshop and a crew comes up for installation. Should an old wall need repair first, or a lane stop the truck, we say so early so the schedule stays honest.',
+            'Delivery is within 45 days of design sign-off. The units come out of our Tangra workshop and a crew comes up for installation. Should an old wall need repair first, or a lane stop the truck, we say so early so the schedule stays honest.',
         },
       ],
     },
@@ -446,7 +446,7 @@ export const TOWNS_4: TownData[] = [
           question:
             'Is delivery to Dankuni quicker than to farther Hooghly towns?',
           answer:
-            'The drive is shorter than to farther Hooghly towns, which can help with visits and snagging. The timeline is still 45 days from design sign-off, and actual progress depends on society approvals and how ready the flat is.',
+            'The drive is shorter than to farther Hooghly towns, which can help with visits and snagging. Delivery is still within 45 days of design sign-off, and actual progress depends on society approvals and how ready the flat is.',
         },
       ],
     },

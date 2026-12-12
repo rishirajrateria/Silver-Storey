@@ -38,7 +38,7 @@ export const X_EAST_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'Lanes off the main road can be narrow and busy with goods vehicles, so we agree delivery times in advance. Many buildings of this size have no lift, so boards are carried up by hand. Our workshop is a short drive away, which helps with quick adjustments. Check parking and any building rules at the site visit.',
     style:
       'Practical, hard-wearing choices suit this part of the city: laminates and boards that wipe clean, light colours that bounce daylight into small rooms, and full-height storage. Simple lines work better than heavy mouldings in homes where space is tight.',
-    landmarks: ['Topsia Road'],
+    landmarks: [],
     nearby: ['tangra', 'tiljala', 'chingrighata', 'park-circus', 'em-bypass'],
     faqs: [
       {
@@ -98,7 +98,7 @@ export const X_EAST_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'Roads inside the locality are narrow and busy, so bigger vehicles may have to wait at the nearest wide point and panels are carried the rest of the way. Many houses have steep, narrow staircases, which limits the size of boards we can take up in one piece. We confirm entry routes and any neighbour or society conditions at the site measurement, then plan cutting and assembly to match.',
     style:
       'Bright, simple interiors make narrow homes feel wider: pale walls, mirror or glass accents near the entrance and fitted storage that avoids sticking out. Pick fewer, larger pieces over many small ones so the room still has walking space.',
-    landmarks: ['Tiljala Road'],
+    landmarks: [],
     nearby: [
       'park-circus',
       'topsia',
@@ -163,7 +163,7 @@ export const X_EAST_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'Internal roads are mostly single-lane with parked cars and two-wheelers along both sides, so we plan deliveries for off-peak hours where possible. Newer blocks usually have a lift, but we measure it before ordering long panels. Smaller buildings may have none. Check with your society about material-movement hours and any deposit they require before work begins.',
     style:
       'Clean, modern interiors with warm lighting work well here, especially where ceilings are lower. Light wood tones, handle-less cabinets and a single accent wall give a tidy look without crowding the room.',
-    landmarks: ['Picnic Garden Road'],
+    landmarks: [],
     nearby: [
       'tiljala',
       'topsia',
@@ -289,7 +289,7 @@ export const X_EAST_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'Lanes are narrow and buildings sit close together, so material is often unloaded on the main road and carried the last stretch. Older staircases can be steep and tight. Before any demolition, check shared-wall and shared-drain arrangements with neighbours. Stair widths and door heights are noted at the site measurement.',
     style:
       'Functional and tidy suits this area: fitted storage, wipe-clean laminates and soft white or pale-grey walls that reflect light in rooms that have small windows. A little wood grain adds warmth without making the room feel heavy.',
-    landmarks: ['Narkeldanga Main Road'],
+    landmarks: [],
     nearby: ['phoolbagan', 'beliaghata', 'ultadanga', 'maniktala', 'sealdah'],
     faqs: [
       {

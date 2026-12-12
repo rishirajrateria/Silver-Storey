@@ -38,7 +38,7 @@ export const TOWNS_6: TownData[] = [
           question:
             'Is it practical to get modular furniture made in Kolkata and fitted in Memari?',
           answer:
-            'Yes. The carpentry is made at our Tangra workshop, trucked to Memari and installed by our crew. We confirm the road route first and agree a delivery window with you, and the 45 days run from design sign-off.',
+            'Yes. The carpentry is made at our Tangra workshop, trucked to Memari and installed by our crew. We confirm the road route first and agree a delivery window with you, and delivery is within 45 days of design sign-off.',
         },
         {
           question:
@@ -104,7 +104,7 @@ export const TOWNS_6: TownData[] = [
           question:
             'Do you cover Raniganj as well as Asansol and Durgapur in one visit?',
           answer:
-            'We can often plan measurement visits in this belt on the same trip, since the three towns lie along one rail and highway corridor. We confirm dates ahead rather than promising same-day service. Share the address and building type for a visit window.',
+            'If you and a neighbour in this belt both have work to plan, we can measure on the same trip, since the three towns lie along one rail and highway corridor. We confirm dates ahead rather than promising same-day service. Share the address and building type for a visit window.',
         },
         {
           question:
@@ -131,7 +131,7 @@ export const TOWNS_6: TownData[] = [
       conditions:
         'Red laterite soil drains well, so standing water is less of a worry than in the delta, but summers are hot and rainless for long spells, and the monsoon arrives in sharp, heavy bursts. Termites are common in laterite country, so we ask about previous infestation and suggest anti-termite treatment before timber or plywood goes in. Roof and parapet seepage after rains is worth checking.',
       logistics:
-        'Suri is roughly four hours from Kolkata by road, more in slow traffic. We book measurement ahead, sometimes on the same trip as a Bolpur visit. Units are made at Tangra, trucked over and fitted by installers from Kolkata. There is no Suri office.',
+        'Suri is roughly four hours from Kolkata by road, more in slow traffic. We book measurement ahead, on the same trip if you and a Bolpur household both have work to plan. Units are made at Tangra, trucked over and fitted by installers from Kolkata. There is no Suri office.',
       briefs: [
         'Floor-to-ceiling shelving and a wide desk for a lawyer or teacher who keeps case files or exam papers at home.',
         'A modular kitchen for a home where cooking is mostly traditional, with strong chimney provision and deep storage.',
@@ -433,7 +433,7 @@ export const TOWNS_6: TownData[] = [
       briefs: [
         'Freestanding wardrobes and a kitchen rack system for a railway quarter that must be moved out on transfer.',
         'Compact storage and a study area for a retired railway family in their own house.',
-        'Soundproofing-minded bedrooms with heavier curtains and sealed windows for a home beside the tracks.',
+        'Bedrooms with sound-reducing details, heavier curtains and sealed windows for a home beside the tracks.',
         'Opening up an old kitchen into the dining room in a privately owned house.',
       ],
       style:

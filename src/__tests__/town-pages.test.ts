@@ -260,7 +260,9 @@ describe('town registry', () => {
       expect(cityMetaTitle(c)).toBe(
         `Interior Designers in ${t.name} | Silver Storey`,
       );
-      expect(cityMetaDescription(c)).toBe(t.profile.summary);
+      expect(cityMetaDescription(c)).toContain(
+        `Interior designers in ${t.name}`,
+      );
       titles.add(cityMetaTitle(c));
     }
     expect(titles.size).toBe(TOWNS.length);

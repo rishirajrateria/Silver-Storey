@@ -142,7 +142,7 @@ export const X_SOUTH_EAST_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'Approach roads vary and heavy rain can make some lanes muddy, so we plan deliveries for drier days where possible. Newer apartment buildings often have a lift and some open parking, but check with your society. Houses reached by narrower lanes may need smaller vehicles for panels.',
     style:
       'A fresh, light palette suits newer flats here, with simple handle-less fronts, pale woods and a clear separation between living and sleeping zones. Because damp is a real concern, we favour laminates and finishes that tolerate humidity over thin veneers.',
-    landmarks: ['Garia'],
+    landmarks: [],
     nearby: ['nayabad', 'garia', 'mukundapur', 'ganguly-bagan'],
     faqs: [
       {
@@ -194,7 +194,7 @@ export const X_SOUTH_EAST_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'The lanes are laid out regularly but are not wide, and kerbside parking can narrow them further. Small buildings usually have no lift or only a compact one, so we plan for panels to be carried up stairs. For redeveloped blocks, check the society for working-hour limits. A site visit will confirm the best time for deliveries.',
     style:
       'Homes in a settled colony like this suit warm, homely interiors: wood-tone laminates, soft off-white walls and tidy built-in storage. Modest-sized rooms look larger with a single colour family and few visible handles.',
-    landmarks: ['Santoshpur'],
+    landmarks: [],
     nearby: ['santoshpur', 'baghajatin', 'regent-park', 'jadavpur'],
     faqs: [
       {
@@ -251,7 +251,7 @@ export const X_SOUTH_EAST_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'Bosepukur Road can be crowded at busy times, and the side lanes off it are narrower. Delivery vehicles may have to wait for a gap, so early-morning or midday slots are worth requesting. Mixed-use buildings may have no lift. Check your building rules and note any restrictions on loading near shops.',
     style:
       'A grounded, slightly traditional palette works well here: teak-toned laminates, cream walls and brass-finish handles. In flats above shops, light colours and good layered lighting make smaller rooms feel more open.',
-    landmarks: ['Bosepukur Road'],
+    landmarks: [],
     nearby: ['kasba', 'rajdanga', 'ruby-more', 'anandapur', 'em-bypass'],
     faqs: [
       {
@@ -307,7 +307,7 @@ export const X_SOUTH_EAST_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'Estates and larger complexes typically have gates, security and set rules about contractor entry, so we ask for permission letters early. Lifts are common in newer buildings, though service lift use may need booking. Rajdanga Main Road can be busy at peak hours, so we avoid scheduling large deliveries then.',
     style:
       'Interiors here tend to be calm and practical: warm greys, light woods and clear, uncluttered storage. Families with children value washable surfaces and rounded corners, so we favour durable laminates over delicate finishes.',
-    landmarks: ['Rajdanga Main Road'],
+    landmarks: [],
     nearby: ['kasba', 'bosepukur', 'ruby-more', 'anandapur', 'em-bypass'],
     faqs: [
       {
@@ -359,7 +359,7 @@ export const X_SOUTH_EAST_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'Lanes can be very tight, and some end in a turn too sharp for a regular truck. We often use small vehicles and carry materials the last stretch. Houses rarely have a lift. Neighbours may need notice for noisy work, and heavy rain can leave low sections of a lane wet. We settle these points at the site visit.',
     style:
       'Small, deep rooms benefit from light colours, mirrors and storage that rises to the ceiling. Simple flat-front cabinets keep the eye calm, and a single wood tone across rooms makes a modest flat feel more connected.',
-    landmarks: ['Naktala'],
+    landmarks: [],
     nearby: ['naktala', 'garia', 'regent-park', 'netaji-nagar', 'panchasayar'],
     faqs: [
       {

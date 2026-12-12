@@ -12,7 +12,6 @@ import {
   placesInDistrict,
 } from '@/lib/locations/districts/content';
 import { CITY_BY_SLUG, STATE_BY_SLUG } from '@/lib/locations';
-import { fitDescription } from '@/lib/seo/metadata';
 import {
   bannedHits,
   inRange,
@@ -172,11 +171,18 @@ describe('district page helpers', () => {
     );
   });
 
-  it('use the entry summary as the description', () => {
-    const d = { ...sample, summary: 'A short district summary.' };
-    expect(fitDescription(districtMetaDescription(d))).toBe(d.summary);
+  it('compose the description from a lead, the summary and a fixed tail', () => {
+    const d = {
+      ...sample,
+      summary: 'Sample is a quiet district on the river plain.',
+    };
+    const text = districtMetaDescription(d);
+    expect(text).toMatch(/^Interior designers in Sample/);
+    expect(text).toContain('Sample is a quiet district on the river plain.');
+    expect(text.length).toBeGreaterThanOrEqual(120);
+    expect(text.length).toBeLessThanOrEqual(155);
     expect(districtMetaTitle(d)).toBe(
-      'Interior Designers in Sample District, West Bengal | Silver Storey',
+      `Interior Designers in ${d.name} District | Silver Storey`,
     );
   });
 

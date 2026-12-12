@@ -53,7 +53,7 @@ export const TOWNS_7: TownData[] = [
           question:
             'How do you get furniture to Jangipur from Kolkata without damage?',
           answer:
-            'Units are built and finished at our Tangra workshop, packed flat or in sections and trucked by road. Our installation team travels with the delivery and assembles on site, so parts are not handed over loose. Delivery follows the 45-day schedule after design sign-off.',
+            'Units are built and finished at our Tangra workshop, packed flat or in sections and trucked by road. Our installation team travels with the delivery and assembles on site, so parts are not handed over loose. Delivery is within 45 days of design sign-off.',
         },
         {
           question:
@@ -134,7 +134,7 @@ export const TOWNS_7: TownData[] = [
       conditions:
         "Shallow groundwater and the Mahananda's seasonal swings mean low plots can weep damp through floors. Add mango-season humidity and unsealed wood attracts mould and borers. Our answer is to lift base units on plinths, seal every cut edge and keep wardrobes slightly off the wall, after checking the floor and wall for seepage on the day of the survey.",
       logistics:
-        'Chanchal is far up the north Bengal road, usually eight hours or more from Tangra and longer in heavy traffic. For that reason we fix the survey date with you well ahead and try to bundle it with other Malda or Dinajpur appointments. After design sign-off, the finished units leave the workshop by truck, and fitters stay on site until everything is installed and checked.',
+        'Chanchal is far up the north Bengal road, usually eight hours or more from Tangra and longer in heavy traffic. For that reason we fix the survey date with you well ahead and plan the trip around your availability; if neighbours or family also have work to plan, we can survey on the same trip. After design sign-off, the finished units leave the workshop by truck, and fitters stay on site until everything is installed and checked.',
       briefs: [
         'A modular kitchen and wardrobes in the living quarters above a family shop, kept separate from the commercial area.',
         'Raised storage and moisture-resistant bathroom vanities, planned for a home standing low, near the river.',
@@ -225,7 +225,7 @@ export const TOWNS_7: TownData[] = [
           question:
             'Is there a warranty on furniture that is installed so far from Kolkata?',
           answer:
-            'Yes. Every installation carries the 10-year warranty on modular components and workmanship, whatever the distance. Fitted items are listed in the signed estimate, which makes any later claim straightforward. If something goes wrong, tell us and we will arrange a visit.',
+            'Yes. The 10-year warranty on modular components and workmanship applies to the fitted items, which are listed in the signed estimate, so any later claim is straightforward. If something goes wrong, tell us and we will agree a visit date. Labour, installation and transport charges on a claim are not covered by the warranty, so for a distant town ask us for the written terms first. See the warranty page for the full terms.',
         },
       ],
     },
@@ -329,7 +329,7 @@ export const TOWNS_7: TownData[] = [
           question:
             'Will it take longer to deliver to Balurghat than to Kolkata?',
           answer:
-            'The 45-day timeline starts after design sign-off and covers making and delivery. The journey is long, so we plan dispatch and installation dates with you beforehand. Anything affecting the schedule, such as access problems or delayed civil work, is flagged early.',
+            'Delivery is within 45 days of design sign-off, and that covers making and transport. The journey is long, so we plan dispatch and installation dates with you beforehand. Anything affecting the schedule, such as access problems or delayed civil work, is flagged early.',
         },
         {
           question:
@@ -390,7 +390,7 @@ export const TOWNS_7: TownData[] = [
           question:
             'Is there any local help for repairs if something needs attention after installation?',
           answer:
-            'We have no office in Dinhata, so repairs are arranged from Kolkata and the team travels. The 10-year warranty covers modular components and workmanship. Tell us the issue, send photographs, and we will agree a visit date rather than promising same-day service.',
+            'We have no office in Dinhata, so repairs are arranged from Kolkata and the team travels. The 10-year warranty covers modular components and workmanship. Tell us the issue, send photographs, and we will agree a visit date rather than promising same-day service. Labour, installation and transport charges on a claim are not covered by the warranty, so for a distant town ask us for the written terms first.',
         },
       ],
     },
@@ -442,7 +442,7 @@ export const TOWNS_7: TownData[] = [
         {
           question: 'How long will it take for units to reach Tufanganj?',
           answer:
-            'Forty-five days from design sign-off is the delivery target, and that includes making and transport. As the route is long, we confirm the fitting date with you first. If monsoon weather affects the roads, we say so early and rebook the visit.',
+            'Delivery is within 45 days of design sign-off, and that covers making and transport. As the route is long, we confirm the fitting date with you first. If monsoon weather affects the roads, we say so early and rebook the visit.',
         },
         {
           question: 'Can I start with one room and add more later?',
@@ -504,7 +504,7 @@ export const TOWNS_7: TownData[] = [
         {
           question: 'What warranty applies if the project is in the Dooars?',
           answer:
-            'Our warranty runs 10 years on modular parts and our workmanship, in the Dooars as anywhere else. The itemised estimate names the branded materials used. If a fault appears, send photographs first, and we then plan the trip properly.',
+            'Our warranty runs 10 years on modular parts and our workmanship. The itemised estimate names the branded materials used. If a fault appears, send photographs first, and we then plan the trip properly. Labour, installation and transport charges on a claim are not covered by the warranty, so for a distant town ask us for the written terms first. See the warranty page for the full terms.',
         },
       ],
     },

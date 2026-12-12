@@ -46,7 +46,7 @@ export const TOWNS_2: TownData[] = [
           question:
             'How does delivery work when your workshop is in Tangra, Kolkata?',
           answer:
-            'Cabinetry is fabricated in Tangra and driven out, and our crew fits it in your home. Design sign-off starts a 45-day delivery clock. Since everyone comes from Kolkata, measurement and fitting dates are agreed with you well ahead.',
+            'Cabinetry is fabricated in Tangra and driven out, and our crew fits it in your home. Delivery is within 45 days of design sign-off. Since everyone comes from Kolkata, measurement and fitting dates are agreed with you well ahead.',
         },
         {
           question:
@@ -205,7 +205,7 @@ export const TOWNS_2: TownData[] = [
           question:
             'Can you work in Basirhat if the road from Kolkata is bad after rain?',
           answer:
-            'We plan around it. Site visits and deliveries are scheduled with a margin, and we check the weather and road situation before dispatching a truck. The 45-day delivery period starts at design sign-off, and we tell you early if a prolonged spell of rain is likely to push a date.',
+            'We plan around it. Site visits and deliveries are scheduled with a margin, and we check the weather and road situation before dispatching a truck. Delivery is within 45 days of design sign-off, and we tell you early if a prolonged spell of rain is likely to push a date.',
         },
         {
           question:
@@ -368,7 +368,7 @@ export const TOWNS_2: TownData[] = [
           question:
             'My flat in Sonarpur is new. Can modular work start straight after possession?',
           answer:
-            'We usually advise a short wait, because fresh plaster and floor screeds can still hold moisture that damages boards. We measure, design and finalise the estimate in that time. The within-45-days delivery promise after design sign-off still applies, so the schedule can be kept.',
+            'We usually advise a short wait, because fresh plaster and floor screeds can still hold moisture that damages boards. We measure, design and finalise the estimate in that time. Delivery is still within 45 days of design sign-off, so the schedule can be kept.',
         },
         {
           question:
@@ -380,7 +380,7 @@ export const TOWNS_2: TownData[] = [
           question:
             'Is it easier to work with a Kolkata studio here than elsewhere in the district?',
           answer:
-            'Often yes, as the belt is close to our Tangra workshop and visits are simpler to arrange than in distant towns. We still plan ahead. Each project follows the same steps: free consultation, site measurement, itemised estimate, 3D visualisation, then delivery within 45 days of sign-off.',
+            'Often yes, as the belt is close to our Tangra workshop and visits are simpler to arrange than in distant towns. We still plan ahead. Each project follows the same steps: free consultation, site measurement, itemised estimate, 3D visualisation, then delivery within 45 days of design sign-off.',
         },
         {
           question:

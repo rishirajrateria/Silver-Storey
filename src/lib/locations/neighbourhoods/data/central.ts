@@ -30,7 +30,7 @@ export const CENTRAL_NEIGHBOURHOODS: NeighbourhoodData[] = [
     briefs: [
       'Replace old wiring and concealed pipework behind new wardrobes and kitchen units in a flat that has not been renovated for decades.',
       'Fit a modular kitchen into a long, narrow original kitchen without blocking the window or the older ventilation duct.',
-      'Soundproof a bedroom facing the street so late-evening traffic and restaurant noise do not reach the bed.',
+      'Reduce late-evening traffic and restaurant noise in a bedroom facing the street.',
       'Use the high ceiling for a loft above wardrobes and a mezzanine-style study corner.',
     ],
     access:
@@ -43,7 +43,7 @@ export const CENTRAL_NEIGHBOURHOODS: NeighbourhoodData[] = [
       "St. Xavier's College",
       'Park Street metro station',
     ],
-    nearby: ['entally', 'ballygunge', 'bhowanipore', 'hazra'],
+    nearby: ['entally', 'ballygunge', 'bhowanipore', 'hazra', 'chowringhee'],
     faqs: [
       {
         question:
@@ -71,9 +71,9 @@ export const CENTRAL_NEIGHBOURHOODS: NeighbourhoodData[] = [
     slug: 'tangra',
     name: 'Tangra',
     city: 'kolkata',
-    zone: 'Central Kolkata',
+    zone: 'East Kolkata',
     summary:
-      'Tangra lies in eastern central Kolkata, known for its Chinese food and its small factories and godowns. It is also where Silver Storey has its head office and in-house workshop.',
+      'Tangra lies in eastern Kolkata, known for its Chinese food and its small factories and godowns. It is also where Silver Storey has its head office and in-house workshop.',
     housingStock:
       'Tangra is a working neighbourhood of small factories, godowns, older low-rise houses and apartment blocks that have been added over the years. Many homes are modest family buildings, some with a shop or workshop on the ground floor, and a number of newer apartment buildings stand beside them. Services vary a great deal from lane to lane, and some lanes may hold water after heavy monsoon rain, so ask neighbours how yours behaves. Owners often renovate in phases while still living in the house.',
     homes: [
@@ -162,11 +162,7 @@ export const CENTRAL_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'Several roads around Entally are crowded and lanes can be tight, so large delivery vehicles may have to stop some distance from the building and materials be carried in. Many older buildings have narrow stairs and no lift, so prefabricated pieces are cut to carry-friendly sizes. Parking is scarce and neighbours are close, so working hours and noise should be agreed with the association and nearby residents before work begins.',
     style:
       'Space-saving, light-coloured interiors work best: pale laminates, simple handles, built-in storage that goes up to the ceiling and a few mirrors or glossy fronts to bounce light into small rooms.',
-    landmarks: [
-      'Sealdah station (nearby)',
-      'Entally Market',
-      'Beniapukur area',
-    ],
+    landmarks: ['Sealdah station (nearby)', 'Entally Market'],
     nearby: ['tangra', 'park-street', 'beliaghata', 'phoolbagan', 'maniktala'],
     faqs: [
       {
@@ -229,7 +225,6 @@ export const CENTRAL_NEIGHBOURHOODS: NeighbourhoodData[] = [
     landmarks: [
       'Hazra Road crossing',
       'Kalighat Temple (nearby)',
-      'Chetla area',
       'Jatin Das Park metro station (nearby)',
     ],
     nearby: [
@@ -297,11 +292,7 @@ export const CENTRAL_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'Lanes off Lansdowne Road are generally quieter than the main roads, but they can still be narrow and lined with parked cars. Many buildings have a small lift or none, and older blocks may allow only certain hours for deliveries. Ask your association whether a deposit or notice is required for renovation. Because roads can fill at peak hours, deliveries are scheduled for the middle of the day when possible.',
     style:
       'Quiet, refined interiors suit these streets: soft neutrals, natural wood finishes, tidy handle-less cabinets and softer lighting. Interiors should feel settled rather than showy, in keeping with an established residential area.',
-    landmarks: [
-      'Lansdowne Road',
-      'Sarat Bose Road (nearby)',
-      'Rashbehari Avenue (nearby)',
-    ],
+    landmarks: ['Sarat Bose Road (nearby)', 'Rashbehari Avenue (nearby)'],
     nearby: [
       'rashbehari',
       'southern-avenue',
@@ -335,9 +326,9 @@ export const CENTRAL_NEIGHBOURHOODS: NeighbourhoodData[] = [
     slug: 'maniktala',
     name: 'Maniktala',
     city: 'kolkata',
-    zone: 'Central Kolkata',
+    zone: 'East Kolkata',
     summary:
-      'Maniktala is a long-established, busy neighbourhood in north-central Kolkata, around the Maniktala Main Road and its market, with older homes and apartment blocks sitting close to the Circular Canal and the Ultadanga side.',
+      'Maniktala is a long-established, busy neighbourhood in east-central Kolkata, around the Maniktala Main Road and its market, with older homes and apartment blocks sitting close to the Circular Canal and the Ultadanga side.',
     housingStock:
       'Maniktala has dense older housing: family-owned multi-storey buildings, partitioned floors and some newer apartments built on small plots. Many homes have been in the same families for generations, and layouts can be a patchwork of additions. Walls may be damp near the canal side and in older lanes, and wiring is often dated. Renovations are often partial: a kitchen one year, a bathroom the next, then bedrooms.',
     homes: [
@@ -367,12 +358,7 @@ export const CENTRAL_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'The main road is congested and lanes around Maniktala are tight, with market traffic and parked two-wheelers. Large vehicles may stop at the nearest point and materials are carried in, which suits our prefabricated pieces. Check whether your building has a service stair or only a single shared one. Because of the dense surroundings, agree working hours with neighbours and your association in advance, and expect deliveries to be timed away from market peaks.',
     style:
       'Simple, durable interiors suit these homes: lighter laminates to brighten rooms, practical storage, easy-clean kitchen surfaces and a consistent colour scheme across rooms that were added or finished at different times, so the home reads as one.',
-    landmarks: [
-      'Maniktala Main Road',
-      'Maniktala Market',
-      'Ultadanga (nearby)',
-      'Circular Canal (nearby)',
-    ],
+    landmarks: ['Maniktala Market', 'Circular Canal (nearby)'],
     nearby: [
       'phoolbagan',
       'kankurgachi',
@@ -406,7 +392,7 @@ export const CENTRAL_NEIGHBOURHOODS: NeighbourhoodData[] = [
     slug: 'em-bypass',
     name: 'EM Bypass',
     city: 'kolkata',
-    zone: 'Central Kolkata',
+    zone: 'East Kolkata',
     summary:
       'The Eastern Metropolitan Bypass is the long road running along the eastern edge of Kolkata, lined with hospitals, malls, hotels and many newer housing complexes that stretch from Ultadanga down towards Mukundapur and the Garia side.',
     housingStock:
@@ -438,12 +424,8 @@ export const CENTRAL_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'Large complexes along the Bypass generally have security gates, goods lifts or service lifts and a visitor registration process, but the rules differ by complex. Many require material passes, fixed working hours and sometimes a deposit. Because the main road is busy, vehicle timing matters, so deliveries are booked in advance with the complex’s management. We carry out the measurement visit first to confirm which lift and entrance to use.',
     style:
       'Contemporary, clean-lined interiors suit these newer apartments: handle-less shutters, soft neutrals, practical finishes and well-planned lighting. Because the apartments are regular in shape, there is room for crisp built-in storage.',
-    landmarks: [
-      'Eastern Metropolitan Bypass',
-      'Science City',
-      'Ruby General Hospital',
-    ],
-    nearby: ['tangra', 'beliaghata', 'kasba', 'anandapur', 'mukundapur'],
+    landmarks: ['Science City', 'Ruby General Hospital'],
+    nearby: ['tangra', 'beliaghata', 'kasba', 'anandapur', 'chowbaga'],
     faqs: [
       {
         question:
@@ -470,7 +452,7 @@ export const CENTRAL_NEIGHBOURHOODS: NeighbourhoodData[] = [
     slug: 'beliaghata',
     name: 'Beliaghata',
     city: 'kolkata',
-    zone: 'Central Kolkata',
+    zone: 'East Kolkata',
     summary:
       'Beliaghata is an east-central Kolkata neighbourhood along the canal, near the Bypass and Salt Lake side, with hospitals, a busy main road and a mix of older lanes and newer apartment blocks.',
     housingStock:
@@ -502,12 +484,7 @@ export const CENTRAL_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'The main road is busy and some inner lanes are narrow, so delivery vehicles may park a short distance away and the team carries panels in. Older buildings may have no lift, while newer blocks often have a small one. Some low-lying streets can be waterlogged after heavy rain, which may delay deliveries on those days. Ask your association about working hours and any deposit before work begins.',
     style:
       'Practical, easy-to-maintain interiors suit most homes here: moisture-resistant boards, simple light colours, durable kitchen surfaces and clear storage. Modern touches such as profile lights and a feature wall work well in newer apartments.',
-    landmarks: [
-      'Beliaghata Main Road',
-      'ID and BG Hospital',
-      'Circular Canal (nearby)',
-      'Salt Lake (nearby)',
-    ],
+    landmarks: ['ID and BG Hospital', 'Circular Canal (nearby)'],
     nearby: ['phoolbagan', 'tangra', 'em-bypass', 'entally', 'salt-lake'],
     faqs: [
       {
@@ -536,7 +513,7 @@ export const CENTRAL_NEIGHBOURHOODS: NeighbourhoodData[] = [
     slug: 'phoolbagan',
     name: 'Phoolbagan',
     city: 'kolkata',
-    zone: 'Central Kolkata',
+    zone: 'East Kolkata',
     summary:
       'Phoolbagan is a compact neighbourhood in east-central Kolkata beside the canal, close to Narkeldanga, Maniktala and Beliaghata, made up of tightly packed lanes and older residential buildings.',
     housingStock:
@@ -569,7 +546,13 @@ export const CENTRAL_NEIGHBOURHOODS: NeighbourhoodData[] = [
     style:
       'Small homes here need light colours, mirrored or glossy fronts, slim fittings and clever, multi-purpose furniture. Keeping the colour palette tight across rooms helps a small flat feel less cluttered.',
     landmarks: ['Circular Canal (nearby)', 'Narkeldanga Main Road (nearby)'],
-    nearby: ['beliaghata', 'maniktala', 'ultadanga', 'kankurgachi', 'entally'],
+    nearby: [
+      'beliaghata',
+      'maniktala',
+      'ultadanga',
+      'kankurgachi',
+      'narkeldanga',
+    ],
     faqs: [
       {
         question:

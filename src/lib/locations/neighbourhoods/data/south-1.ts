@@ -106,7 +106,7 @@ export const SOUTH_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
     style:
       'The district suits understated, timeless interiors: warm timber, textured fabrics, and quiet colours that sit well with large windows and old floors. Our work here leans toward clean storage and simple joinery rather than heavy ornament.',
     landmarks: ['Alipore Zoological Garden', 'National Library'],
-    nearby: ['new-alipore', 'bhowanipore', 'kalighat'],
+    nearby: ['new-alipore', 'bhowanipore', 'kalighat', 'chetla'],
     faqs: [
       {
         question:
@@ -285,13 +285,13 @@ export const SOUTH_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'The avenue is a busy through road with traffic that varies through the day, so deliveries are best planned outside peak hours. Parking for work vehicles on the main stretch can be limited; side lanes may be tighter. Many apartment buildings have lifts, though sizes differ. Check society rules for work hours and lift use.',
     style:
       'A light, open look suits homes with lake-facing windows. Natural wood finishes, pale walls and simple, moisture-tolerant joinery keep rooms bright and practical, while heavy dark panelling tends to feel too closed in here.',
-    landmarks: ['Rabindra Sarobar', 'Lake Market', 'Calcutta Rowing Club'],
+    landmarks: ['Rabindra Sarobar', 'Calcutta Rowing Club'],
     nearby: [
       'gariahat',
       'lake-gardens',
       'dhakuria',
-      'rashbehari',
-      'ballygunge',
+      'lake-market',
+      'lansdowne',
     ],
     faqs: [
       {
@@ -348,7 +348,7 @@ export const SOUTH_1_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'The crossing is very busy, with heavy foot and road traffic, so delivery timing needs care and vehicles often cannot stop for long. Many buildings are older and may have stairs only or a small lift. Noise limits and working hours are usually set by the building, so confirm these before dates are fixed.',
     style:
       'Smaller flats do best with bright, uncluttered design and furniture that earns its space. Pull-out baskets, fold-away tables and compact seating usually matter more here than decorative extras, and finishes should be easy to wipe clean in busy households.',
-    landmarks: ['Gariahat Market', 'Dover Lane'],
+    landmarks: ['Gariahat Market'],
     nearby: [
       'ballygunge',
       'southern-avenue',
