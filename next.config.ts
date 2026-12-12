@@ -27,6 +27,30 @@ const nextConfig: NextConfig = {
         destination: '/sitemap-index.xml',
         permanent: true,
       },
+      // The site covers Kolkata and the rest of West Bengal only. The India
+      // hub, the other states' hubs and city pages, and every service page
+      // for a city other than Kolkata were retired; each redirects to the
+      // closest page that still exists, so old links keep their value.
+      {
+        source: '/interior-designers',
+        destination: '/interior-designers/west-bengal',
+        permanent: true,
+      },
+      {
+        // Any state segment other than west-bengal, with or without a city
+        // below it. "(?:/|$)" ends the lookahead at the segment boundary:
+        // a bare "$" anchors to the end of the whole URL, which would let
+        // /interior-designers/west-bengal/howrah through the filter.
+        source:
+          '/interior-designers/:state((?!west-bengal(?:/|$))[^/]+)/:path*',
+        destination: '/interior-designers/west-bengal',
+        permanent: true,
+      },
+      {
+        source: '/services/:service/:city((?!kolkata(?:/|$))[^/]+)',
+        destination: '/services/:service',
+        permanent: true,
+      },
       // District pages live under /districts/<slug>; the bare folder has no
       // page of its own, so send it to the state hub that lists them all.
       {

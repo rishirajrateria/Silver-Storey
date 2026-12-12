@@ -1,31 +1,13 @@
 import type { MetadataRoute } from 'next';
 import { absoluteUrl } from '@/lib/seo/site';
-import {
-  isGalleryCategoryIndexable,
-  isServiceCityIndexable,
-  isStateIndexable,
-  isNeighbourhoodIndexable,
-  isDistrictIndexable,
-} from '@/lib/seo/indexing';
+import { isGalleryCategoryIndexable } from '@/lib/seo/indexing';
 import {
   NEIGHBOURHOODS,
   neighbourhoodPath,
 } from '@/lib/locations/neighbourhoods';
 import { DISTRICTS, districtPath } from '@/lib/locations/districts';
-import {
-  STATES,
-  CITIES,
-  SERVICE_CITIES,
-  cityPath,
-  statePath,
-  citiesInState,
-} from '@/lib/locations';
-import {
-  SERVICES,
-  SERVICES_WITH_CITY_PAGES,
-  servicePath,
-  serviceCityPath,
-} from '@/lib/services';
+import { STATES, CITIES, cityPath, statePath } from '@/lib/locations';
+import { SERVICES, servicePath, serviceKolkataPath } from '@/lib/services';
 import {
   getAllBlogItems,
   ARTICLE_BY_SLUG,
@@ -47,8 +29,8 @@ export const revalidate = 3600;
 /**
  * Split sitemaps:
  *   /sitemap/0.xml — core pages, services, CMS projects, lookbooks, galleries
- *   /sitemap/1.xml — states, cities, Kolkata neighbourhoods, WB districts
- *   /sitemap/2.xml — service × city pages (indexable states only)
+ *   /sitemap/1.xml — the West Bengal hub, Kolkata, cities and towns, Kolkata neighbourhoods, districts
+ *   /sitemap/2.xml — the Kolkata page of every service
  *   /sitemap/3.xml — blog posts and categories
  * An index is served at /sitemap-index.xml (and /sitemap.xml redirects to it).
  *
@@ -71,11 +53,6 @@ export default async function sitemap(props: {
   if (id === 0) {
     const core: Entry[] = [
       { url: absoluteUrl('/'), changeFrequency: 'weekly', priority: 1 },
-      {
-        url: absoluteUrl('/interior-designers'),
-        changeFrequency: 'weekly',
-        priority: 0.9,
-      },
       {
         url: absoluteUrl('/services'),
         changeFrequency: 'weekly',
@@ -193,9 +170,7 @@ export default async function sitemap(props: {
 
   if (id === 1) {
     return [
-      ...STATES.filter((s) =>
-        isStateIndexable(citiesInState(s.slug).length),
-      ).map(
+      ...STATES.map(
         (s): Entry => ({
           url: absoluteUrl(statePath(s)),
           changeFrequency: 'monthly',
@@ -209,14 +184,14 @@ export default async function sitemap(props: {
           priority: c.tier === 1 ? 0.9 : c.tier === 2 ? 0.8 : 0.7,
         }),
       ),
-      ...NEIGHBOURHOODS.filter(isNeighbourhoodIndexable).map(
+      ...NEIGHBOURHOODS.map(
         (n): Entry => ({
           url: absoluteUrl(neighbourhoodPath(n)),
           changeFrequency: 'monthly',
           priority: 0.6,
         }),
       ),
-      ...(isDistrictIndexable() ? DISTRICTS : []).map(
+      ...DISTRICTS.map(
         (d): Entry => ({
           url: absoluteUrl(districtPath(d)),
           changeFrequency: 'monthly',
@@ -227,15 +202,12 @@ export default async function sitemap(props: {
   }
 
   if (id === 2) {
-    const cities = SERVICE_CITIES.filter(isServiceCityIndexable);
-    return SERVICES_WITH_CITY_PAGES.flatMap((s) =>
-      cities.map(
-        (c): Entry => ({
-          url: absoluteUrl(serviceCityPath(s, c.slug)),
-          changeFrequency: 'monthly',
-          priority: c.tier === 1 ? 0.7 : 0.6,
-        }),
-      ),
+    return SERVICES.map(
+      (s): Entry => ({
+        url: absoluteUrl(serviceKolkataPath(s)),
+        changeFrequency: 'monthly',
+        priority: 0.7,
+      }),
     );
   }
 

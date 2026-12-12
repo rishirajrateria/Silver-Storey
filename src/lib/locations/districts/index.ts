@@ -21,6 +21,11 @@ export function getDistrict(slug: string): DistrictData | undefined {
   return DISTRICT_BY_SLUG[slug];
 }
 
+/** The district page for a district name as written in states.ts, if one exists. */
+export function getDistrictByName(name: string): DistrictData | undefined {
+  return DISTRICTS.find((d) => d.name === name);
+}
+
 export function districtPath(d: DistrictData): string {
   return `/interior-designers/west-bengal/districts/${d.slug}`;
 }

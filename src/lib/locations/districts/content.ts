@@ -1,6 +1,11 @@
 import type { DistrictData } from './types';
 import { DISTRICTS, districtPath } from './index';
-import { CITY_BY_SLUG, cityForDistrict, cityPath } from '../index';
+import {
+  CITY_BY_SLUG,
+  citiesInDistrict,
+  cityForDistrict,
+  cityPath,
+} from '../index';
 
 export const DISTRICT_STATE_SLUG = 'west-bengal';
 
@@ -44,4 +49,13 @@ export function districtLink(
   if (/bardhaman/i.test(districtName) && CITY_BY_SLUG['bardhaman'])
     return { path: cityPath(CITY_BY_SLUG['bardhaman']), kind: 'city' };
   return undefined;
+}
+
+/**
+ * Every city and town page whose district is this one, in display order.
+ * A district that shares its name with a city (Howrah, Darjeeling,
+ * Jalpaiguri) lists that city page here too.
+ */
+export function placesInDistrict(d: DistrictData) {
+  return citiesInDistrict(d.name);
 }

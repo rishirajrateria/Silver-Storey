@@ -7,10 +7,10 @@ import FAQSection from '@/components/seo/FAQSection';
 import CTASection from '@/components/seo/CTASection';
 import LinkGrid from '@/components/seo/LinkGrid';
 import ContentSection from '@/components/seo/ContentSection';
+import PillLinks from '@/components/seo/PillLinks';
 import { PageHero, FeatureList } from '@/components/seo/Prose';
 import JsonLd from '@/lib/seo/JsonLd';
 import { buildMetadata } from '@/lib/seo/metadata';
-import { isDistrictIndexable } from '@/lib/seo/indexing';
 import {
   breadcrumbSchema,
   districtArea,
@@ -32,6 +32,7 @@ import {
   districtMetaTitle,
   districtTitle,
   nearbyCityEntries,
+  placesInDistrict,
 } from '@/lib/locations/districts/content';
 import { HQ_CITY_SLUG } from '@/lib/locations/content';
 
@@ -55,7 +56,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: districtMetaTitle(d),
     description: districtMetaDescription(d),
     path: districtPath(d),
-    noIndex: !isDistrictIndexable(),
   });
 }
 
@@ -69,12 +69,15 @@ export default async function DistrictPage({ params }: Props) {
   const path = districtPath(d);
   const title = districtTitle(d);
   const cities = nearbyCityEntries(d);
+  const places = placesInDistrict(d);
+  const nearbyOnly = cities.filter(
+    (c) => !places.some((p) => p.slug === c.slug),
+  );
   const kolkata = CITY_BY_SLUG[HQ_CITY_SLUG];
 
   const crumbs = [
     { name: 'Home', path: '/' },
-    { name: 'Interior Designers in India', path: '/interior-designers' },
-    { name: state.name, path: statePath(state) },
+    { name: `Interior Designers in ${state.name}`, path: statePath(state) },
     { name: `${d.name} district`, path },
   ];
 
@@ -173,19 +176,35 @@ export default async function DistrictPage({ params }: Props) {
         </ul>
       </ContentSection>
 
+      {places.length > 0 && (
+        <ContentSection
+          id="towns-and-cities"
+          title={`Towns and cities in ${d.name}`}
+        >
+          <p>
+            These places in {d.name} district have a page of their own, with the
+            homes, site conditions and logistics particular to each.
+          </p>
+          <PillLinks
+            label={`Towns and cities in ${d.name}`}
+            items={places.map((c) => ({ name: c.name, path: cityPath(c) }))}
+          />
+        </ContentSection>
+      )}
+
       <FAQSection faqs={d.faqs} title={`Interior design in ${d.name} — FAQs`} />
       <CTASection
         title={`Planning a home in ${d.name} district?`}
         subtitle={`Tell us about your home in ${d.name}. We will measure, estimate and visualise it in 3D before you commit to anything.`}
       />
 
-      {cities.length > 0 && (
+      {nearbyOnly.length > 0 && (
         <LinkGrid
           id="nearby-cities"
-          title={`Nearby city pages`}
-          description={`City pages with local pricing, materials guidance and the areas we serve near ${d.name}.`}
+          title="Nearby cities and towns"
+          description={`Pages for places just outside ${d.name} district.`}
           columns={3}
-          items={cities.map((c) => ({
+          items={nearbyOnly.map((c) => ({
             name: `Interior Designers in ${c.name}`,
             path: cityPath(c),
           }))}

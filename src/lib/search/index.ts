@@ -4,7 +4,8 @@ import {
   neighbourhoodPath,
 } from '@/lib/locations/neighbourhoods';
 import { DISTRICTS, districtPath } from '@/lib/locations/districts';
-import { SERVICES, servicePath } from '@/lib/services';
+import { SERVICES, servicePath, serviceKolkataPath } from '@/lib/services';
+import { KOLKATA_SERVICE_BY_SLUG } from '@/lib/services/kolkata';
 import { getAllBlogItems, articlePath } from '@/lib/blog';
 import { getLookbooks, getProjectPageLinks } from '@/lib/db/content';
 
@@ -122,10 +123,12 @@ const STATIC_PAGES: {
     keywords: 'blog articles ideas guides',
   },
   {
-    title: 'Interior designers in India',
-    path: '/interior-designers',
-    snippet: 'All states and cities we serve.',
-    keywords: 'cities states locations near me',
+    title: 'Interior designers in West Bengal',
+    path: '/interior-designers/west-bengal',
+    snippet:
+      'Kolkata, its neighbourhoods, and the towns and districts of West Bengal.',
+    keywords:
+      'kolkata calcutta west bengal cities towns districts locations near me',
   },
 ];
 
@@ -182,17 +185,19 @@ export async function searchSite(
   };
 
   for (const c of CITIES) {
+    const localities = c.profile?.localities ?? c.localities;
     push(
       {
         type: 'city',
         title: `Interior Designers in ${c.name}`,
         path: cityPath(c),
-        snippet: `${c.state}${c.localities.length ? ` · ${c.localities.slice(0, 3).join(', ')}` : ''}`,
+        snippet: `${c.district ? `${c.district} district` : 'West Bengal'}${localities.length ? ` · ${localities.slice(0, 3).join(', ')}` : ''}`,
       },
       score(
         terms,
         c.name,
-        `${c.state} ${(c.aka ?? []).join(' ')} ${c.localities.join(' ')} interior designer`,
+        `west bengal ${c.district ?? ''} ${(c.aka ?? []).join(' ')} ${localities.join(' ')} ${(c.profile?.landmarks ?? []).join(' ')} interior designer`,
+        c.aka ?? [],
       ),
     );
   }
@@ -232,7 +237,7 @@ export async function searchSite(
         type: 'state',
         title: `Interior Designers in ${s.name}`,
         path: statePath(s),
-        snippet: `${s.districts.length} districts`,
+        snippet: `Kolkata and ${s.districts.length} districts`,
       },
       score(terms, s.name, `${s.capital} ${s.districts.join(' ')}`),
     );
@@ -251,6 +256,21 @@ export async function searchSite(
         `${s.shortName} ${s.description} ${s.keywords.join(' ')}`,
       ),
     );
+    const k = KOLKATA_SERVICE_BY_SLUG[s.slug];
+    if (k)
+      push(
+        {
+          type: 'service',
+          title: `${s.shortName} in Kolkata`,
+          path: serviceKolkataPath(s),
+          snippet: k.summary,
+        },
+        score(
+          terms,
+          `${s.shortName} in Kolkata`,
+          `${s.name} kolkata calcutta ${k.summary} ${s.keywords.join(' ')}`,
+        ),
+      );
   }
   for (const b of blog) {
     push(

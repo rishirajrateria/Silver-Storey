@@ -1,13 +1,5 @@
 import type { FAQ } from '@/lib/seo/schema';
 
-export type Region =
-  | 'North'
-  | 'South'
-  | 'East'
-  | 'West'
-  | 'Central'
-  | 'Northeast';
-
 /**
  * Climate class drives the "materials & finishes" guidance on each page so the
  * advice is specific to the place rather than boilerplate.
@@ -74,8 +66,7 @@ export interface StateData {
   name: string;
   kind: 'state' | 'ut';
   capital: string;
-  region: Region;
-  /** Full district list (text coverage; links only where a city page exists). */
+  /** Full district list; each links to a district page, or to the city page that serves it. */
   districts: string[];
   /** Two or three sentences that are genuinely specific to this state. */
   intro: string;
@@ -103,7 +94,7 @@ export interface CityData {
   styleNote: string;
   /** Optional note about local material markets, vendors or logistics. */
   marketNote?: string;
-  /** Relative cost multiplier (1 = Kolkata baseline). Keep within 0.85–1.2. */
+  /** Always 1: prices are the Kolkata baseline everywhere. Kept for the estimate calculator's input shape. */
   priceIndex: number;
   /** Slugs of nearby cities for internal linking. */
   nearby: string[];

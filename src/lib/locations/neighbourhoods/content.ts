@@ -1,7 +1,5 @@
 import type { NeighbourhoodData, KolkataZone } from './types';
 import { NEIGHBOURHOODS, neighbourhoodsInCity } from './index';
-import { cityPricingNote } from '../content';
-import type { CityData } from '../types';
 
 /** The order zones are shown in wherever neighbourhoods are grouped. */
 export const ZONE_ORDER: KolkataZone[] = [
@@ -52,12 +50,9 @@ export function nearbyNeighbourhoods(
 }
 
 /**
- * The cost section reuses the city price book. A neighbourhood never has a
+ * The cost section reuses the Kolkata price book. A neighbourhood never has a
  * price of its own, so the note says so plainly before the table is read.
  */
-export function neighbourhoodPricingNote(
-  n: NeighbourhoodData,
-  kolkata: CityData,
-): string {
-  return `These are our Kolkata baseline figures, shown here for orientation; they are not a price for ${n.name} specifically. Your itemised quote reflects the actual building, the access to it and the scope you approve. ${cityPricingNote(kolkata)}`;
+export function neighbourhoodPricingNote(n: NeighbourhoodData): string {
+  return `These are our Kolkata baseline figures, shown here for orientation; they are not a price for ${n.name} specifically. Your itemised quote reflects the actual building, the access to it and the scope you approve. Design and 3D visualisation are free.`;
 }

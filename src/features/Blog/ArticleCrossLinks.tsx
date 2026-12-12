@@ -1,7 +1,7 @@
 import React from 'react';
 import LinkGrid from '@/components/seo/LinkGrid';
 import type { ServiceData } from '@/lib/services';
-import { servicePath } from '@/lib/services';
+import { servicePath, serviceKolkataPath } from '@/lib/services';
 import type { CityData } from '@/lib/locations';
 import { cityPath } from '@/lib/locations';
 import { formatINR } from '@/lib/locations/content';
@@ -44,8 +44,18 @@ export default function ArticleCrossLinks({
         }))}
       />
       <LinkGrid
+        id="related-kolkata-services"
+        title="The same services in Kolkata"
+        description="Each service has a Kolkata page covering the briefs, specification and questions particular to Kolkata homes."
+        columns={columnsFor(services.length)}
+        items={services.map((s) => ({
+          name: `${s.shortName} in Kolkata`,
+          path: serviceKolkataPath(s),
+        }))}
+      />
+      <LinkGrid
         id="related-cities"
-        title="Interior designers in the cities this guide mentions"
+        title="Interior designers in the places this guide mentions"
         columns={columnsFor(cities.length)}
         items={cities.map((c) => ({
           name: `Interior Designers in ${c.name}`,

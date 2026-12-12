@@ -25,7 +25,7 @@ export interface ServiceData {
   faqs: FAQ[];
   keywords: string[];
   related: string[];
-  /** Whether to generate /services/[service]/[city] pages. */
+  /** Whether the service has a Kolkata page at /services/[service]/kolkata. True for every service. */
   cityPages: boolean;
 }
 
@@ -366,7 +366,7 @@ const BASE_SERVICES: ServiceData[] = [
       'bedroom-interiors',
       'renovation-remodeling',
     ],
-    cityPages: false,
+    cityPages: true,
   },
   {
     slug: 'dining-room-interiors',
@@ -416,7 +416,7 @@ const BASE_SERVICES: ServiceData[] = [
       'modular-kitchen',
       'full-home-interiors',
     ],
-    cityPages: false,
+    cityPages: true,
   },
   {
     slug: 'home-office-interiors',
@@ -468,7 +468,7 @@ const BASE_SERVICES: ServiceData[] = [
       'commercial-office-interiors',
       'full-home-interiors',
     ],
-    cityPages: false,
+    cityPages: true,
   },
   {
     slug: 'wardrobe-design',
@@ -936,7 +936,7 @@ const BASE_SERVICES: ServiceData[] = [
       'boutique interior design',
     ],
     related: ['commercial-office-interiors', 'restaurant-cafe-interiors'],
-    cityPages: false,
+    cityPages: true,
   },
   {
     slug: 'restaurant-cafe-interiors',
@@ -982,7 +982,7 @@ const BASE_SERVICES: ServiceData[] = [
       'hospitality interiors',
     ],
     related: ['retail-store-interiors', 'commercial-office-interiors'],
-    cityPages: false,
+    cityPages: true,
   },
   {
     slug: 'kids-room-interiors',
@@ -1024,7 +1024,7 @@ const BASE_SERVICES: ServiceData[] = [
       'bunk bed room design',
     ],
     related: ['bedroom-interiors', 'wardrobe-design', 'full-home-interiors'],
-    cityPages: false,
+    cityPages: true,
   },
   {
     slug: 'pooja-room-design',
@@ -1075,7 +1075,7 @@ const BASE_SERVICES: ServiceData[] = [
       'full-home-interiors',
       '3bhk-interior-design',
     ],
-    cityPages: false,
+    cityPages: true,
   },
   {
     slug: 'luxury-interior-design',
@@ -1179,7 +1179,7 @@ const BASE_SERVICES: ServiceData[] = [
       'interior renovation',
     ],
     related: ['modular-kitchen', 'bathroom-interiors', 'full-home-interiors'],
-    cityPages: false,
+    cityPages: true,
   },
 ];
 
@@ -1209,6 +1209,13 @@ export function serviceCityPath(
   citySlug: string,
 ) {
   return `${servicePath(service)}/${citySlug}`;
+}
+
+/** The one place services have their own page: Kolkata, the head office. */
+export const SERVICE_CITY_SLUG = 'kolkata';
+
+export function serviceKolkataPath(service: ServiceData | string) {
+  return serviceCityPath(service, SERVICE_CITY_SLUG);
 }
 
 export const SERVICES_WITH_CITY_PAGES = SERVICES.filter((s) => s.cityPages);
