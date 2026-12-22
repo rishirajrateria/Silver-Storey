@@ -11,6 +11,7 @@ import {
   NEIGHBOURHOODS,
   neighbourhoodPath,
 } from '@/lib/locations/neighbourhoods';
+import { PRIORITY_CITY_SLUGS } from '@/lib/locations/priority-cities';
 import { DISTRICTS, districtPath } from '@/lib/locations/districts';
 import {
   STATES,
@@ -60,6 +61,8 @@ export const revalidate = 3600;
 export async function generateSitemaps() {
   return [{ id: 0 }, { id: 1 }, { id: 2 }, { id: 3 }];
 }
+
+const PRIORITY = new Set<string>(PRIORITY_CITY_SLUGS);
 
 type Entry = MetadataRoute.Sitemap[number];
 
@@ -206,7 +209,7 @@ export default async function sitemap(props: {
         (c): Entry => ({
           url: absoluteUrl(cityPath(c)),
           changeFrequency: 'monthly',
-          priority: c.tier === 1 ? 0.9 : c.tier === 2 ? 0.8 : 0.7,
+          priority: PRIORITY.has(c.slug) ? 1 : c.tier === 1 ? 0.8 : 0.7,
         }),
       ),
       ...NEIGHBOURHOODS.filter(isNeighbourhoodIndexable).map(
@@ -233,7 +236,7 @@ export default async function sitemap(props: {
         (c): Entry => ({
           url: absoluteUrl(serviceCityPath(s, c.slug)),
           changeFrequency: 'monthly',
-          priority: c.tier === 1 ? 0.7 : 0.6,
+          priority: PRIORITY.has(c.slug) ? 0.9 : 0.6,
         }),
       ),
     );

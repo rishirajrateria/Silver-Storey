@@ -3,8 +3,12 @@ import { describe, expect, it } from 'vitest';
 import {
   KOLKATA_EXTRA_FAQS,
   KOLKATA_META_TITLE,
-  kolkataBudgetRows,
 } from '@/lib/locations/kolkata';
+import {
+  PRIORITY_CITY_SLUGS,
+  budgetRows,
+  priorityCopy,
+} from '@/lib/locations/priority-cities';
 import { cityFaqs } from '@/lib/locations/content';
 import { CITY_BY_SLUG, getState } from '@/lib/locations';
 import { articlesForCity } from '@/lib/related';
@@ -22,7 +26,7 @@ describe('Kolkata page', () => {
   });
 
   it('budget table starts and ends on the published band', () => {
-    const two = kolkataBudgetRows().find((r) => r.label.startsWith('2BHK'))!;
+    const two = budgetRows(kolkata).find((r) => r.label.startsWith('2BHK'))!;
     expect(two.cells[0]).toMatch(/^₹5\.5 L/);
     expect(two.cells[2]).toMatch(/₹12 L$/);
   });
@@ -56,4 +60,34 @@ it('service × Kolkata titles fit and describe a service', () => {
 
 it('serves the IndexNow key file', () => {
   expect(readFileSync(`public/${INDEXNOW_KEY}.txt`, 'utf8')).toBe(INDEXNOW_KEY);
+});
+
+describe('priority cities', () => {
+  it.each([...PRIORITY_CITY_SLUGS])('%s has full local copy', (slug) => {
+    const city = CITY_BY_SLUG[slug];
+    const copy = priorityCopy(slug)!;
+    expect(
+      copy.metaTitle.startsWith(`Interior Designers in ${city.name}`),
+    ).toBe(true);
+    expect(copy.metaTitle.length).toBeLessThanOrEqual(65);
+    expect(copy.intro).toHaveLength(4);
+    const qs = [
+      ...copy.extraFaqs,
+      ...cityFaqs(city, getState('west-bengal')!),
+    ].map((f) => f.question);
+    expect(new Set(qs).size).toBe(qs.length);
+    expect(articlesForCity(city, 40).length).toBeGreaterThanOrEqual(5);
+  });
+
+  it('never claims a Siliguri office', () => {
+    const text = JSON.stringify(priorityCopy('siliguri'));
+    expect(text).toMatch(/do not have a Siliguri showroom/);
+  });
+
+  it('Siliguri budgets are scaled from the Kolkata book', () => {
+    const two = budgetRows(CITY_BY_SLUG.siliguri).find((r) =>
+      r.label.startsWith('2BHK'),
+    )!;
+    expect(two.cells[0]).toMatch(/^₹5\.2 L/);
+  });
 });

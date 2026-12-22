@@ -7,6 +7,7 @@ import { KOLKATA_COST_ARTICLES } from './articles/kolkata-cost';
 import { KOLKATA_LIVING_ARTICLES } from './articles/kolkata-living';
 import { PROCESS_PLANNING_ARTICLES } from './articles/process-planning';
 import { WEST_BENGAL_ARTICLES } from './articles/west-bengal';
+import { SILIGURI_ARTICLES } from './articles/siliguri';
 import { KOLKATA_HIRING_ARTICLES } from './articles/kolkata-hiring';
 import { getBlogPosts, type BlogPostSummary } from '@/lib/db/content';
 import { CATEGORY_BY_SLUG } from './categories';
@@ -23,6 +24,7 @@ export const ARTICLES: Article[] = [
   ...PROCESS_PLANNING_ARTICLES,
   ...WEST_BENGAL_ARTICLES,
   ...KOLKATA_HIRING_ARTICLES,
+  ...SILIGURI_ARTICLES,
 ].sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1));
 
 export const ARTICLE_BY_SLUG: Record<string, Article> = Object.fromEntries(

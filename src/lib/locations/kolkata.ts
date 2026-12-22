@@ -1,6 +1,5 @@
 import type { FAQ } from '@/lib/seo/schema';
 import { SITE } from '@/lib/seo/site';
-import { FINISHES, SCOPES } from '@/lib/estimate';
 import { formatINR } from './content';
 
 /**
@@ -20,20 +19,6 @@ export const KOLKATA_INTRO: string[] = [
   'The weather shapes the specification. Humidity and a long monsoon swell cheap boards and rust ordinary hinges, so our Kolkata kitchens and wardrobes start from boiling-water-proof (BWP) plywood or HDHMR with sealed edges and stainless-steel hardware. In older flats we check for seepage before any joinery goes up.',
   `Because the workshop is in the city, cabinets do not travel from another state, site visits are easy to arrange and you can see finishes, hardware and sample units in person. Founders ${SITE.founders[0].name} and ${SITE.founders[1].name} personally review every Kolkata project.`,
 ];
-
-/** Home sizes by finish grade: the question behind most Kolkata searches. */
-export function kolkataBudgetRows(): {
-  label: string;
-  cells: string[];
-}[] {
-  return SCOPES.filter((s) => s.group === 'home').map((s) => ({
-    label: s.label,
-    cells: FINISHES.map((f) => {
-      const at = (share: number) => formatINR(s.from + share * (s.to - s.from));
-      return `${at(f.low)} – ${at(f.high)}`;
-    }),
-  }));
-}
 
 /** What to compare when shortlisting; each point is checkable by the reader. */
 export const KOLKATA_CHECKLIST: { title: string; text: string }[] = [
