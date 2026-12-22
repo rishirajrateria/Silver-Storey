@@ -73,6 +73,11 @@ export const WEST_BENGAL_ARTICLES: Article[] = [
         question: 'Is the 3D design charged separately?',
         answer: 'No. 3D visualisation is complimentary.',
       },
+      {
+        question: 'When do I have to pay anything?',
+        answer:
+          'The consultation, site measurement, estimate and 3D visualisation are complimentary. A small booking token unlocks detailed design, and the 50% advance is due at contract signing.',
+      },
     ],
     related: [
       'interiors-for-siliguri-monsoon',
@@ -126,6 +131,16 @@ export const WEST_BENGAL_ARTICLES: Article[] = [
         answer:
           'Standard MDF swells when it takes in water, so keep it away from sinks and wet walls. BWP plywood is the safer carcass material there.',
       },
+      {
+        question: 'Should seepage be fixed before interiors start?',
+        answer:
+          'Yes. Cabinets and panelling hide damp but do not stop it, so repair the source and let the wall dry first.',
+      },
+      {
+        question: 'Which shutter finish is easiest to keep dry?',
+        answer:
+          'Laminate and acrylic are non-porous on the face and wipe dry easily. Sealed edges matter as much as the face finish.',
+      },
     ],
     related: ['interior-design-cost-in-siliguri', 'plywood-vs-hdhmr-vs-mdf'],
   },
@@ -165,6 +180,16 @@ export const WEST_BENGAL_ARTICLES: Article[] = [
       {
         question: 'How much is a modular kitchen in Durgapur?',
         answer: `The indicative range is ${range('durgapur', 'kitchen')}, depending on size, finish and hardware.`,
+      },
+      {
+        question: 'Is 3D visualisation charged in Durgapur?',
+        answer:
+          'No. The 3D visualisation is complimentary, and you approve the design before the 50% advance is due at contract signing.',
+      },
+      {
+        question: 'What warranty applies?',
+        answer:
+          'There is a 10-year warranty on modular components and workmanship, subject to the exclusions in the Terms and Conditions.',
       },
     ],
     related: [
@@ -206,6 +231,23 @@ export const WEST_BENGAL_ARTICLES: Article[] = [
       {
         heading: 'Durgapur',
         paragraphs: [city('durgapur').housingNote, city('durgapur').styleNote],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Why are prices different between West Bengal cities?',
+        answer:
+          'Each city applies a published cost index to the Kolkata price book: 0.95 for Siliguri and 0.9 for Durgapur.',
+      },
+      {
+        question: 'Where is Silver Storey based?',
+        answer:
+          'The head office and manufacturing workshop are in Tangra, Kolkata.',
+      },
+      {
+        question: 'Are these prices a final quote?',
+        answer:
+          'No. They are indicative ranges. The itemised estimate after a site measurement is the figure that applies.',
       },
     ],
     related: [
