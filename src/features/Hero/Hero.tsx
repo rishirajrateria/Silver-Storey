@@ -29,12 +29,6 @@ interface HeroProps {
   brochureUrl?: string;
   /** Published testimonials from the CMS; falls back to the built-in three */
   reviews?: Review[];
-  /**
-   * Server-rendered copy shown straight after the video header. Passed in
-   * from the page so it stays a Server Component rather than being pulled
-   * into this client bundle.
-   */
-  intro?: React.ReactNode;
   /** Further server-rendered sections, placed at the end of the page. */
   children?: React.ReactNode;
 }
@@ -45,7 +39,6 @@ export default function Hero({
   projectPages = [],
   brochureUrl,
   reviews: cmsReviews,
-  intro,
   children,
 }: HeroProps) {
   // Only testimonials entered in the admin panel — no built-in stand-ins.
@@ -71,8 +64,6 @@ export default function Hero({
       </header>
 
       <main className="text-black">
-        {intro}
-
         <div className="pt-16">
           {/* 1. Category Price Cards — full-width marquee on all screens */}
           <div className="overflow-hidden">

@@ -211,7 +211,6 @@ export default async function Home() {
         projectPages={projectPages}
         brochureUrl={brochureUrl}
         reviews={testimonialsToReviews(testimonials)}
-        intro={<HomeIntro />}
       >
         <HowItWorks />
         <LinkGrid
@@ -226,6 +225,7 @@ export default async function Home() {
           description="Homes in Siliguri, designed for the monsoon and made in our own Kolkata workshop."
           items={SILIGURI_LINKS}
         />
+        <HomeIntro />
         <FAQSection faqs={HOME_FAQS} />
       </Hero>
     </>

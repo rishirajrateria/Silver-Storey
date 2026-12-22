@@ -25,9 +25,8 @@ const LINKS = [
 ];
 
 /**
- * The first words a crawler meets after the video: who the studio is, where
- * it works from and how it serves the rest of the country. A Server
- * Component, so the copy is in the HTML for assistants that never run
+ * Sits just above the home page FAQ: who the studio is, where it works from
+ * and how it serves the rest of the country. A Server Component, so the copy is in the HTML for assistants that never run
  * JavaScript.
  */
 export default function HomeIntro() {
