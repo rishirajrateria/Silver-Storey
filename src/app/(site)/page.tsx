@@ -98,6 +98,26 @@ const KOLKATA_LINKS = [
   },
 ];
 
+const SILIGURI_LINKS = [
+  {
+    name: 'Interior designers in Siliguri',
+    path: '/interior-designers/west-bengal/siliguri',
+  },
+  ...[
+    'modular-kitchen',
+    '2bhk-interior-design',
+    '3bhk-interior-design',
+    'full-home-interiors',
+  ].map((slug) => ({
+    name: `${searchPhrase(SERVICE_BY_SLUG[slug])} in Siliguri`,
+    path: serviceCityPath(SERVICE_BY_SLUG[slug], 'siliguri'),
+  })),
+  {
+    name: 'Interior design cost in Siliguri',
+    path: '/blog/interior-design-cost-in-siliguri',
+  },
+];
+
 const HOW_TO_DESCRIPTION = `Six steps from a free consultation to handover in ${SITE.stats.deliveryDays} days.`;
 
 /** The HowTo schema's steps, on the page where people can read them. */
@@ -199,6 +219,12 @@ export default async function Home() {
           title="Interior design in Kolkata"
           description="Costs, materials and local detail for the homes and offices we work on most."
           items={KOLKATA_LINKS}
+        />
+        <LinkGrid
+          id="siliguri"
+          title="Interior design in Siliguri"
+          description="Homes in Siliguri, designed for the monsoon and made in our own Kolkata workshop."
+          items={SILIGURI_LINKS}
         />
         <FAQSection faqs={HOME_FAQS} />
       </Hero>

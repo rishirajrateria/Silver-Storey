@@ -10,7 +10,10 @@ import {
 } from '@/lib/locations';
 import { PROCESS_STEPS } from './process';
 import { formatINR } from '@/lib/locations/content';
-import { KOLKATA_INTRO } from '@/lib/locations/kolkata';
+import {
+  PRIORITY_CITY_SLUGS,
+  priorityCopy,
+} from '@/lib/locations/priority-cities';
 import { searchPhrase } from '@/lib/services/search-phrase';
 import { CITY_BY_SLUG } from '@/lib/locations';
 import { SERVICES_WITH_CITY_PAGES, serviceCityPath } from '@/lib/services';
@@ -56,23 +59,29 @@ export function buildLlmsTxt(now = new Date()): string {
   if (SITE.googleBusinessProfile)
     lines.push(`- Google Business Profile: ${SITE.googleBusinessProfile}`);
   lines.push('');
-  const kolkata = CITY_BY_SLUG['kolkata'];
-  lines.push('## Interior design in Kolkata (home market)');
-  lines.push(KOLKATA_INTRO[0]);
-  lines.push(
-    `- [Interior designers in Kolkata: costs, budgets, neighbourhoods](${absoluteUrl(cityPath(kolkata))})`,
-  );
-  for (const s of SERVICES_WITH_CITY_PAGES)
+  for (const slug of PRIORITY_CITY_SLUGS) {
+    const city = CITY_BY_SLUG[slug];
+    lines.push(`## Interior design in ${city.name}`);
+    lines.push(priorityCopy(slug)!.intro[0]);
+    if (slug !== 'kolkata')
+      lines.push(
+        `Projects in ${city.name} are run from the Kolkata head office and workshop; there is no ${city.name} showroom.`,
+      );
     lines.push(
-      `- [${searchPhrase(s)} in Kolkata](${absoluteUrl(serviceCityPath(s, kolkata.slug))})`,
+      `- [Interior designers in ${city.name}: costs, budgets, how to choose](${absoluteUrl(cityPath(city))})`,
     );
-  lines.push('');
-  lines.push('### Kolkata guides');
-  for (const a of articlesForCity(kolkata, 40))
-    lines.push(
-      `- [${a.title}](${absoluteUrl(articlePath(a.slug))}): ${a.description}`,
-    );
-  lines.push('');
+    for (const s of SERVICES_WITH_CITY_PAGES)
+      lines.push(
+        `- [${searchPhrase(s)} in ${city.name}](${absoluteUrl(serviceCityPath(s, slug))})`,
+      );
+    lines.push('');
+    lines.push(`### ${city.name} guides`);
+    for (const a of articlesForCity(city, 40))
+      lines.push(
+        `- [${a.title}](${absoluteUrl(articlePath(a.slug))}): ${a.description}`,
+      );
+    lines.push('');
+  }
   lines.push('## What it costs');
   lines.push(
     `Prices below are indicative Kolkata starting figures for turnkey execution (materials, manufacturing, installation, site work). Design, measurement and 3D visualisation are free. Other cities are scaled by a published price index (0.85–1.2×). Every quote is itemised line by line.`,

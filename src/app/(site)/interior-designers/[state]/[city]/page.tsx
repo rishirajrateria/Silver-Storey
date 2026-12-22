@@ -49,13 +49,7 @@ import {
   serviceModelFor,
   studioMapUrl,
 } from '@/lib/locations/content';
-import {
-  KOLKATA_CHECKLIST,
-  KOLKATA_EXTRA_FAQS,
-  KOLKATA_INTRO,
-  KOLKATA_META_TITLE,
-  kolkataBudgetRows,
-} from '@/lib/locations/kolkata';
+import { budgetRows, priorityCopy } from '@/lib/locations/priority-cities';
 import { FINISHES } from '@/lib/estimate';
 import {
   SERVICES,
@@ -83,8 +77,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!match) return {};
   const { city } = match;
   return buildMetadata({
-    title:
-      city.slug === HQ_CITY_SLUG ? KOLKATA_META_TITLE : cityMetaTitle(city),
+    title: priorityCopy(city.slug)?.metaTitle ?? cityMetaTitle(city),
     description: cityMetaDescription(city),
     path: cityPath(city),
   });
@@ -99,10 +92,9 @@ export default async function CityPage({ params }: Props) {
   const projectPages = await getProjectPageLinks();
   const path = cityPath(city);
   const isHQ = city.slug === HQ_CITY_SLUG;
-  const intro = isHQ ? KOLKATA_INTRO : cityIntro(city, state);
-  const faqs = isHQ
-    ? [...KOLKATA_EXTRA_FAQS, ...cityFaqs(city, state)]
-    : cityFaqs(city, state);
+  const local = priorityCopy(city.slug);
+  const intro = local?.intro ?? cityIntro(city, state);
+  const faqs = [...(local?.extraFaqs ?? []), ...cityFaqs(city, state)];
   const pricing = cityPricing(city);
   const why = cityWhySection(city);
   const nearby = nearbyCities(city, 6);
@@ -112,7 +104,7 @@ export default async function CityPage({ params }: Props) {
     )
     .slice(0, 8);
   // Home-market cities have several guides each; list them all, not three.
-  const guides = articlesForCity(city, isHQ ? 24 : 6);
+  const guides = articlesForCity(city, local ? 24 : 6);
   const zones = neighbourhoodsByZone(city.slug);
   const hasServiceCityPages = city.tier <= 2;
 
@@ -379,7 +371,7 @@ export default async function CityPage({ params }: Props) {
         }}
       />
 
-      {isHQ && (
+      {local && (
         <section
           id="budget"
           className="mx-auto max-w-5xl px-6 py-14 sm:py-20"
@@ -389,7 +381,7 @@ export default async function CityPage({ params }: Props) {
             id="budget-title"
             className="mb-3 text-2xl font-bold tracking-tight text-black sm:text-3xl"
           >
-            Kolkata home interiors by budget
+            {city.name} home interiors by budget
           </h2>
           <p className="mb-8 max-w-2xl text-sm text-black/55 sm:text-base">
             Indicative ranges by home size and finish. Painting, electrical
@@ -418,7 +410,7 @@ export default async function CityPage({ params }: Props) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-black/10">
-                {kolkataBudgetRows().map((row) => (
+                {budgetRows(city).map((row) => (
                   <tr key={row.label}>
                     <th
                       scope="row"
@@ -449,7 +441,7 @@ export default async function CityPage({ params }: Props) {
         </section>
       )}
 
-      {isHQ && (
+      {local && (
         <section
           id="how-to-choose"
           className="mx-auto max-w-6xl px-6 py-14 sm:py-20"
@@ -459,14 +451,14 @@ export default async function CityPage({ params }: Props) {
             id="how-to-choose-title"
             className="mb-3 text-2xl font-bold tracking-tight text-black sm:text-3xl"
           >
-            How to choose an interior designer in Kolkata
+            How to choose an interior designer in {city.name}
           </h2>
           <p className="mb-8 max-w-2xl text-sm text-black/55 sm:text-base">
             Six questions to put to every studio on your shortlist, including
             ours.
           </p>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {KOLKATA_CHECKLIST.map((q) => (
+            {local.checklist.map((q) => (
               <li key={q.title} className="glass-panel rounded-xl p-6">
                 <h3 className="mb-2 text-lg font-bold text-black">{q.title}</h3>
                 <p className="text-sm text-black/65">{q.text}</p>

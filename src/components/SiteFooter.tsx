@@ -4,12 +4,14 @@ import { SITE } from '@/lib/seo/site';
 import SocialLinks from '@/components/SocialLinks';
 import { SERVICES, servicePath } from '@/lib/services';
 import {
+  CITY_BY_SLUG,
   TIER1_CITIES,
   STATES,
   cityPath,
   statePath,
   CITIES,
 } from '@/lib/locations';
+import { PRIORITY_CITY_SLUGS } from '@/lib/locations/priority-cities';
 import { BLOG_CATEGORIES, categoryPath } from '@/lib/blog/categories';
 import type { CategoryCard } from '@/lib/db/content';
 
@@ -73,9 +75,13 @@ export default function SiteFooter({
 }) {
   const year = new Date().getFullYear();
   const popularCities = [
+    // The two cities that matter most lead the list on every page.
+    ...PRIORITY_CITY_SLUGS.map((slug) => CITY_BY_SLUG[slug]),
     ...TIER1_CITIES,
     ...CITIES.filter((c) => c.tier === 2),
-  ].slice(0, 28);
+  ]
+    .filter((c, i, all) => all.indexOf(c) === i)
+    .slice(0, 28);
 
   return (
     <footer
