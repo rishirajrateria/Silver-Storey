@@ -8,10 +8,13 @@ export default function PricingTable({
   title,
   rows,
   note,
+  hrefFor = (row) => servicePath(row.serviceSlug),
 }: {
   title: string;
   rows: PriceRow[];
   note?: string;
+  /** Where a scope links; city pages point at their own service pages. */
+  hrefFor?: (row: PriceRow) => string;
 }) {
   return (
     <section
@@ -51,7 +54,7 @@ export default function PricingTable({
               <tr key={r.key}>
                 <td className="px-5 py-3 text-black">
                   <Link
-                    href={servicePath(r.serviceSlug)}
+                    href={hrefFor(r)}
                     className="underline-offset-2 hover:underline"
                   >
                     {r.label}

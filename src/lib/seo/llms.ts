@@ -10,6 +10,11 @@ import {
 } from '@/lib/locations';
 import { PROCESS_STEPS } from './process';
 import { formatINR } from '@/lib/locations/content';
+import { KOLKATA_INTRO } from '@/lib/locations/kolkata';
+import { searchPhrase } from '@/lib/services/search-phrase';
+import { CITY_BY_SLUG } from '@/lib/locations';
+import { SERVICES_WITH_CITY_PAGES, serviceCityPath } from '@/lib/services';
+import { articlesForCity } from '@/lib/related';
 import { SCOPES } from '@/lib/estimate';
 import { BLOG_CATEGORIES, categoryPath } from '@/lib/blog/categories';
 import { ARTICLES, articlePath } from '@/lib/blog';
@@ -50,6 +55,23 @@ export function buildLlmsTxt(now = new Date()): string {
   lines.push(`- Brand partners: ${SITE.brandPartners.join(', ')}`);
   if (SITE.googleBusinessProfile)
     lines.push(`- Google Business Profile: ${SITE.googleBusinessProfile}`);
+  lines.push('');
+  const kolkata = CITY_BY_SLUG['kolkata'];
+  lines.push('## Interior design in Kolkata (home market)');
+  lines.push(KOLKATA_INTRO[0]);
+  lines.push(
+    `- [Interior designers in Kolkata: costs, budgets, neighbourhoods](${absoluteUrl(cityPath(kolkata))})`,
+  );
+  for (const s of SERVICES_WITH_CITY_PAGES)
+    lines.push(
+      `- [${searchPhrase(s)} in Kolkata](${absoluteUrl(serviceCityPath(s, kolkata.slug))})`,
+    );
+  lines.push('');
+  lines.push('### Kolkata guides');
+  for (const a of articlesForCity(kolkata, 40))
+    lines.push(
+      `- [${a.title}](${absoluteUrl(articlePath(a.slug))}): ${a.description}`,
+    );
   lines.push('');
   lines.push('## What it costs');
   lines.push(

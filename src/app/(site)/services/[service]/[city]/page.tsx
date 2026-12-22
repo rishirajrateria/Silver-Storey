@@ -27,6 +27,11 @@ import {
   servicePath,
   serviceCityPath,
 } from '@/lib/services';
+import { searchPhrase } from '@/lib/services/search-phrase';
+import {
+  NEIGHBOURHOODS,
+  neighbourhoodPath,
+} from '@/lib/locations/neighbourhoods';
 import {
   SERVICE_CITIES,
   getCity,
@@ -82,9 +87,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? 'Free 3D design, itemised quote, timelines aligned to your lease, 10-year warranty.'
     : 'Free 3D design, itemised quote, 45-day delivery, 10-year warranty.';
   return buildMetadata({
-    title: `${service.shortName} in ${city.name} | Silver Storey`,
+    title: `${searchPhrase(service)} in ${city.name} | Silver Storey`,
     // The city-unique clause leads so the snippet is never the boilerplate.
-    description: `${service.shortName} in ${city.name}${startingPriceINR ? ` from ${formatINR(startingPriceINR)}` : ''} — ${where}. ${promise}`,
+    description: `${searchPhrase(service)} in ${city.name}${startingPriceINR ? ` from ${formatINR(startingPriceINR)}` : ''} — ${where}. ${promise}`,
     path: serviceCityPath(service, city.slug),
     // Near-duplicate pages outside the states with real presence stay
     // crawlable but out of the index (see lib/seo/indexing.ts).
@@ -123,7 +128,12 @@ export default async function ServiceCityPage({ params }: Props) {
   const otherServices = SERVICES_WITH_CITY_PAGES.filter(
     (x) => x.slug !== service.slug,
   );
-  const guides = articlesForService(service, 3);
+  const guides = articlesForService(service, 6, city);
+  const hoods = NEIGHBOURHOODS.filter((n) => n.city === city.slug);
+  const range =
+    who.commercial || !service.typicalRangeINR
+      ? null
+      : service.typicalRangeINR.map((n) => formatINR(cityPrice(n, city)));
   const short = lowerName(service.shortName);
 
   const crumbs = [
@@ -156,7 +166,7 @@ export default async function ServiceCityPage({ params }: Props) {
       <JsonLd data={jsonLd} />
       <PageHero
         eyebrow={`${service.name} · ${city.name}, ${state.name}`}
-        title={`${service.shortName} in ${city.name}`}
+        title={`${searchPhrase(service)} in ${city.name}`}
         subtitle={intro[0]}
       >
         <Breadcrumbs items={crumbs} />
@@ -195,6 +205,33 @@ export default async function ServiceCityPage({ params }: Props) {
         </div>
       </section>
 
+      {range && (
+        <section
+          id="cost"
+          className="mx-auto max-w-4xl px-6 py-10"
+          aria-labelledby="cost-title"
+        >
+          <h2
+            id="cost-title"
+            className="mb-3 text-2xl font-bold tracking-tight text-black sm:text-3xl"
+          >
+            {searchPhrase(service)} cost in {city.name}
+          </h2>
+          <p className="text-sm leading-relaxed text-black/70 sm:text-base">
+            Indicative range:{' '}
+            <strong className="text-black">
+              {range[0]} to {range[1]}
+            </strong>
+            , depending on size, finish and scope. The measurement, itemised
+            estimate and 3D design are free.{' '}
+            <Link href="/estimate" className="font-medium text-black underline">
+              Estimate your own project
+            </Link>
+            .
+          </p>
+        </section>
+      )}
+
       <section className="mx-auto max-w-6xl px-6 py-10">
         <div className="glass-panel grid gap-8 rounded-xl p-6 sm:p-8 md:grid-cols-2">
           <FeatureList
@@ -229,14 +266,25 @@ export default async function ServiceCityPage({ params }: Props) {
           {service.shortName} across {city.name}
         </h2>
         <ul className="flex flex-wrap gap-2">
-          {city.localities.map((l) => (
-            <li
-              key={l}
-              className="glass-panel inline-block rounded-full px-4 py-1.5 text-xs font-medium text-black/80 sm:text-sm"
-            >
-              {l}
-            </li>
-          ))}
+          {hoods.length > 0
+            ? hoods.map((n) => (
+                <li key={n.slug}>
+                  <Link
+                    href={neighbourhoodPath(n)}
+                    className="glass-panel glass-lift inline-block rounded-full px-4 py-1.5 text-xs font-medium text-black/80 sm:text-sm"
+                  >
+                    {n.name}
+                  </Link>
+                </li>
+              ))
+            : city.localities.map((l) => (
+                <li
+                  key={l}
+                  className="glass-panel inline-block rounded-full px-4 py-1.5 text-xs font-medium text-black/80 sm:text-sm"
+                >
+                  {l}
+                </li>
+              ))}
         </ul>
       </section>
 
@@ -265,7 +313,7 @@ export default async function ServiceCityPage({ params }: Props) {
         title={`Other services in ${city.name}`}
         columns={3}
         items={otherServices.map((x) => ({
-          name: `${x.shortName} in ${city.name}`,
+          name: `${searchPhrase(x)} in ${city.name}`,
           path: serviceCityPath(x, city.slug),
         }))}
       />
@@ -275,7 +323,7 @@ export default async function ServiceCityPage({ params }: Props) {
           title={`${service.shortName} near ${city.name}`}
           columns={3}
           items={nearby.map((n) => ({
-            name: `${service.shortName} in ${n.name}`,
+            name: `${searchPhrase(service)} in ${n.name}`,
             path: serviceCityPath(service, n.slug),
           }))}
         />
