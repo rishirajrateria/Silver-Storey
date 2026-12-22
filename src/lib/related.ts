@@ -44,7 +44,13 @@ function cityTerms(city: CityData): string[] {
 }
 
 /** Articles worth reading from a service page. */
-export function articlesForService(service: ServiceData, limit = 3): Article[] {
+export function articlesForService(
+  service: ServiceData,
+  limit = 3,
+  /** On a city's page, that city's own guides win a tie. */
+  city?: CityData,
+): Article[] {
+  const local = city ? cityTerms(city) : [];
   const terms = serviceTerms(service);
   const cats = CATEGORY_FOR_SERVICE[service.category] ?? [];
   return ARTICLES.map((a) => {
@@ -54,6 +60,8 @@ export function articlesForService(service: ServiceData, limit = 3): Article[] {
       score += 5;
     if (cats.includes(a.category)) score += 2;
     for (const t of terms) if (t.length > 3 && text.includes(t)) score += 3;
+    // Only lifts articles already relevant to the service.
+    if (score > 0 && local.some((t) => text.includes(t))) score += 4;
     return { a, score };
   })
     .filter((x) => x.score > 0)

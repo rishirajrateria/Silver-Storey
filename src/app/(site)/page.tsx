@@ -28,7 +28,9 @@ import {
 } from '@/lib/seo/schema';
 import { PROCESS_STEPS } from '@/lib/seo/process';
 import { SITE } from '@/lib/seo/site';
-import { SERVICE_BY_SLUG } from '@/lib/services';
+import { SERVICE_BY_SLUG, serviceCityPath } from '@/lib/services';
+import { searchPhrase } from '@/lib/services/search-phrase';
+import LinkGrid from '@/components/seo/LinkGrid';
 import { formatINR } from '@/lib/locations/content';
 
 // ISR: the admin panel revalidates this page on every save, so the timer
@@ -69,6 +71,30 @@ const HOME_FAQS = [
   {
     question: 'How do I get started?',
     answer: `Call or WhatsApp ${SITE.phoneDisplay}, email ${SITE.email}, or book a free 30-minute consultation online. We meet at your site or over video, measure the space and share an itemised estimate before you commit to anything.`,
+  },
+];
+
+/** The home market's most-searched pages, linked from the strongest page. */
+const KOLKATA_LINKS = [
+  {
+    name: 'Interior designers in Kolkata',
+    path: '/interior-designers/west-bengal/kolkata',
+  },
+  ...[
+    'modular-kitchen',
+    '2bhk-interior-design',
+    '3bhk-interior-design',
+    'full-home-interiors',
+    'commercial-office-interiors',
+    'luxury-interior-design',
+    'renovation-remodeling',
+  ].map((slug) => ({
+    name: `${searchPhrase(SERVICE_BY_SLUG[slug])} in Kolkata`,
+    path: serviceCityPath(SERVICE_BY_SLUG[slug], 'kolkata'),
+  })),
+  {
+    name: 'Interior design cost in Kolkata',
+    path: '/blog/interior-design-cost-in-kolkata',
   },
 ];
 
@@ -168,6 +194,12 @@ export default async function Home() {
         intro={<HomeIntro />}
       >
         <HowItWorks />
+        <LinkGrid
+          id="kolkata"
+          title="Interior design in Kolkata"
+          description="Costs, materials and local detail for the homes and offices we work on most."
+          items={KOLKATA_LINKS}
+        />
         <FAQSection faqs={HOME_FAQS} />
       </Hero>
     </>
