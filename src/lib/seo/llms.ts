@@ -17,6 +17,13 @@ import {
 } from '@/lib/locations';
 import { PROCESS_STEPS } from './process';
 import { formatINR } from '@/lib/locations/content';
+import {
+  PRIORITY_CITY_SLUGS,
+  priorityCopy,
+} from '@/lib/locations/priority-cities';
+import { searchPhrase } from '@/lib/services/search-phrase';
+import { SERVICES_WITH_CITY_PAGES, serviceCityPath } from '@/lib/services';
+import { articlesForCity } from '@/lib/related';
 import { SCOPES } from '@/lib/estimate';
 import { BLOG_CATEGORIES, categoryPath } from '@/lib/blog/categories';
 import { ARTICLES, articlePath } from '@/lib/blog';
@@ -64,6 +71,29 @@ export function buildLlmsTxt(available: LlmsAvailability = {}): string {
   if (SITE.googleBusinessProfile)
     lines.push(`- Google Business Profile: ${SITE.googleBusinessProfile}`);
   lines.push('');
+  for (const slug of PRIORITY_CITY_SLUGS) {
+    const city = CITY_BY_SLUG[slug];
+    lines.push(`## Interior design in ${city.name}`);
+    lines.push(priorityCopy(slug)!.intro[0]);
+    if (slug !== 'kolkata')
+      lines.push(
+        `Projects in ${city.name} are run from the Kolkata head office and workshop; there is no ${city.name} showroom.`,
+      );
+    lines.push(
+      `- [Interior designers in ${city.name}: costs, budgets, how to choose](${absoluteUrl(cityPath(city))})`,
+    );
+    for (const s of SERVICES_WITH_CITY_PAGES)
+      lines.push(
+        `- [${searchPhrase(s)} in ${city.name}](${absoluteUrl(serviceCityPath(s, slug))})`,
+      );
+    lines.push('');
+    lines.push(`### ${city.name} guides`);
+    for (const a of articlesForCity(city, 40))
+      lines.push(
+        `- [${a.title}](${absoluteUrl(articlePath(a.slug))}): ${a.description}`,
+      );
+    lines.push('');
+  }
   lines.push('## What it costs');
   lines.push(
     `Prices below are indicative Kolkata starting figures for turnkey execution (materials, manufacturing, installation, site work). Consultation, measurement, the itemised estimate and 3D visualisation are complimentary. There is no separate price list for any neighbourhood, town or district: the Kolkata figures are the baseline and every quote is itemised for the actual building. Every quote is itemised line by line.`,

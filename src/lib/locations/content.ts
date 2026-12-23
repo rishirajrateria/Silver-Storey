@@ -118,8 +118,24 @@ export const BASE_PRICING: PriceRow[] = PRICE_ORDER.map((key) => {
 });
 
 /** Every place is priced from the Kolkata baseline; there is no per-place price. */
-export function cityPricing(): PriceRow[] {
+/**
+ * The price book. Every West Bengal city and town is quoted on the Kolkata
+ * baseline; transport and installation travel are itemised separately. The
+ * optional city argument is accepted for callers written for per-city
+ * indices and has no effect.
+ */
+export function cityPricing(city?: Pick<CityData, 'slug'>): PriceRow[] {
+  void city;
   return BASE_PRICING;
+}
+
+/** A price-book figure for a city: the Kolkata baseline, unchanged. */
+export function cityPrice(
+  baseINR: number,
+  city?: Pick<CityData, 'slug'>,
+): number {
+  void city;
+  return baseINR;
 }
 
 export function priceRow(key: string): PriceRow {

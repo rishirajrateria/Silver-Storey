@@ -5,173 +5,6 @@ const AUTHOR = 'Silver Storey';
 /** Siliguri guides, set B: monsoon, older houses, commercial, seismic planning. */
 export const SILIGURI_B_ARTICLES: Article[] = [
   {
-    slug: 'monsoon-proof-interiors-siliguri-damp-ventilation-boards',
-    title: 'Monsoon-Proof Interiors for Siliguri Homes',
-    description:
-      'How to plan Siliguri home interiors for heavy monsoon rain: fix damp first, pick moisture-tolerant boards, keep air moving and finish walls sensibly.',
-    category: 'materials-finishes',
-    tags: [
-      'monsoon interiors Siliguri',
-      'damp proof interiors',
-      'Siliguri home interior design',
-      'BWP plywood humidity',
-      'Siliguri ventilation',
-    ],
-    publishedAt: '2026-12-05',
-    author: AUTHOR,
-    keyTakeaways: [
-      'Settle where the water is coming from before anything is fitted. Cabinets, panelling and wallpaper hide a damp wall for a season and then show it.',
-      'Use boiling-water-proof (BWP) plywood or another moisture-tolerant core for kitchens, bathroom-adjacent walls and external-wall wardrobes, and seal every cut edge.',
-      'Leave gaps for air: a back clearance behind tall units, vents in wardrobes and a working exhaust in the kitchen matter as much as the board you choose.',
-      'Modular units come from our Tangra workshop and travel to Siliguri by truck, so installation is scheduled for a dry room and a dry wall, not squeezed between downpours.',
-    ],
-    sections: [
-      {
-        paragraphs: [
-          'A monsoon-proof home in Siliguri starts with the wall, not the furniture: find and fix the source of damp, then use moisture-tolerant boards, leave air gaps behind storage and choose finishes that can breathe or be wiped. Interiors that skip the first step usually look fine in winter and fail in the next rains.',
-          'Siliguri sits at the foot of the Himalaya, and its rainy season is typically heavy and humid, with long wet spells rather than short showers. This guide covers what that asks of a home interior: where moisture really comes from, which boards go where, how to keep air moving and how to schedule work so fresh joinery is never installed into a wet room. Silver Storey works from Kolkata with no Siliguri office, so the planning below also explains how that remote set-up is handled.',
-        ],
-      },
-      {
-        heading: 'Four ways water gets into a Siliguri interior',
-        paragraphs: [
-          'Different sources need different cures, so name the source before choosing a material. Damp in rain-heavy places usually traces back to one of the following.',
-        ],
-        numbered: [
-          'Rain on an exposed outer wall. Cracks, a failed plaster coat or an open joint around a window frame let water through, and the stain shows on the inside face.',
-          'Moisture rising from the ground. Ground-floor walls, especially in older houses with no damp-proof course, can draw water upwards, leaving a tide line and flaking paint low on the wall.',
-          'Plumbing and bathroom leaks. A slow seep from a concealed pipe or a bathroom floor can run for weeks before it shows on a neighbouring wardrobe back.',
-          'Humid air meeting cool surfaces. In monsoon the air itself is damp, and an air-conditioned room with poor air exchange can sweat on glass, metal and the back of cabinets.',
-        ],
-      },
-      {
-        heading: 'Fix the wall, then fit the furniture',
-        paragraphs: [
-          'The order of work matters more than the product list. Let a damp wall dry, trace the source, repair it, and only then box it in. A wall that is still releasing water behind a panel will blister the surface and can swell the board within a season.',
-          'Waterproofing of terraces, bathrooms and exposed walls is specialist work and should be done by a qualified applicator, with the structural question left to an engineer if cracks are wide or still moving. Our Kolkata guide on damp and seepage explains the same sequence for flats and applies here as well. In a house with a roof or terrace above the room, check the roof first, because interior work under a leaking slab will be redone.',
-        ],
-        callout:
-          'Ask for a moisture reading or a simple dry-run after a few rain days before you approve wall panelling or wallpaper on any outer wall.',
-      },
-      {
-        heading: 'Which boards go where',
-        paragraphs: [
-          'The core of a cabinet is what absorbs or resists water, and most of a unit’s life is decided by it. The table is a starting point for discussion, not a rulebook, since every wall and room differs.',
-        ],
-        table: {
-          headers: ['Place in the home', 'Better choice', 'Why it matters'],
-          rows: [
-            [
-              'Kitchen base units and sink cabinet',
-              'BWP plywood carcass, sealed edges',
-              'Water splashes and steam reach the lowest shelf and the back panel first.',
-            ],
-            [
-              'Wardrobes on an outer or bathroom wall',
-              'BWP or MR-grade plywood, back clearance, vent gap',
-              'The wall behind is the coldest and dampest surface in the room.',
-            ],
-            [
-              'Internal-wall wardrobes and bedroom storage',
-              'Plywood or HDHMR, laminate finish',
-              'Less exposure, so cost and finish can drive the choice.',
-            ],
-            [
-              'TV unit and display shelves in dry rooms',
-              'HDHMR or MDF with proper edge banding',
-              'Acceptable where no water reaches, but keep it off the floor.',
-            ],
-            [
-              'Doors and frames near wet areas',
-              'Sealed ply, solid wood or composite',
-              'Swelling shows first at door bottoms and frames.',
-            ],
-          ],
-        },
-      },
-      {
-        paragraphs: [
-          'Two details are worth insisting on whatever the board is. Every cut edge and screw hole should be sealed or edge-banded, because water enters at an unprotected edge, not through a laminated face. And units should stand on a plinth or legs, not directly on a floor that is mopped. Our guide on plywood, HDHMR and MDF compares the cores in more depth.',
-        ],
-      },
-      {
-        heading: 'Keep air moving behind and around things',
-        paragraphs: [
-          'A sealed, tightly packed cupboard against an external wall is where mould starts. We usually leave a clearance between the back panel and a cold wall, add small vents or open-slat sections in wardrobes and avoid solid back-to-wall furniture in rooms that stay shut for days.',
-        ],
-        bullets: [
-          'Kitchen: a chimney or exhaust fan that is sized to the room and actually ducted out. Steam from rice, dal and tea has to go somewhere.',
-          'Bathrooms: an exhaust fan wired to the light switch or a timer so it is not forgotten.',
-          'Bedrooms: open the windows on both sides when it is dry enough, and keep a dehumidifier or a silica-based drying aid in cupboards that hold cloth or papers.',
-          'Rooms that are shut for long periods, such as a spare room or a pooja room, get a small permanent vent rather than a sealed door.',
-          'Air-conditioned rooms: keep the doors closed while cooling and let the room dry out afterwards, since a cold room that is opened to humid air will sweat.',
-        ],
-      },
-      {
-        heading: 'Finishes that cope with the wet season',
-        paragraphs: [
-          'Choose the finish for the wall it sits on. Washable paint systems and tiles on lower walls are forgiving in rain-heavy places, while wallpaper and wood veneer on an outer wall are risky unless that wall has proven dry. Laminate and acrylic shutters wipe clean; unsealed natural wood moves with the season, so it needs a coating and some tolerance in the joints.',
-          'Hardware also matters. Rust-resistant hinges, channels and handles last longer in humid air, and branded hardware such as Hettich or Ebco is part of our premium finish. For flooring, large-format tiles and sealed stone cope better than loose planks laid over a damp slab. Soft furnishings need washing and airing more often in July and August than in January.',
-        ],
-      },
-      {
-        heading: 'How the work is scheduled from Kolkata',
-        paragraphs: [
-          'Siliguri is roughly 560 km from Kolkata by road. We do not have a Siliguri office, so a visit to measure the site is planned in advance, and modular units are made in our Tangra workshop and trucked up. The finished units then meet an installation team that travels with them. Because heavy rain can slow a long road journey, we plan the delivery for a day when the receiving room is dry and covered.',
-          'Our delivery target is within 45 days of design sign-off. For a Siliguri home the timeline is agreed in writing after measurement, with travel itemised separately in the estimate. If the rains are due, say so early. We can sequence wall repair, painting and flooring first, hold the joinery back until the walls are confirmed dry and install in one visit.',
-        ],
-      },
-      {
-        heading: 'A short checklist before you approve the design',
-        numbered: [
-          'Walk the house during or just after rain and photograph every stain, crack and damp patch.',
-          'Ask your designer to mark which walls are external, ground-floor or next to a bathroom.',
-          'Confirm the board and edge treatment for each cabinet on those walls.',
-          'Check there is a back gap, vent or plinth where the drawing shows tall units.',
-          'Make sure exhaust points exist in the kitchen and bathrooms, and where they vent to.',
-          'Agree the installation window in writing, with a fallback if rain delays the truck.',
-        ],
-      },
-    ],
-    faqs: [
-      {
-        question: 'Is BWP plywood necessary for every cabinet in Siliguri?',
-        answer:
-          'Not for every cabinet. Kitchens, sink units, bathroom-adjacent walls and wardrobes on outer walls benefit most from BWP or MR-grade plywood. In dry internal rooms, HDHMR or a good plywood with proper edge banding is often enough. Exposure to water and the damp state of the wall should decide the board, not a blanket rule.',
-      },
-      {
-        question: 'Can I put wooden panelling or wallpaper on an outer wall?',
-        answer:
-          'Only after the wall has been checked through a rainy spell and found dry. Outer walls can seep through cracks or old plaster, and a panel or wallpaper will hide the problem until it blisters. If the wall is damp, repair and dry it first, or choose washable paint instead.',
-      },
-      {
-        question: 'Should I time my interior work around the monsoon?',
-        answer:
-          'If you can, yes. Wall repairs, plastering and painting go better in dry spells, and modular units should be installed into a dry room. If your dates are fixed, tell your designer early so wet work is finished first and joinery installation is slotted into a dry window.',
-      },
-      {
-        question: 'How do you stop mould inside wardrobes?',
-        answer:
-          'Keep air moving. Leave a clearance behind the wardrobe, add vents in the shutters or sides, avoid packing clothes tightly and use a dehumidifier or drying aid during the wet months. If mould keeps returning, the wall behind probably has a damp source that needs repair, not only a bigger wardrobe vent.',
-      },
-      {
-        question: 'Does the 10-year warranty cover damage from damp?',
-        answer:
-          'The 10-year warranty is for modular components and workmanship, with the exact terms on our Warranty page. Damage from moisture entering through a structural fault such as a leaking wall or roof is usually a building issue rather than a product defect, which is another reason to fix the source first.',
-      },
-      {
-        question: 'Do you charge extra to bring units to Siliguri?',
-        answer:
-          'Freight for the modular units and the fitters’ journey each get their own line in the estimate, so neither is buried inside a rate. The interior cost itself is based on our Kolkata baselines, and we confirm the full figure once the site has been measured on a planned visit.',
-      },
-    ],
-    related: [
-      'renovating-older-siliguri-house-bungalow-scope-budget',
-      'office-showroom-interiors-siliguri-trading-business',
-      'damp-seepage-fixes-before-interiors-kolkata-flat',
-    ],
-  },
-  {
     slug: 'renovating-older-siliguri-house-bungalow-scope-budget',
     title: 'Renovating an Older Siliguri House or Bungalow',
     description:
@@ -479,7 +312,7 @@ export const SILIGURI_B_ARTICLES: Article[] = [
     ],
     related: [
       'earthquake-aware-home-interiors-siliguri-north-bengal',
-      'interior-design-cost-in-siliguri',
+      'modular-kitchen-cost-in-siliguri',
       'office-interior-cost-kolkata-per-sq-ft',
     ],
   },
@@ -632,8 +465,8 @@ export const SILIGURI_B_ARTICLES: Article[] = [
       },
     ],
     related: [
-      'interior-design-cost-in-siliguri',
-      'choose-interior-designer-siliguri-kolkata-studio',
+      'modular-kitchen-cost-in-siliguri',
+      'how-to-choose-interior-designer-in-siliguri',
       'false-ceiling-design-guide',
     ],
   },

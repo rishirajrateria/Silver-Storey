@@ -9,6 +9,9 @@ import { SILIGURI_A_ARTICLES } from './articles/siliguri-a';
 import { SILIGURI_B_ARTICLES } from './articles/siliguri-b';
 import { PROCESS_PLANNING_ARTICLES } from './articles/process-planning';
 import { KOLKATA_MORE_ARTICLES } from './articles/kolkata-more';
+import { WEST_BENGAL_ARTICLES } from './articles/west-bengal';
+import { SILIGURI_ARTICLES } from './articles/siliguri';
+import { KOLKATA_HIRING_ARTICLES } from './articles/kolkata-hiring';
 import { getBlogPosts, type BlogPostSummary } from '@/lib/db/content';
 import { CATEGORY_BY_SLUG } from './categories';
 
@@ -25,6 +28,9 @@ export const ARTICLES: Article[] = [
   ...SILIGURI_A_ARTICLES,
   ...SILIGURI_B_ARTICLES,
   ...KOLKATA_MORE_ARTICLES,
+  ...WEST_BENGAL_ARTICLES,
+  ...KOLKATA_HIRING_ARTICLES,
+  ...SILIGURI_ARTICLES,
 ].sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1));
 
 export const ARTICLE_BY_SLUG: Record<string, Article> = Object.fromEntries(

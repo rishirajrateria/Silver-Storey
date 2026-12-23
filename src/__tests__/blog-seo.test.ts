@@ -12,7 +12,8 @@ import { articlesForNeighbourhood, articlesForService } from '@/lib/related';
 import { SERVICES } from '@/lib/services';
 import { NEIGHBOURHOOD_BY_SLUG } from '@/lib/locations/neighbourhoods';
 
-const TODAY = '2026-12-12';
+// Dates may not lie in the future, judged against the real date.
+const TODAY = new Date().toISOString().slice(0, 10);
 
 describe('blog search metadata', () => {
   it('keeps every search title to 62 characters and never cuts mid-phrase', () => {
@@ -30,7 +31,7 @@ describe('blog search metadata', () => {
     for (const a of ARTICLES) {
       const t = articleMetaTitle(a);
       const local =
-        /kolkata|siliguri|new town|rajarhat|durga puja|bengali|thakur|west bengal/i;
+        /kolkata|siliguri|durgapur|new town|rajarhat|durga puja|bengali|thakur|west bengal/i;
       expect(t, a.slug).toMatch(local);
     }
   });

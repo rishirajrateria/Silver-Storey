@@ -894,9 +894,9 @@ export const KOLKATA_MORE_ARTICLES: Article[] = [
       },
     ],
     related: [
+      'interior-designer-vs-interior-decorator-kolkata',
       'how-to-read-an-interior-design-quote',
       'plywood-vs-hdhmr-vs-mdf',
-      'damp-seepage-fixes-before-interiors-kolkata-flat',
     ],
   },
 ];

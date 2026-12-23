@@ -27,9 +27,9 @@ const SILIGURI = '/interior-designers/west-bengal/siliguri';
 const inline = 'underline underline-offset-2 hover:text-black';
 
 /**
- * The first words a crawler meets after the video: who the studio is, where
- * it works from and how it serves Kolkata and the rest of West Bengal. A Server
- * Component, so the copy is in the HTML for assistants that never run
+ * Sits just above the home page FAQ: who the studio is, where it works from
+ * and how it serves Kolkata and the rest of West Bengal. A Server Component,
+ * so the copy is in the HTML for assistants that never run
  * JavaScript.
  */
 export default function HomeIntro() {

@@ -59,6 +59,8 @@ import {
   serviceCityPath,
   isServiceCity,
 } from '@/lib/services';
+import { budgetRows, priorityCopy } from '@/lib/locations/priority-cities';
+import { FINISHES } from '@/lib/estimate';
 import {
   DELIVERY_PHRASE,
   LOCATIONS_LAST_REVIEWED,
@@ -87,7 +89,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!match) return {};
   const { city } = match;
   return buildMetadata({
-    title: cityMetaTitle(city),
+    title: priorityCopy(city.slug)?.metaTitle ?? cityMetaTitle(city),
     description: cityMetaDescription(city),
     path: cityPath(city),
   });
@@ -109,7 +111,10 @@ export default async function CityPage({ params }: Props) {
   const guides = guidesForTown(city, isHQ ? 3 : isCluster ? 6 : 3);
   const zones = neighbourhoodsByZone(city.slug);
   const district = city.district ? getDistrictByName(city.district) : undefined;
-  const faqs = profile?.faqs ?? [];
+  // Kolkata and Siliguri carry a budget table, a hiring checklist and extra
+  // hand-written FAQs on top of their profile.
+  const local = priorityCopy(city.slug);
+  const faqs = [...(local?.extraFaqs ?? []), ...(profile?.faqs ?? [])];
   const subtitle = cityHeroSubtitle(city);
   const answer = isHQ
     ? kolkataAnswer()
@@ -506,6 +511,103 @@ export default async function CityPage({ params }: Props) {
           ))}
         </ul>
       </section>
+
+      {local && (
+        <section
+          id="budget"
+          className="mx-auto max-w-5xl px-6 py-14 sm:py-20"
+          aria-labelledby="budget-title"
+        >
+          <h2
+            id="budget-title"
+            className="mb-3 text-2xl font-bold tracking-tight text-black sm:text-3xl"
+          >
+            {city.name} home interiors by budget
+          </h2>
+          <p className="mb-8 max-w-2xl text-sm text-black/55 sm:text-base">
+            Indicative ranges by home size and finish. Painting, electrical
+            rework, civil changes and loose furniture are extra.{' '}
+            <Link href="/estimate" className="font-medium text-black underline">
+              Try the cost calculator
+            </Link>
+            .
+          </p>
+          <div className="glass-panel overflow-x-auto rounded-xl">
+            <table className="w-full min-w-[36rem] text-left text-sm sm:text-base">
+              <thead className="bg-black text-white">
+                <tr>
+                  <th scope="col" className="px-5 py-3 font-semibold">
+                    Home
+                  </th>
+                  {FINISHES.map((f) => (
+                    <th
+                      key={f.key}
+                      scope="col"
+                      className="px-5 py-3 font-semibold"
+                    >
+                      {f.label}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-black/10">
+                {budgetRows(city).map((row) => (
+                  <tr key={row.label}>
+                    <th
+                      scope="row"
+                      className="px-5 py-3 font-medium text-black"
+                    >
+                      {row.label}
+                    </th>
+                    {row.cells.map((cell, i) => (
+                      <td
+                        key={FINISHES[i].key}
+                        className="px-5 py-3 text-black/70"
+                      >
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <ul className="mt-6 space-y-2 text-sm text-black/65">
+            {FINISHES.map((f) => (
+              <li key={f.key}>
+                <strong className="text-black">{f.label}:</strong> {f.blurb}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {local && (
+        <section
+          id="how-to-choose"
+          className="mx-auto max-w-6xl px-6 py-14 sm:py-20"
+          aria-labelledby="how-to-choose-title"
+        >
+          <h2
+            id="how-to-choose-title"
+            className="mb-3 text-2xl font-bold tracking-tight text-black sm:text-3xl"
+          >
+            How to choose an interior designer in {city.name}
+          </h2>
+          <p className="mb-8 max-w-2xl text-sm text-black/55 sm:text-base">
+            Six questions to put to every studio on your shortlist, including
+            ours.
+          </p>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {local.checklist.map((q) => (
+              <li key={q.title} className="glass-panel rounded-xl p-6">
+                <h3 className="mb-2 text-lg font-bold text-black">{q.title}</h3>
+                <p className="text-sm text-black/65">{q.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <ProcessSection
         title={`How to get your ${city.name} home designed by Silver Storey`}

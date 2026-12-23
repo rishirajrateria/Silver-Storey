@@ -19,7 +19,34 @@ const nextConfig: NextConfig = {
    * existing ranking to /gallery rather than throwing it away on a 404.
    */
   async redirects() {
+    // Every URL the previous (Wix) site published, mapped to its closest page
+    // here, so nothing Google or a shared link knows about ends in a 404.
+    const legacy: [string, string][] = [
+      ['/silverstorey', '/'],
+      ['/silver-storey-interior-designers-kolkata-india-about-us', '/about-us'],
+      [
+        '/silver-storey-interior-designers-kolkata-india-residential-projects',
+        '/gallery',
+      ],
+      [
+        '/silver-storey-commercial-designers-kolkata-india-residential-projects',
+        '/services/commercial-office-interiors',
+      ],
+      [
+        '/silver-storey-interior-designers-kolkata-india-how-it-works',
+        '/how-it-works',
+      ],
+      ['/silver-storey-interior-designers-kolkata-india-contact', '/contact'],
+      ['/silver-storey-pricing-structure', '/pricing-structure'],
+      ['/silver-storey-terms-and-conditions', '/terms-conditions'],
+      ['/pages-sitemap.xml', '/sitemap-index.xml'],
+    ];
     return [
+      ...legacy.map(([source, destination]) => ({
+        source,
+        destination,
+        permanent: true,
+      })),
       // Crawlers and people try /sitemap.xml first; the split sitemaps live
       // behind an index, so send them there rather than to a 404.
       {

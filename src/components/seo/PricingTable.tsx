@@ -9,12 +9,15 @@ export default function PricingTable({
   rows,
   note,
   compact = false,
+  hrefFor = (row) => servicePath(row.serviceSlug),
 }: {
   title: string;
   rows: PriceRow[];
   note?: string;
   /** Three headline rows with one "starting from" column, for pages that must not repeat the whole table. */
   compact?: boolean;
+  /** Where a scope links; city pages point at their own service pages. */
+  hrefFor?: (row: PriceRow) => string;
 }) {
   const shown = compact ? rows.slice(0, 3) : rows;
   return (
@@ -49,7 +52,7 @@ export default function PricingTable({
               <tr key={r.key}>
                 <td className="px-5 py-3 text-black">
                   <Link
-                    href={servicePath(r.serviceSlug)}
+                    href={hrefFor(r)}
                     className="underline-offset-2 hover:underline"
                   >
                     {r.label}
