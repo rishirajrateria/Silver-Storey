@@ -7,8 +7,12 @@ import {
   testimonialsToSchema,
 } from '@/lib/testimonials';
 import { reviewsSchema } from '@/lib/seo/schema';
-import { MENU_CITIES } from '@/features/Hero/components/MenuOverlay';
+import {
+  MENU_CITIES,
+  MENU_NEIGHBOURHOODS,
+} from '@/features/Hero/components/MenuOverlay';
 import { CITIES, cityPath } from '@/lib/locations';
+import { NEIGHBOURHOOD_PLAN } from '@/lib/locations/neighbourhoods/plan';
 
 describe('estimate calculator', () => {
   it('matches the published starting price at essential finish in Kolkata', () => {
@@ -179,5 +183,16 @@ describe('menu city shortcuts', () => {
   it('every hardcoded city chip points at a real city page', () => {
     const real = new Set(CITIES.map((c) => cityPath(c)));
     for (const city of MENU_CITIES) expect(real.has(city.href)).toBe(true);
+  });
+
+  it('menu is West Bengal only and every neighbourhood chip is in the plan', () => {
+    for (const c of [...MENU_CITIES, ...MENU_NEIGHBOURHOODS])
+      expect(c.href.startsWith('/interior-designers/west-bengal/')).toBe(true);
+    const planned = new Set(
+      NEIGHBOURHOOD_PLAN.map(
+        (n) => `/interior-designers/west-bengal/${n.city}/${n.slug}`,
+      ),
+    );
+    for (const n of MENU_NEIGHBOURHOODS) expect(planned.has(n.href)).toBe(true);
   });
 });

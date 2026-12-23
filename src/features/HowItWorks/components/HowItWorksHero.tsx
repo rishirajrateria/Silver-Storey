@@ -15,8 +15,8 @@ export default function HowItWorksHero({ crumbs }: { crumbs: Crumb[] }) {
             </h1>
             <p className="mb-10 max-w-md text-sm leading-relaxed font-medium text-black/60 sm:text-base">
               Six steps from a free consultation to handover within{' '}
-              {SITE.stats.deliveryDays} days of design approval — with every
-              room approved in 3D before anything is built.
+              {SITE.stats.deliveryDays} days of design sign-off, with every room
+              approved in 3D before manufacturing starts.
             </p>
             <a
               href="#process"

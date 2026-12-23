@@ -19,7 +19,7 @@ export default function BrandsMarquee() {
       </div>
 
       <h3 className="mb-12 text-xl font-light tracking-wide sm:mb-16 sm:text-2xl md:text-3xl">
-        Our Preferred Global Brands
+        Brands we specify
       </h3>
 
       {/* Brands Marquee */}

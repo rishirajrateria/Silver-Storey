@@ -28,7 +28,7 @@ export default function PaymentTerms() {
       </p>
       <div className="grid gap-8 lg:grid-cols-[1fr_2fr]">
         <FeatureList
-          title="Complimentary, before any commitment"
+          title="Complimentary"
           columns={1}
           items={[
             'Consultation at your site or over video',

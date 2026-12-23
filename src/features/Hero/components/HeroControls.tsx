@@ -1,4 +1,5 @@
 import React from 'react';
+import { SITE } from '@/lib/seo/site';
 import SocialBar from './SocialBar';
 
 export default function HeroControls({
@@ -14,7 +15,7 @@ export default function HeroControls({
 
       {/* Left: WhatsApp */}
       <a
-        href="https://wa.me/918336917221"
+        href={SITE.whatsapp}
         aria-label="whatsapp"
         className="glass fixed bottom-2 left-3 z-30 flex h-11 w-11 items-center justify-center rounded-full text-black transition-transform hover:scale-105 sm:hidden"
       >
@@ -51,7 +52,7 @@ export default function HeroControls({
 
       {/* Right: Calling */}
       <a
-        href="tel:+918336917221"
+        href={`tel:${SITE.phoneE164}`}
         aria-label="call"
         className="glass fixed right-3 bottom-2 z-30 flex h-11 w-11 items-center justify-center rounded-full text-black transition-transform hover:scale-105 sm:hidden"
       >

@@ -23,7 +23,7 @@ export default function WarrantySection() {
       {/* Features & Warranty Section */}
       <div className="mx-auto mt-16 max-w-360 px-6 pt-16 pb-8 text-center hover:cursor-default sm:pt-20 sm:pb-10">
         <h2 className="mb-6 text-4xl font-bold tracking-tight sm:text-5xl">
-          10 Years of Warranty
+          10-Year Warranty
         </h2>
         <Link
           href="/how-it-works"
@@ -51,7 +51,7 @@ export default function WarrantySection() {
             </h3>
             <p className="text-sm font-medium text-black/70">
               Delivery within 45 days <br />
-              of design sign-off.**
+              of design sign-off.†
             </p>
           </div>
         </div>
@@ -81,26 +81,26 @@ export default function WarrantySection() {
             </h3>
             <p className="text-sm font-medium text-black/70">
               You get an itemised estimate <br />
-              before the project begins.**
+              before the project begins.†
             </p>
           </div>
           <div>
             <h3 className="mb-3 text-lg font-semibold tracking-wide">
-              Transparency In Every Step
+              Progress Updates
             </h3>
             <p className="text-sm font-medium text-black/70">
-              Complete transparency throughout <br />
-              the entire process.
+              Photo and video updates <br />
+              from your project manager.
             </p>
           </div>
         </div>
       </div>
 
-      {/* The ** above promise a footnote; this is it. */}
+      {/* The † above promise a footnote; this is it. */}
       <p className="mx-auto mt-12 max-w-3xl px-6 text-center text-xs leading-relaxed text-black/60">
-        ** Delivery counted from final design approval and site readiness; the
-        quote is fixed once you approve the design and scope — changes you
-        request are quoted separately. See the{' '}
+        † Delivery is counted from design sign-off and assumes the site is ready
+        for work. The quote is fixed once you approve the design and scope;
+        changes you request later are quoted separately. See the{' '}
         <Link
           href="/terms-conditions"
           className="underline underline-offset-2 hover:text-black"

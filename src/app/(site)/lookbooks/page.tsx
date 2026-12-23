@@ -23,37 +23,37 @@ import { SERVICES, servicePath } from '@/lib/services';
 export const revalidate = 300;
 
 const PATH = '/lookbooks';
-const TITLE = 'Interior Design Lookbooks & Catalogues (PDF) | Silver Storey';
+const TITLE = 'Interior Design Lookbooks, Kolkata | Silver Storey';
 const DESCRIPTION =
-  'Download free Silver Storey lookbooks — modular kitchen, wardrobe, living room and full-home design catalogues with real projects, finishes and indicative prices.';
+  'Download free Silver Storey lookbooks for Kolkata homes: kitchen, wardrobe, living room and full-home designs with finishes and indicative prices.';
+/** While no lookbook is published, the page promises no download. */
+const EMPTY_DESCRIPTION =
+  'Silver Storey has not published lookbooks yet. See services and starting prices for Kolkata homes, or book a free consultation to plan your own design.';
 
-export const metadata: Metadata = buildMetadata({
-  title: TITLE,
-  description: DESCRIPTION,
-  path: PATH,
-  keywords: [
-    'interior design catalogue pdf',
-    'modular kitchen catalogue',
-    'wardrobe design catalogue',
-    'interior design lookbook',
-  ],
-});
+// A hub that lists nothing is an empty page: crawlable for its links, out of
+// the index and the sitemap until the first lookbook is published.
+export async function generateMetadata(): Promise<Metadata> {
+  const lookbooks = await getLookbooks();
+  const hasLookbooks = lookbooks.length > 0;
+  return buildMetadata({
+    title: TITLE,
+    description: hasLookbooks ? DESCRIPTION : EMPTY_DESCRIPTION,
+    path: PATH,
+    noIndex: !hasLookbooks,
+  });
+}
 
+/** Only asked once a lookbook can actually be downloaded. */
 const FAQS: FAQ[] = [
   {
     question: 'Are the lookbooks free?',
     answer:
-      'Yes. Enter your name, phone and email and the PDF opens immediately. We use the details only to follow up with design ideas — never to spam.',
-  },
-  {
-    question: 'Are the designs in the lookbooks real projects?',
-    answer:
-      'Yes. Every lookbook is built from Silver Storey projects and 3D visualisations, with the finishes and brands we actually use.',
+      'Yes. Enter your name, phone and email and the PDF opens. We use the details to follow up about your design; see the privacy policy.',
   },
   {
     question: 'Can I get a design from a lookbook made for my home?',
     answer:
-      'That is exactly what they are for. Note the page or design name and share it during your free consultation; we adapt it to your measurements and budget.',
+      'Yes. Note the page or design name and share it during your free consultation; we adapt it to your measurements and budget.',
   },
 ];
 
@@ -66,10 +66,11 @@ export default async function LookbooksPage() {
     { name: 'Home', path: '/' },
     { name: 'Lookbooks', path: PATH },
   ];
+  const hasLookbooks = lookbooks.length > 0;
   const jsonLd = graph(
     webPageSchema({
       name: TITLE,
-      description: DESCRIPTION,
+      description: hasLookbooks ? DESCRIPTION : EMPTY_DESCRIPTION,
       path: PATH,
       type: 'CollectionPage',
     }),
@@ -82,16 +83,20 @@ export default async function LookbooksPage() {
           path: `/lookbooks/${l.slug}`,
         })),
       }),
-    faqSchema(FAQS),
+    hasLookbooks && faqSchema(FAQS),
   );
 
   return (
     <PageShell projectPages={projectPages}>
       <JsonLd data={jsonLd} />
       <PageHero
-        eyebrow="Free downloads"
+        eyebrow={hasLookbooks ? 'Free downloads' : 'Lookbooks'}
         title="Design Lookbooks"
-        subtitle="Curated PDF catalogues of real Silver Storey projects — kitchens, wardrobes, living rooms and complete homes — with finishes, brands and indicative prices."
+        subtitle={
+          hasLookbooks
+            ? 'PDF catalogues of Silver Storey designs for kitchens, wardrobes, living rooms and complete homes, with finishes and indicative prices.'
+            : 'No lookbooks are published yet.'
+        }
       >
         <Breadcrumbs items={crumbs} />
       </PageHero>
@@ -100,18 +105,26 @@ export default async function LookbooksPage() {
         {lookbooks.length === 0 ? (
           <div className="glass-panel rounded-2xl p-10 text-center">
             <p className="mb-2 text-lg font-bold text-black">
-              Lookbooks are on their way
+              No lookbooks are published yet
             </p>
             <p className="mx-auto mb-6 max-w-md text-sm text-black/60">
-              We are putting the first catalogues together. In the meantime,
-              browse the room gallery or ask for a personalised set of designs.
+              For now, see what each service includes and costs, or price your
+              own home with the calculator.
             </p>
-            <Link
-              href="/gallery"
-              className="btn-bump inline-flex rounded-full bg-black px-6 py-3 text-sm font-medium text-white"
-            >
-              Browse the gallery
-            </Link>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Link
+                href="/services"
+                className="btn-bump inline-flex rounded-full bg-black px-6 py-3 text-sm font-medium text-white"
+              >
+                Services and prices
+              </Link>
+              <Link
+                href="/estimate"
+                className="btn-bump inline-flex rounded-full border border-black/20 px-6 py-3 text-sm font-medium text-black"
+              >
+                Cost calculator
+              </Link>
+            </div>
           </div>
         ) : (
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -157,19 +170,19 @@ export default async function LookbooksPage() {
         )}
       </section>
 
-      <section className="mx-auto max-w-4xl px-6 py-10">
-        <Prose>
-          <h2>What is in a Silver Storey lookbook</h2>
-          <p>
-            Each lookbook is a themed edit of our work: photographs and 3D
-            visualisations of finished rooms, the materials and brands behind
-            them, the layout ideas that made them work and what a similar scope
-            typically costs. They are made to be shared with family and marked
-            up before a consultation, so the first meeting starts with a clear
-            brief rather than a blank page.
-          </p>
-        </Prose>
-      </section>
+      {hasLookbooks && (
+        <section className="mx-auto max-w-4xl px-6 py-10">
+          <Prose>
+            <h2>What is in a Silver Storey lookbook</h2>
+            <p>
+              Each lookbook is a themed edit of our designs, with the materials
+              and brands behind them. They are made to be shared with family and
+              marked up before a consultation, so the first meeting starts with
+              a clear brief.
+            </p>
+          </Prose>
+        </section>
+      )}
 
       <LinkGrid
         id="services"
@@ -180,11 +193,8 @@ export default async function LookbooksPage() {
           path: servicePath(s),
         }))}
       />
-      <FAQSection faqs={FAQS} />
-      <CTASection
-        title="Prefer designs made for your home?"
-        subtitle="Book a free consultation and get 3D visualisations of your own rooms."
-      />
+      {hasLookbooks && <FAQSection faqs={FAQS} />}
+      <CTASection title="Prefer a design made for your home?" />
     </PageShell>
   );
 }

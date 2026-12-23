@@ -7,8 +7,8 @@ import { breadcrumbSchema, graph, webPageSchema } from '@/lib/seo/schema';
 import { SITE } from '@/lib/seo/site';
 
 const PATH = '/terms-conditions';
-const TITLE = 'Terms & Conditions | Warranty and Service Terms – Silver Storey';
-const DESCRIPTION = `Silver Storey’s terms of service, ${SITE.warranty.termYears}-year warranty conditions and service terms for residential and commercial interior design. Payment stages are set out on the pricing structure page.`;
+const TITLE = 'Terms & Conditions and Warranty Terms | Silver Storey';
+const DESCRIPTION = `The ${SITE.warranty.termYears}-year warranty conditions and on-site service terms of Silver Storey, interior designers in Kolkata. Payment stages are on the pricing page.`;
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
@@ -28,6 +28,7 @@ export default async function Page() {
       name: TITLE,
       description: DESCRIPTION,
       path: PATH,
+      dateModified: SITE.policyUpdated,
     }),
     breadcrumbSchema(CRUMBS),
   );

@@ -53,7 +53,7 @@ function cutAtWord(text: string, max: number): string {
 }
 
 /**
- * Titles keep the brand. A long title used to be chopped at 70 characters
+ * Titles keep the brand when it fits. A long title used to be chopped at 70 characters
  * from the right, which turned "… – Silver Storey" into "… – Silver" on a
  * few hundred pages. Now the leading phrase is what gets shortened, at a
  * word boundary, and the brand suffix is re-attached whole.
@@ -64,6 +64,9 @@ export function fitTitle(title: string): string {
 
   const hasBrand = BRAND_SUFFIX.test(clean);
   const lead = clean.replace(BRAND_SUFFIX, '');
+  // The brand is the first thing to go: a title whose own words fit is kept
+  // whole, so the place name ("Kolkata") is never the part that is cut.
+  if (hasBrand && lead.length <= MAX_TITLE) return lead;
   const suffix = hasBrand ? ' | Silver Storey' : '';
   const room = MAX_TITLE - suffix.length;
 

@@ -9,9 +9,10 @@ import {
   referrerHost,
 } from '@/lib/analytics/classify';
 import {
-  buildPeriod,
-  dayKeys,
-  parseRange,
+  bucketKey,
+  bucketKeys,
+  resolveRange,
+  parseRangeKey,
   percentChange,
 } from '@/lib/analytics/range';
 import { visitorHash } from '@/lib/analytics/visitor';
@@ -165,21 +166,107 @@ describe('visitor hashing', () => {
 });
 
 describe('date ranges', () => {
-  it('accepts only the supported ranges', () => {
-    expect(parseRange('7')).toBe(7);
-    expect(parseRange('90')).toBe(90);
-    expect(parseRange('999')).toBe(30);
-    expect(parseRange(undefined)).toBe(30);
+  // 23 Dec 2026, 10:30 in Kolkata (a Wednesday) = 05:00 UTC.
+  const now = new Date('2026-12-23T05:00:00Z');
+  const r = (range: string, from?: string, to?: string) =>
+    resolveRange({ range, from, to }, now);
+
+  it('accepts the supported keys and keeps old links working', () => {
+    expect(parseRangeKey('7')).toBe('7d');
+    expect(parseRangeKey('90')).toBe('90d');
+    expect(parseRangeKey('this-month')).toBe('this-month');
+    expect(parseRangeKey('custom')).toBe('custom');
+    expect(parseRangeKey('999')).toBe('30d');
+    expect(parseRangeKey(undefined)).toBe('30d');
   });
 
-  it('builds a window of exactly N days with a matching previous window', () => {
-    const p = buildPeriod(7, new Date('2026-09-18T12:00:00Z'));
-    expect(dayKeys(p)).toHaveLength(7);
-    expect(dayKeys(p)[0]).toBe('2026-09-12');
-    expect(dayKeys(p)[6]).toBe('2026-09-18');
-    // previous window ends immediately before the current one begins
-    expect(p.previousTo.getTime()).toBeLessThan(p.from.getTime());
-    expect(p.previousFrom.toISOString().slice(0, 10)).toBe('2026-09-05');
+  it('draws today and yesterday on Kolkata days, in hours', () => {
+    const today = r('today');
+    expect([today.fromDate, today.toDate]).toEqual([
+      '2026-12-23',
+      '2026-12-23',
+    ]);
+    expect(today.from.toISOString()).toBe('2026-12-22T18:30:00.000Z');
+    expect(today.granularity).toBe('hour');
+    expect(bucketKeys(today)).toHaveLength(11); // 00:00 to 10:00
+    expect(today.previousTo.getTime()).toBe(now.getTime() - 86_400_000);
+    const y = r('yesterday');
+    expect([y.fromDate, y.toDate]).toEqual(['2026-12-22', '2026-12-22']);
+    expect(bucketKeys(y)).toHaveLength(24);
+    expect(y.previousFrom.toISOString()).toBe('2026-12-20T18:30:00.000Z');
+  });
+
+  it('builds rolling windows with an equally long previous window', () => {
+    const p = r('7d');
+    expect(bucketKeys(p)).toHaveLength(7);
+    expect(p.fromDate).toBe('2026-12-17');
+    expect(p.previousTo.getTime()).toBe(p.from.getTime() - 1);
+    expect(p.previousTo.getTime() - p.previousFrom.getTime()).toBe(
+      p.to.getTime() - p.from.getTime(),
+    );
+    expect(r('90d').days).toBe(90);
+  });
+
+  it('starts weeks on Monday and compares with the same days last week', () => {
+    const w = r('this-week');
+    expect(w.fromDate).toBe('2026-12-21');
+    expect(w.previousFrom.toISOString().slice(0, 10)).toBe('2026-12-13'); // Mon 14 Dec IST
+    const lw = r('last-week');
+    expect([lw.fromDate, lw.toDate]).toEqual(['2026-12-14', '2026-12-20']);
+    expect(lw.days).toBe(7);
+  });
+
+  it('handles calendar months and years, including the January rollover', () => {
+    const m = r('this-month');
+    expect(m.fromDate).toBe('2026-12-01');
+    expect(m.dates).toBe('1 Dec – 23 Dec 2026');
+    const lm = r('last-month');
+    expect([lm.fromDate, lm.toDate]).toEqual(['2026-11-01', '2026-11-30']);
+    expect(istDateOf(lm.previousFrom)).toBe('2026-10-01');
+    expect(istDateOf(lm.previousTo)).toBe('2026-10-31');
+    const jan = resolveRange(
+      { range: 'last-month' },
+      new Date('2027-01-05T06:00:00Z'),
+    );
+    expect([jan.fromDate, jan.toDate]).toEqual(['2026-12-01', '2026-12-31']);
+    const ly = r('last-year');
+    expect([ly.fromDate, ly.toDate]).toEqual(['2025-01-01', '2025-12-31']);
+    expect(r('this-year').fromDate).toBe('2026-01-01');
+  });
+
+  it('caps the comparison for a running month at the same elapsed days', () => {
+    // 31 March: last month (February) is shorter and must not overlap March.
+    const m = resolveRange(
+      { range: 'this-month' },
+      new Date('2026-03-31T06:00:00Z'),
+    );
+    expect(m.previousTo.getTime()).toBeLessThan(m.from.getTime());
+    expect(istDateOf(m.previousFrom)).toBe('2026-02-01');
+  });
+
+  it('validates custom dates, orders them and stops at today', () => {
+    const c = r('custom', '2026-12-01', '2026-12-10');
+    expect(c.key).toBe('custom');
+    expect([c.fromDate, c.toDate]).toEqual(['2026-12-01', '2026-12-10']);
+    expect(c.days).toBe(10);
+    expect(c.dates).toBe('1 Dec – 10 Dec 2026');
+    expect(c.comparison).toBe('vs previous 10 days');
+    const swapped = r('custom', '2026-12-10', '2026-12-01');
+    expect(swapped.fromDate).toBe('2026-12-01');
+    const future = r('custom', '2026-12-20', '2027-02-01');
+    expect(future.toDate).toBe('2026-12-23');
+    expect(r('custom', '2026-02-31', '2026-03-05').key).toBe('30d');
+    expect(r('custom', 'nonsense', '').key).toBe('30d');
+    const one = r('custom', '2026-12-05', '2026-12-05');
+    expect(one.granularity).toBe('hour');
+    expect(bucketKeys(one)).toHaveLength(24);
+  });
+
+  it('buckets visits by Kolkata day and hour', () => {
+    // 20:00 UTC on 22 Dec is 01:30 on 23 Dec in Kolkata.
+    const late = new Date('2026-12-22T20:00:00Z');
+    expect(bucketKey(late, 'day')).toBe('2026-12-23');
+    expect(bucketKey(late, 'hour')).toBe('2026-12-23T01');
   });
 
   it('handles percentage change including the zero baseline', () => {
@@ -189,6 +276,11 @@ describe('date ranges', () => {
     expect(percentChange(10, 0)).toBeNull();
   });
 });
+
+/** India date of an instant, for the assertions above. */
+function istDateOf(d: Date): string {
+  return new Date(d.getTime() + 330 * 60_000).toISOString().slice(0, 10);
+}
 
 describe('axis helpers', () => {
   it('rounds the axis maximum to a clean value', () => {

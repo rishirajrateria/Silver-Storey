@@ -1,6 +1,12 @@
 import type { DistrictData } from './types';
 import { DISTRICTS, districtPath } from './index';
-import { CITY_BY_SLUG, cityForDistrict, cityPath } from '../index';
+import { composeDescription, placeTitle } from '../meta';
+import {
+  CITY_BY_SLUG,
+  citiesInDistrict,
+  cityForDistrict,
+  cityPath,
+} from '../index';
 
 export const DISTRICT_STATE_SLUG = 'west-bengal';
 
@@ -8,13 +14,21 @@ export function districtTitle(d: DistrictData): string {
   return `Interior Designers in ${d.name} District, West Bengal`;
 }
 
+/** "Interior Designers in X District" (brand only when it fits). */
 export function districtMetaTitle(d: DistrictData): string {
-  return `${districtTitle(d)} | Silver Storey`;
+  return placeTitle(`Interior Designers in ${d.name} District`);
 }
 
-/** The entry's own summary, never a swapped template. */
+/** Lead, one clause fitted from the district summary, fixed differentiator. */
 export function districtMetaDescription(d: DistrictData): string {
-  return d.summary;
+  return composeDescription({
+    lead: [
+      `Interior designers in ${d.name} district, West Bengal.`,
+      `Interior designers in ${d.name} district.`,
+    ],
+    source: d.summary,
+    key: `/districts/${d.slug}`,
+  });
 }
 
 /** Existing city entries a district entry points to, in the order written. */
@@ -44,4 +58,13 @@ export function districtLink(
   if (/bardhaman/i.test(districtName) && CITY_BY_SLUG['bardhaman'])
     return { path: cityPath(CITY_BY_SLUG['bardhaman']), kind: 'city' };
   return undefined;
+}
+
+/**
+ * Every city and town page whose district is this one, in display order.
+ * A district that shares its name with a city (Howrah, Darjeeling,
+ * Jalpaiguri) lists that city page here too.
+ */
+export function placesInDistrict(d: DistrictData) {
+  return citiesInDistrict(d.name);
 }

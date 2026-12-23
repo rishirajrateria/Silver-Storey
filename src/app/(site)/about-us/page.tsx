@@ -65,6 +65,7 @@ export default async function Page() {
         <div className="max-w-3xl space-y-4 text-base leading-relaxed text-black/70 sm:text-lg">
           <p>{brandStatement()}</p>
           <p>{SITE.serviceModel.hq}</p>
+          <p>{SITE.serviceModel.westBengal}</p>
           <p>{SITE.serviceModel.outstation}</p>
         </div>
       </header>

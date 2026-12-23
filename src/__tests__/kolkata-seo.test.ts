@@ -9,8 +9,7 @@ import {
   budgetRows,
   priorityCopy,
 } from '@/lib/locations/priority-cities';
-import { cityFaqs } from '@/lib/locations/content';
-import { CITY_BY_SLUG, getState } from '@/lib/locations';
+import { CITY_BY_SLUG } from '@/lib/locations';
 import { articlesForCity } from '@/lib/related';
 import { ARTICLES, ARTICLE_BY_SLUG } from '@/lib/blog';
 import { SERVICES_WITH_CITY_PAGES } from '@/lib/services';
@@ -32,10 +31,9 @@ describe('Kolkata page', () => {
   });
 
   it('extra FAQs do not repeat the shared ones', () => {
-    const qs = [
-      ...KOLKATA_EXTRA_FAQS,
-      ...cityFaqs(kolkata, getState('west-bengal')!),
-    ].map((f) => f.question);
+    const qs = [...KOLKATA_EXTRA_FAQS, ...(kolkata.profile?.faqs ?? [])].map(
+      (f) => f.question,
+    );
     expect(new Set(qs).size).toBe(qs.length);
   });
 
@@ -71,10 +69,9 @@ describe('priority cities', () => {
     ).toBe(true);
     expect(copy.metaTitle.length).toBeLessThanOrEqual(65);
     expect(copy.intro).toHaveLength(4);
-    const qs = [
-      ...copy.extraFaqs,
-      ...cityFaqs(city, getState('west-bengal')!),
-    ].map((f) => f.question);
+    const qs = [...copy.extraFaqs, ...(city.profile?.faqs ?? [])].map(
+      (f) => f.question,
+    );
     expect(new Set(qs).size).toBe(qs.length);
     expect(articlesForCity(city, 40).length).toBeGreaterThanOrEqual(5);
   });
@@ -84,10 +81,10 @@ describe('priority cities', () => {
     expect(text).toMatch(/do not have a Siliguri showroom/);
   });
 
-  it('Siliguri budgets are scaled from the Kolkata book', () => {
+  it('Siliguri budgets use the Kolkata baseline, with no regional discount', () => {
     const two = budgetRows(CITY_BY_SLUG.siliguri).find((r) =>
       r.label.startsWith('2BHK'),
     )!;
-    expect(two.cells[0]).toMatch(/^₹5\.2 L/);
+    expect(two.cells[0]).toMatch(/^₹5\.5 L/);
   });
 });

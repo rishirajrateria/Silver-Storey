@@ -49,6 +49,8 @@ function SocialIcon({ network }: { network: string }) {
       <img
         src={icon.src}
         alt={social.label}
+        loading="lazy"
+        decoding="async"
         width={icon.width}
         height={icon.height}
         className={`${icon.size} object-contain`}

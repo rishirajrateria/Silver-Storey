@@ -6,10 +6,13 @@ import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import FAQSection from '@/components/seo/FAQSection';
 import CTASection from '@/components/seo/CTASection';
 import LinkGrid from '@/components/seo/LinkGrid';
-import { PageHero, Prose, StatsRow, FeatureList } from '@/components/seo/Prose';
+import PillLinks from '@/components/seo/PillLinks';
+import ContentSection from '@/components/seo/ContentSection';
+import PlaceIntro from '@/components/seo/PlaceIntro';
+import { PageHero, FeatureList } from '@/components/seo/Prose';
 import JsonLd from '@/lib/seo/JsonLd';
 import { buildMetadata } from '@/lib/seo/metadata';
-import { isStateIndexable } from '@/lib/seo/indexing';
+import { isHubIndexable } from '@/lib/seo/indexing';
 import {
   breadcrumbSchema,
   faqSchema,
@@ -21,20 +24,37 @@ import {
 import { getProjectPageLinks } from '@/lib/db/content';
 import {
   STATES,
+  CITY_BY_SLUG,
   getState,
+  citiesInDistrict,
   citiesInState,
   cityPath,
   statePath,
 } from '@/lib/locations';
 import { districtLink } from '@/lib/locations/districts/content';
 import {
+  HQ_CITY_SLUG,
   stateFaqs,
   stateHowWeWork,
   stateMetaDescription,
   stateMetaTitle,
   stateTitle,
 } from '@/lib/locations/content';
-import { SERVICES, servicePath } from '@/lib/services';
+import { neighbourhoodPath } from '@/lib/locations/neighbourhoods';
+import {
+  hubNeighbourhoods,
+  siliguriHubNeighbourhoods,
+  neighbourhoodsByZone,
+  zoneAnchor,
+} from '@/lib/locations/neighbourhoods/content';
+import { LOCATIONS_LAST_REVIEWED, stateAnswer } from '@/lib/locations/meta';
+import {
+  SERVICES,
+  HEADLINE_SERVICE_SLUGS,
+  getService,
+  serviceKolkataPath,
+  serviceSiliguriPath,
+} from '@/lib/services';
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -53,7 +73,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: stateMetaTitle(state),
     description: stateMetaDescription(state),
     path: statePath(state),
-    noIndex: !isStateIndexable(citiesInState(state.slug).length),
+    noIndex: !isHubIndexable(citiesInState(state.slug).length),
   });
 }
 
@@ -62,18 +82,34 @@ export default async function StatePage({ params }: Props) {
   const state = getState(slug);
   if (!state) notFound();
 
-  const [projectPages] = await Promise.all([getProjectPageLinks()]);
+  const projectPages = await getProjectPageLinks();
   const cities = citiesInState(state.slug);
+  const kolkata = CITY_BY_SLUG[HQ_CITY_SLUG];
+  const zones = neighbourhoodsByZone(HQ_CITY_SLUG);
+  const featured = hubNeighbourhoods();
+  const totalNeighbourhoods = zones.reduce((n, g) => n + g.items.length, 0);
+  const siliguri = CITY_BY_SLUG['siliguri'];
+  const silZones = neighbourhoodsByZone('siliguri');
+  const silFeatured = siliguriHubNeighbourhoods();
+  const silTotal = silZones.reduce((n, g) => n + g.items.length, 0);
+  const silServices = HEADLINE_SERVICE_SLUGS.map(getService).filter(
+    (x): x is NonNullable<typeof x> => Boolean(x),
+  );
   const faqs = stateFaqs(state);
   const path = statePath(state);
   const crumbs = [
     { name: 'Home', path: '/' },
-    { name: 'Interior Designers in India', path: '/interior-designers' },
-    { name: state.name, path },
+    { name: `Interior Designers in ${state.name}`, path },
   ];
-  const siblings = STATES.filter(
-    (s) => s.region === state.region && s.slug !== state.slug,
-  );
+
+  // Every city and town other than Kolkata, grouped by district.
+  const directory = state.districts
+    .map((district) => ({
+      district,
+      link: districtLink(state.slug, district),
+      places: citiesInDistrict(district).filter((c) => c.slug !== HQ_CITY_SLUG),
+    }))
+    .filter((g) => g.places.length > 0);
 
   const jsonLd = graph(
     webPageSchema({
@@ -81,6 +117,7 @@ export default async function StatePage({ params }: Props) {
       description: stateMetaDescription(state),
       path,
       type: 'CollectionPage',
+      dateModified: LOCATIONS_LAST_REVIEWED,
     }),
     breadcrumbSchema(crumbs),
     serviceSchema({
@@ -91,7 +128,7 @@ export default async function StatePage({ params }: Props) {
     }),
     cities.length
       ? itemListSchema({
-          name: `Interior designers in ${state.name} by city`,
+          name: `Interior designers in ${state.name} by city and town`,
           items: cities.map((c) => ({
             name: `Interior Designers in ${c.name}`,
             path: cityPath(c),
@@ -105,71 +142,168 @@ export default async function StatePage({ params }: Props) {
     <PageShell projectPages={projectPages}>
       <JsonLd data={jsonLd} />
       <PageHero
-        eyebrow={`${state.kind === 'ut' ? 'Union Territory' : 'State'} · ${state.region} India · Capital: ${state.capital}`}
+        eyebrow={`Kolkata and ${state.name} · Head office and workshop in Tangra`}
         title={stateTitle(state)}
-        subtitle={state.intro}
+        subtitle={stateAnswer(state.name)}
       >
         <Breadcrumbs items={crumbs} />
       </PageHero>
+      <PlaceIntro intro={state.intro} />
 
-      <StatsRow />
-
-      <section className="mx-auto max-w-4xl px-6 py-10">
-        <Prose>
-          <h2>Designing homes in {state.name}: what we consider</h2>
-          <ul>
-            {state.designNotes.map((n) => (
-              <li key={n}>{n}</li>
-            ))}
-          </ul>
-          {state.languages?.length ? (
-            <p>
-              Our {state.name} clients can work with us in English, Hindi
-              {state.languages.length
-                ? ` and ${state.languages.join(' / ')}`
-                : ''}
-              , and every design is approved in 3D before execution begins.
-            </p>
-          ) : null}
-        </Prose>
-      </section>
-
-      {/* The quotable service-model sentence, in the same words on every page. */}
+      {/* Kolkata flagship */}
       <section
-        id="how-we-work"
-        className="mx-auto max-w-4xl px-6 py-10"
-        aria-labelledby="how-we-work-title"
+        id="kolkata"
+        className="mx-auto max-w-6xl px-6 py-10 sm:py-12"
+        aria-labelledby="kolkata-title"
       >
         <div className="glass-panel rounded-xl p-6 sm:p-8">
           <h2
-            id="how-we-work-title"
+            id="kolkata-title"
             className="mb-3 text-2xl font-bold tracking-tight text-black sm:text-3xl"
           >
-            How we work in {state.name}
+            Kolkata: where the studio is
           </h2>
-          <p className="text-sm leading-relaxed text-black/70 sm:text-base">
-            {stateHowWeWork(state)}
+          <p className="mb-6 max-w-3xl text-sm leading-relaxed text-black/70 sm:text-base">
+            {kolkata?.profile?.summary ?? stateHowWeWork(state)}{' '}
+            <Link
+              href={cityPath(kolkata)}
+              className="font-medium text-black underline underline-offset-2"
+            >
+              Interior designers in Kolkata
+            </Link>
+            .
+          </p>
+          <ul className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {zones.map((g) => (
+              <li key={g.zone}>
+                <Link
+                  href={`${cityPath(kolkata)}#${zoneAnchor(g.zone)}`}
+                  className="glass-panel glass-lift flex h-full items-center justify-between rounded-xl px-5 py-4 text-sm font-medium text-black"
+                >
+                  <span>{g.zone}</span>
+                  <span className="text-xs text-black/60">
+                    {g.items.length} neighbourhoods
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <h3 className="mb-3 text-lg font-bold text-black">
+            Well-known neighbourhoods
+          </h3>
+          <PillLinks
+            label="Well-known Kolkata neighbourhoods"
+            items={featured.map((n) => ({
+              name: n.name,
+              path: neighbourhoodPath(n),
+            }))}
+          />
+          <p className="mt-6 text-sm text-black/70 sm:text-base">
+            All {totalNeighbourhoods} neighbourhood pages are listed by zone on
+            the{' '}
+            <Link
+              href={cityPath(kolkata)}
+              className="font-medium text-black underline underline-offset-2"
+            >
+              Kolkata page
+            </Link>
+            .
           </p>
         </div>
       </section>
 
-      {cities.length > 0 && (
-        <LinkGrid
-          id="cities"
-          title={`Interior designers in ${state.name} by city`}
-          description={`Dedicated pages with local pricing, materials guidance and the neighbourhoods we serve in each ${state.name} city.`}
-          columns={3}
-          items={cities.map((c) => ({
-            name: `Interior Designers in ${c.name}`,
-            path: cityPath(c),
-            meta:
-              c.district && c.district !== c.name
-                ? `${c.district} district`
-                : undefined,
-          }))}
-        />
+      {/* Siliguri: served from Kolkata, with its own neighbourhoods and services */}
+      {siliguri && silZones.length > 0 && (
+        <section
+          id="siliguri"
+          className="mx-auto max-w-6xl px-6 py-10 sm:py-12"
+          aria-labelledby="siliguri-title"
+        >
+          <div className="glass-panel rounded-xl p-6 sm:p-8">
+            <h2
+              id="siliguri-title"
+              className="mb-3 text-2xl font-bold tracking-tight text-black sm:text-3xl"
+            >
+              Siliguri: served from Kolkata
+            </h2>
+            <p className="mb-6 max-w-3xl text-sm leading-relaxed text-black/70 sm:text-base">
+              The studio has no office in Siliguri. Site visits are planned in
+              advance, modular units are made in the Tangra workshop and trucked
+              in, and an installation team travels with them.{' '}
+              <Link
+                href={cityPath(siliguri)}
+                className="font-medium text-black underline underline-offset-2"
+              >
+                Interior designers in Siliguri
+              </Link>
+              .
+            </p>
+            <ul className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {silZones.map((g) => (
+                <li key={g.zone}>
+                  <Link
+                    href={`${cityPath(siliguri)}#${zoneAnchor(g.zone)}`}
+                    className="glass-panel glass-lift flex h-full items-center justify-between rounded-xl px-5 py-4 text-sm font-medium text-black"
+                  >
+                    <span>{g.zone}</span>
+                    <span className="text-xs text-black/60">
+                      {g.items.length} neighbourhoods
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <h3 className="mb-3 text-lg font-bold text-black">
+              Well-known neighbourhoods
+            </h3>
+            <PillLinks
+              label="Well-known Siliguri neighbourhoods"
+              items={silFeatured.map((n) => ({
+                name: n.name,
+                path: neighbourhoodPath(n),
+              }))}
+            />
+            <h3 className="mt-6 mb-3 text-lg font-bold text-black">
+              Services in Siliguri
+            </h3>
+            <PillLinks
+              label="Siliguri service pages"
+              items={silServices.map((x) => ({
+                name: `${x.shortName} in Siliguri`,
+                path: serviceSiliguriPath(x),
+              }))}
+            />
+            <p className="mt-6 text-sm text-black/70 sm:text-base">
+              All {silTotal} neighbourhood pages and all {SERVICES.length}{' '}
+              service pages are listed on the{' '}
+              <Link
+                href={cityPath(siliguri)}
+                className="font-medium text-black underline underline-offset-2"
+              >
+                Siliguri page
+              </Link>
+              .
+            </p>
+          </div>
+        </section>
       )}
 
+      <ContentSection
+        id="considerations"
+        title={`Designing homes in ${state.name}: what changes from place to place`}
+      >
+        <ul className="list-disc space-y-2 pl-6">
+          {state.designNotes.map((n) => (
+            <li key={n}>{n}</li>
+          ))}
+        </ul>
+      </ContentSection>
+
+      <ContentSection id="how-we-work" title={`How we work in ${state.name}`}>
+        <p>{stateHowWeWork(state)}</p>
+      </ContentSection>
+
+      {/* Districts */}
       <section
         id="districts"
         className="mx-auto max-w-6xl px-6 py-14 sm:py-20"
@@ -182,53 +316,80 @@ export default async function StatePage({ params }: Props) {
           Districts of {state.name}
         </h2>
         <p className="mb-8 max-w-2xl text-sm text-black/55 sm:text-base">
-          {cities.length
-            ? `We take up residential and commercial interior projects across the ${state.districts.length} districts of ${state.name}. Each district links to its own page, or to the city page that serves it, where one exists.`
-            : state.districts.length === 1
-              ? `We take up projects in ${state.name} on request; there is no dedicated city page yet.`
-              : `We take up projects in ${state.name} on request, in any of its ${state.districts.length} districts; there is no dedicated city page yet.`}
+          All {state.districts.length} districts, each with its own page on
+          housing, site conditions and how we reach it from Kolkata. Kolkata
+          district is the Kolkata page above.
         </p>
-        <ul className="flex flex-wrap gap-2">
-          {state.districts.map((d) => {
-            const link = districtLink(state.slug, d);
-            return link ? (
-              <li key={d}>
-                <Link
-                  href={link.path}
-                  className="inline-block rounded-full bg-black px-4 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-80 sm:text-sm"
-                >
-                  {d}
-                </Link>
-              </li>
-            ) : (
-              <li
-                key={d}
-                className="glass-panel inline-block rounded-full px-4 py-1.5 text-xs font-medium text-black/70 sm:text-sm"
-              >
-                {d}
-              </li>
-            );
-          })}
-        </ul>
+        <PillLinks
+          label={`Districts of ${state.name}`}
+          items={state.districts.map((d) => ({
+            name: d,
+            path: districtLink(state.slug, d)?.path,
+          }))}
+        />
+      </section>
+
+      {/* Towns directory, grouped by district */}
+      <section
+        id="towns"
+        className="mx-auto max-w-6xl px-6 py-14 sm:py-20"
+        aria-labelledby="towns-title"
+      >
+        <h2
+          id="towns-title"
+          className="mb-3 text-2xl font-bold tracking-tight text-black sm:text-3xl"
+        >
+          Cities and towns we take up, by district
+        </h2>
+        <p className="mb-8 max-w-2xl text-sm text-black/55 sm:text-base">
+          Every town has a page of its own: the homes found there, what the
+          climate and building age mean for specification, and how a Kolkata
+          studio reaches it.
+        </p>
+        <div className="space-y-8">
+          {directory.map((g) => (
+            <div key={g.district}>
+              <h3 className="mb-3 text-lg font-bold text-black">
+                {g.link ? (
+                  <Link
+                    href={g.link.path}
+                    className="underline-offset-2 hover:underline"
+                  >
+                    {g.district}
+                  </Link>
+                ) : (
+                  g.district
+                )}
+              </h3>
+              <PillLinks
+                label={`Towns in ${g.district}`}
+                items={g.places.map((c) => ({
+                  name: c.name,
+                  path: cityPath(c),
+                }))}
+              />
+            </div>
+          ))}
+        </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-6 py-10">
         <div className="glass-panel grid gap-8 rounded-xl p-6 sm:p-8 md:grid-cols-2">
           <FeatureList
-            title={`What we design in ${state.name}`}
+            title="What we design"
             columns={1}
             items={SERVICES.slice(0, 8).map((s) => s.name)}
           />
           <FeatureList
-            title="Why families choose Silver Storey"
+            title="How a project is set up"
             columns={1}
             items={[
-              'Complimentary 3D visualisation before execution',
-              'Itemised, transparent quote — no hidden charges',
-              'Own manufacturing workshop; delivery in 45 days',
+              'Free consultation, site measurement and itemised estimate',
+              'Free 3D visualisation before execution',
+              'Modular units built in our Tangra workshop',
+              'Delivery in 45 days after design sign-off',
               '10-year warranty on modular components and workmanship',
               'Branded materials: Greenply, Hettich, Ebco, Asian Paints, Havells, Kohler',
-              'Dedicated project manager with weekly progress reports',
             ]}
           />
         </div>
@@ -236,27 +397,19 @@ export default async function StatePage({ params }: Props) {
 
       <LinkGrid
         id="services"
-        title={`Interior design services in ${state.name}`}
-        items={SERVICES.map((s) => ({ name: s.name, path: servicePath(s) }))}
+        title="Interior design services in Kolkata"
+        description="Each service has a Kolkata page with the briefs and specification that are particular to Kolkata homes and offices."
+        items={SERVICES.map((s) => ({
+          name: `${s.shortName} in Kolkata`,
+          path: serviceKolkataPath(s),
+        }))}
       />
 
       <FAQSection
         faqs={faqs}
-        title={`Interior designers in ${state.name} — FAQs`}
+        title={`Interior designers in ${state.name}: FAQs`}
       />
       <CTASection title={`Planning a home or office in ${state.name}?`} />
-
-      {siblings.length > 0 && (
-        <LinkGrid
-          id="nearby-states"
-          title={`Also serving ${state.region} India`}
-          columns={4}
-          items={siblings.map((s) => ({
-            name: `Interior Designers in ${s.name}`,
-            path: statePath(s),
-          }))}
-        />
-      )}
     </PageShell>
   );
 }

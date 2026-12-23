@@ -8,10 +8,11 @@ import { formatNumber, formatPercent } from './format';
  */
 export default function StatTile({
   kpi,
-  rangeDays,
+  comparison,
 }: {
   kpi: Kpi;
-  rangeDays: number;
+  /** What the change compares against, e.g. "vs last month, same days". */
+  comparison: string;
 }) {
   const value =
     kpi.format === 'percent'
@@ -47,7 +48,7 @@ export default function StatTile({
             >
               {up ? '▲' : down ? '▼' : '—'} {Math.abs(kpi.change).toFixed(1)}%
             </span>
-            <span className="text-black/40">vs previous {rangeDays} days</span>
+            <span className="text-black/40">{comparison}</span>
           </>
         )}
       </p>

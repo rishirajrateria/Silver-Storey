@@ -102,6 +102,7 @@ export const KOLKATA_HIRING_ARTICLES: Article[] = [
       },
     ],
     related: [
+      'small-flat-interior-design-kolkata',
       'interior-design-cost-in-kolkata',
       'low-budget-interior-design-kolkata',
       'how-to-read-an-interior-design-quote',
@@ -192,6 +193,7 @@ export const KOLKATA_HIRING_ARTICLES: Article[] = [
       },
     ],
     related: [
+      'small-flat-interior-design-kolkata',
       'interior-design-cost-in-kolkata',
       'home-interior-cost-per-sq-ft-kolkata',
       'modular-kitchen-cost-in-kolkata',

@@ -7,7 +7,7 @@ export default function AboutHero() {
         {/* Background image */}
         <img
           src="/images/5bhk.avif"
-          alt="Silver Storey Interior"
+          alt="A finished interior designed and built by Silver Storey"
           className="absolute inset-0 h-full w-full object-cover"
         />
         {/* Overlay */}

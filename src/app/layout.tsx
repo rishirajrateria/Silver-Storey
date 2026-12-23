@@ -21,8 +21,7 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default:
-      'Silver Storey | Premium Interior Designers in Kolkata & Across India',
+    default: 'Silver Storey | Interior Designers in Kolkata & West Bengal',
     template: '%s | Silver Storey',
   },
   description: SITE.shortDescription,
@@ -47,8 +46,7 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     locale: SITE.locale,
     url: SITE_URL,
-    title:
-      'Silver Storey | Premium Interior Designers in Kolkata & Across India',
+    title: 'Silver Storey | Interior Designers in Kolkata & West Bengal',
     description: SITE.shortDescription,
     images: [
       {
@@ -61,7 +59,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Silver Storey | Premium Interior Designers in India',
+    title: 'Silver Storey | Interior Designers in Kolkata & West Bengal',
     description: SITE.shortDescription,
     images: ['/opengraph-image'],
   },

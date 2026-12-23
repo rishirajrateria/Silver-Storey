@@ -1,5 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import { CITIES, STATES, STATE_BY_SLUG, CITY_BY_SLUG } from '@/lib/locations';
+import {
+  CITIES,
+  STATES,
+  STATE_BY_SLUG,
+  CITY_BY_SLUG,
+  SERVICE_CITIES,
+  citiesInDistrict,
+} from '@/lib/locations';
 import { SERVICES } from '@/lib/services';
 
 describe('location dataset integrity', () => {
@@ -8,45 +15,55 @@ describe('location dataset integrity', () => {
     expect(new Set(CITIES.map((c) => c.slug)).size).toBe(CITIES.length);
   });
 
-  it('covers all 28 states and 8 union territories', () => {
-    expect(STATES.filter((s) => s.kind === 'state')).toHaveLength(28);
-    expect(STATES.filter((s) => s.kind === 'ut')).toHaveLength(8);
+  it('covers West Bengal only, with its 23 districts', () => {
+    expect(STATES.map((s) => s.slug)).toEqual(['west-bengal']);
+    expect(STATE_BY_SLUG['west-bengal'].districts).toHaveLength(23);
+    for (const c of CITIES) expect(c.state, c.slug).toBe('west-bengal');
   });
 
-  it('every city belongs to a known state', () => {
-    for (const c of CITIES)
-      expect(STATE_BY_SLUG[c.state], c.slug).toBeDefined();
+  it('every city belongs to a known district', () => {
+    const districts = STATE_BY_SLUG['west-bengal'].districts;
+    for (const c of CITIES) expect(districts, c.slug).toContain(c.district);
   });
 
-  it('every nearby reference resolves to a real city', () => {
+  it('every nearby reference resolves to a real city or town', () => {
     for (const c of CITIES) {
       for (const n of c.nearby)
         expect(CITY_BY_SLUG[n], `${c.slug} → ${n}`).toBeDefined();
     }
   });
 
-  it('city slugs never collide with their state slug (avoids /x/x URLs)', () => {
-    for (const c of CITIES) expect(c.slug === c.state, c.slug).toBe(false);
+  it('city slugs never collide with their state slug or the districts folder', () => {
+    for (const c of CITIES) {
+      expect(c.slug === c.state, c.slug).toBe(false);
+      expect(c.slug === 'districts', c.slug).toBe(false);
+    }
   });
 
-  it('every city has enough content to avoid thin pages', () => {
+  it('every city has enough content to avoid thin pages and prices at the baseline', () => {
     for (const c of CITIES) {
-      expect(c.localities.length, c.slug).toBeGreaterThanOrEqual(5);
       expect(c.housingNote.length, c.slug).toBeGreaterThan(60);
       expect(c.styleNote.length, c.slug).toBeGreaterThan(40);
-      expect(c.priceIndex).toBeGreaterThanOrEqual(0.85);
-      expect(c.priceIndex).toBeLessThanOrEqual(1.2);
+      expect(c.priceIndex, c.slug).toBe(1);
     }
   });
 
-  it('every state has districts and unique intro copy', () => {
-    const intros = new Set<string>();
-    for (const s of STATES) {
-      expect(s.districts.length, s.slug).toBeGreaterThan(0);
-      expect(s.intro.length, s.slug).toBeGreaterThan(150);
-      intros.add(s.intro);
-    }
-    expect(intros.size).toBe(STATES.length);
+  it('lists each town under its own district', () => {
+    for (const d of STATE_BY_SLUG['west-bengal'].districts)
+      for (const c of citiesInDistrict(d)) expect(c.district).toBe(d);
+  });
+
+  it('has a state intro and design notes that state no business numbers', () => {
+    const s = STATE_BY_SLUG['west-bengal'];
+    expect(s.intro.length).toBeGreaterThan(150);
+    expect(s.designNotes.length).toBeGreaterThanOrEqual(3);
+    const all = [s.intro, ...s.designNotes].join(' ');
+    expect(all).not.toMatch(/\d{2,}\s*(?:\+|sq ?ft|projects|homes)/i);
+    expect(all).not.toMatch(/best|leading|premier|guarantee/i);
+  });
+
+  it('only Kolkata has service pages', () => {
+    expect(SERVICE_CITIES.map((c) => c.slug)).toEqual(['kolkata']);
   });
 });
 

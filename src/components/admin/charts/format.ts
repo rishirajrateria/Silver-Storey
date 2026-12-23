@@ -16,7 +16,9 @@ export function formatPercent(n: number, digits = 1): string {
   return `${n.toFixed(digits)}%`;
 }
 
+/** Formats a bucket key: "23 Dec" for a day, "14:00" for an hour (YYYY-MM-DDTHH). */
 export function formatDay(iso: string): string {
+  if (iso.length === 13) return `${iso.slice(11)}:00`;
   const d = new Date(`${iso}T00:00:00Z`);
   return d.toLocaleDateString('en-IN', {
     day: 'numeric',
@@ -27,7 +29,8 @@ export function formatDay(iso: string): string {
 
 /** Rounds an axis maximum up to a clean 1/2/5 × 10ⁿ value. */
 export function niceMax(value: number): number {
-  if (value <= 0) return 4;
+  // Never below 4, so the four gridlines stay whole numbers on quiet days.
+  if (value <= 4) return 4;
   const exponent = Math.floor(Math.log10(value));
   const magnitude = Math.pow(10, exponent);
   const fraction = value / magnitude;

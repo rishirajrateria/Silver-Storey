@@ -21,7 +21,10 @@ export default function ContactPage({
   return (
     <PageShell projectPages={projectPages}>
       <div>
-        <Footer />
+        <Footer
+          heading="Contact Silver Storey, interior designers in Tangra, Kolkata"
+          headingLevel="h1"
+        />
         <div className="mx-auto max-w-4xl px-6 pt-10">
           <Breadcrumbs items={crumbs} />
         </div>

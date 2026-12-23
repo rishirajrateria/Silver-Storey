@@ -1,7 +1,7 @@
 import type { FAQ } from '@/lib/seo/schema';
 import { SITE } from '@/lib/seo/site';
 import { FINISHES, SCOPES } from '@/lib/estimate';
-import { cityPrice, formatINR } from './content';
+import { formatINR } from './content';
 import type { CityData } from './types';
 import {
   KOLKATA_CHECKLIST,
@@ -24,9 +24,9 @@ export interface PriorityCityCopy {
   extraFaqs: FAQ[];
 }
 
-const SILIGURI_INDEX = 0.95;
-const siliguri = (n: number) =>
-  formatINR(cityPrice(n, { priceIndex: SILIGURI_INDEX } as CityData));
+// Siliguri is quoted on the Kolkata baseline; transport from the Tangra
+// workshop and installation travel are separate lines in the estimate.
+const siliguri = (n: number) => formatINR(n);
 
 const SILIGURI: PriorityCityCopy = {
   metaTitle: 'Interior Designers in Siliguri: Cost, Free 3D | Silver Storey',
@@ -72,7 +72,7 @@ const SILIGURI: PriorityCityCopy = {
     },
     {
       question: 'What does a full 2BHK or 3BHK interior cost in Siliguri?',
-      answer: `Indicative ranges are ${siliguri(550000)} to ${siliguri(1200000)} for a 2BHK and ${siliguri(800000)} to ${siliguri(1800000)} for a 3BHK. Painting, electrical rework, civil changes and loose furniture are extra.`,
+      answer: `Indicative ranges on our Kolkata baseline, before transport and installation travel, are ${siliguri(550000)} to ${siliguri(1200000)} for a 2BHK and ${siliguri(800000)} to ${siliguri(1800000)} for a 3BHK. Painting, electrical rework, civil changes and loose furniture are extra.`,
     },
   ],
 };
@@ -96,8 +96,10 @@ export function budgetRows(
   city: CityData,
 ): { label: string; cells: string[] }[] {
   return SCOPES.filter((s) => s.group === 'home').map((s) => {
-    const from = cityPrice(s.from, city);
-    const to = cityPrice(s.to, city);
+    // Every city is quoted on the Kolkata baseline (see content.ts).
+    void city;
+    const from = s.from;
+    const to = s.to;
     return {
       label: s.label,
       cells: FINISHES.map((f) => {

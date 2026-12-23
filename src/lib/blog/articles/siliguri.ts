@@ -96,9 +96,9 @@ export const SILIGURI_ARTICLES: Article[] = [
       },
     ],
     related: [
-      'interior-design-cost-in-siliguri',
-      'interiors-for-siliguri-monsoon',
-      'modular-kitchen-layouts-guide',
+      'interior-design-west-bengal-kolkata-siliguri-durgapur',
+      'how-to-choose-interior-designer-in-siliguri',
+      'house-and-duplex-interiors-siliguri',
     ],
   },
   {
@@ -189,9 +189,9 @@ export const SILIGURI_ARTICLES: Article[] = [
       },
     ],
     related: [
-      'interior-design-cost-in-siliguri',
-      'how-to-read-an-interior-design-quote',
-      'interior-designer-vs-contractor-vs-design-build-firm',
+      'compare-interior-design-companies-kolkata',
+      'house-and-duplex-interiors-siliguri',
+      'interiors-for-siliguri-monsoon',
     ],
   },
   {
@@ -265,9 +265,9 @@ export const SILIGURI_ARTICLES: Article[] = [
       },
     ],
     related: [
-      'interior-design-cost-in-siliguri',
-      'modular-kitchen-cost-in-siliguri',
+      'interior-design-west-bengal-kolkata-siliguri-durgapur',
       'interiors-for-siliguri-monsoon',
+      'interior-design-cost-in-siliguri',
     ],
   },
 ];

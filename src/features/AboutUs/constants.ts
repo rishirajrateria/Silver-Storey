@@ -25,7 +25,7 @@ const consultationSteps: ProcessStep[] = [
       { bold: 'Free consultation:', text: meet.text },
       {
         bold: 'Kolkata and beyond:',
-        text: `We meet Kolkata clients at the site or in our ${SITE.address.locality} studio. Outside West Bengal we begin over video and confirm coverage and timelines before you commit to anything.`,
+        text: `We meet Kolkata clients at the site, or at our ${SITE.address.locality} head office and workshop by appointment. ${SITE.serviceModel.outstation}`,
       },
     ],
   },
@@ -59,7 +59,7 @@ const designSteps: ProcessStep[] = [
       { bold: 'See it before we build it:', text: visualise.text },
       {
         bold: 'Real materials:',
-        text: `We render with the actual finishes, hardware and lighting we order from our brand partners — ${SITE.brandPartners.join(', ')} — so what you approve on screen is what we build.`,
+        text: `We render with the actual finishes, hardware and lighting we order from brands such as ${SITE.brandPartners.join(', ')}, so what you approve on screen is what we build.`,
       },
     ],
   },
@@ -70,7 +70,7 @@ const designSteps: ProcessStep[] = [
       { bold: 'Refine with your designer:', text: approve.text },
       {
         bold: 'Change freely at this stage:',
-        text: 'Layouts, finishes and units are revised in 3D at no cost until you are happy. Once the design is approved, the drawings become the production set, so we ask for changes before sign-off rather than after.',
+        text: 'Layouts, finishes and units are revised in 3D until you approve the design. Once the design is approved, the drawings become the production set, so we ask for changes before sign-off rather than after.',
       },
     ],
   },
@@ -108,11 +108,11 @@ const executionSteps: ProcessStep[] = [
   },
   {
     number: '02',
-    title: 'Weekly progress reports',
+    title: 'Progress updates',
     items: [
       {
         bold: 'You see every stage:',
-        text: 'Your project manager sends weekly photo and video progress reports, so you follow the work whether you live next door or in another city.',
+        text: 'Your project manager sends photo and video progress updates, so you can follow the work whether you live nearby or in another part of West Bengal.',
       },
       {
         bold: 'Supervised execution:',
@@ -141,7 +141,7 @@ const handoverSteps: ProcessStep[] = [
     items: [
       {
         bold: 'We check before you do:',
-        text: 'We walk through the finished home with you, list every snag and close it before handover.',
+        text: 'We walk through the finished home with you and list any snags to be closed at handover.',
       },
       {
         bold: 'Handover documents:',
@@ -159,7 +159,7 @@ const handoverSteps: ProcessStep[] = [
       },
       {
         bold: 'Registering and claiming:',
-        text: `Register by calling ${SITE.phoneDisplay} within ${warranty.registerWithinDays} days of handover and lodge any claim within ${warranty.claimWithinDays} days of noticing a defect. A Silver Storey representative inspects and repairs on site or replaces the component.`,
+        text: `Register by calling ${SITE.phoneDisplay} within ${warranty.registerWithinDays} days of handover and lodge any claim within ${warranty.claimWithinDays} days of noticing a defect. The Terms & Conditions hold the detailed clauses.`,
       },
     ],
   },

@@ -5,7 +5,10 @@ import { MATERIALS_DESIGN_ARTICLES } from './articles/materials-design';
 import { PLANNING_CITY_ARTICLES } from './articles/planning-city';
 import { KOLKATA_COST_ARTICLES } from './articles/kolkata-cost';
 import { KOLKATA_LIVING_ARTICLES } from './articles/kolkata-living';
+import { SILIGURI_A_ARTICLES } from './articles/siliguri-a';
+import { SILIGURI_B_ARTICLES } from './articles/siliguri-b';
 import { PROCESS_PLANNING_ARTICLES } from './articles/process-planning';
+import { KOLKATA_MORE_ARTICLES } from './articles/kolkata-more';
 import { WEST_BENGAL_ARTICLES } from './articles/west-bengal';
 import { SILIGURI_ARTICLES } from './articles/siliguri';
 import { KOLKATA_HIRING_ARTICLES } from './articles/kolkata-hiring';
@@ -22,6 +25,9 @@ export const ARTICLES: Article[] = [
   ...KOLKATA_COST_ARTICLES,
   ...KOLKATA_LIVING_ARTICLES,
   ...PROCESS_PLANNING_ARTICLES,
+  ...SILIGURI_A_ARTICLES,
+  ...SILIGURI_B_ARTICLES,
+  ...KOLKATA_MORE_ARTICLES,
   ...WEST_BENGAL_ARTICLES,
   ...KOLKATA_HIRING_ARTICLES,
   ...SILIGURI_ARTICLES,
@@ -60,6 +66,19 @@ export function articleWordCount(a: Article): number {
 
 export function articleReadMinutes(a: Article) {
   return Math.max(1, Math.round(articleWordCount(a) / 200));
+}
+
+const BRAND = ' | Silver Storey';
+const MAX_META_TITLE = 62;
+
+/**
+ * Search title: the article's own short title (or its H1), with the brand
+ * suffix only when the whole thing fits. The suffix goes before any words do,
+ * so the topic and the place always survive.
+ */
+export function articleMetaTitle(a: Pick<Article, 'title' | 'metaTitle'>) {
+  const lead = a.metaTitle ?? a.title;
+  return lead.length + BRAND.length <= MAX_META_TITLE ? lead + BRAND : lead;
 }
 
 export function relatedArticles(a: Article, limit = 3): Article[] {

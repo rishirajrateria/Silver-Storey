@@ -43,7 +43,13 @@ export const SOUTH_2_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'Jadavpur railway station',
       'Jadavpur 8B bus stand',
     ],
-    nearby: ['baghajatin', 'santoshpur', 'kasba', 'dhakuria', 'garia'],
+    nearby: [
+      'baghajatin',
+      'santoshpur',
+      'kasba',
+      'prince-anwar-shah-road',
+      'jodhpur-park',
+    ],
     faqs: [
       {
         question:
@@ -108,7 +114,7 @@ export const SOUTH_2_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'Mahanayak Uttam Kumar metro station (Tollygunge)',
       'Tollywood film studios',
     ],
-    nearby: ['new-alipore', 'golf-green', 'haridevpur'],
+    nearby: ['new-alipore', 'golf-green', 'haridevpur', 'purba-putiary'],
     faqs: [
       {
         question:
@@ -173,7 +179,13 @@ export const SOUTH_2_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'Kalighat metro station',
       'Adi Ganga canal',
     ],
-    nearby: ['bhowanipore', 'alipore', 'rashbehari', 'southern-avenue'],
+    nearby: [
+      'bhowanipore',
+      'alipore',
+      'rashbehari',
+      'southern-avenue',
+      'chetla',
+    ],
     faqs: [
       {
         question:
@@ -233,13 +245,13 @@ export const SOUTH_2_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'The avenue is busy, and unloading in front of a building may be difficult in daytime, so early deliveries help. Many buildings have lifts, but they can be small, which limits long panels. Parking is tight in the area, so we plan trips to avoid long waits. Associations usually set daily work hours, so confirm those first.',
     style:
       'City flats here benefit from practical, calm interiors that cut down visual clutter from a busy street outside. Soft neutrals, clean cabinet fronts and good lighting suit these homes. Prefer closed storage and low-maintenance surfaces that handle dust.',
-    landmarks: ['Rashbehari Avenue', 'Lake Market'],
+    landmarks: [],
     nearby: [
       'gariahat',
       'kalighat',
       'southern-avenue',
       'ballygunge',
-      'dhakuria',
+      'lansdowne',
     ],
     faqs: [
       {
@@ -305,7 +317,7 @@ export const SOUTH_2_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'Kavi Subhash metro station',
       'Garia Bazar',
     ],
-    nearby: ['dhakuria', 'patuli', 'narendrapur', 'baghajatin', 'jadavpur'],
+    nearby: ['dhakuria', 'patuli', 'narendrapur', 'bansdroni', 'brahmapur'],
     faqs: [
       {
         question:
@@ -371,7 +383,7 @@ export const SOUTH_2_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'Behala Flying Club',
       'Diamond Harbour Road',
     ],
-    nearby: ['haridevpur', 'thakurpukur', 'parnasree', 'barisha', 'joka'],
+    nearby: ['haridevpur', 'thakurpukur', 'sarsuna', 'purba-putiary', 'joka'],
     faqs: [
       {
         question:
@@ -562,7 +574,7 @@ export const SOUTH_2_NEIGHBOURHOODS: NeighbourhoodData[] = [
       'Lanes are generally residential and narrower than main roads, so larger delivery vehicles may have to stop at the lane entrance. Houses often have gates and small yards that help with unloading. Many low-rise buildings have no lift. Apartment associations, where they exist, may restrict working hours, so check before booking dates.',
     style:
       'Quiet family homes here suit comfortable, functional interiors with warm wood tones, simple cabinets and soft lighting. Consistent materials across floors help an extended house feel unified. Choose finishes that are easy to maintain and cope with humid weather.',
-    landmarks: ['Brahmapur'],
+    landmarks: [],
     nearby: ['tollygunge', 'behala', 'new-alipore', 'thakurpukur'],
     faqs: [
       {

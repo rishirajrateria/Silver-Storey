@@ -1,20 +1,22 @@
 import type { Article, ArticleSection } from '../types';
-import { EAST_CITIES } from '@/lib/locations/cities/east';
+import { CITY_BY_SLUG } from '@/lib/locations';
 import { cityPricing, formatINR } from '@/lib/locations/content';
 
 const AUTHOR = 'Silver Storey';
 const PUBLISHED = '2026-12-22';
 
-const city = (slug: string) => EAST_CITIES.find((c) => c.slug === slug)!;
+const city = (slug: string) => CITY_BY_SLUG[slug];
 
 /** Figures come from the same price book as the city pages, so they cannot drift. */
 function priceTable(slugs: string[]): ArticleSection['table'] {
-  const books = slugs.map((s) => cityPricing(city(s)));
+  // Every city is quoted on the one Kolkata price book, so one column serves
+  // all of them; per-city columns would only repeat the same figures.
+  const names = slugs.map((s) => city(s).name).join(', ');
   return {
-    headers: ['Scope', ...slugs.map((s) => city(s).name)],
-    rows: books[0].map((row, i) => [
+    headers: ['Scope', `Kolkata price book (${names})`],
+    rows: cityPricing().map((row) => [
       row.label,
-      ...books.map((b) => `${formatINR(b[i].from)} – ${formatINR(b[i].to)}`),
+      `${formatINR(row.from)} – ${formatINR(row.to)}`,
     ]),
   };
 }
@@ -25,65 +27,6 @@ const range = (slug: string, key: string) => {
 };
 
 export const WEST_BENGAL_ARTICLES: Article[] = [
-  {
-    slug: 'interior-design-cost-in-siliguri',
-    title: 'Interior Design Cost in Siliguri: 2BHK and 3BHK',
-    description:
-      'Indicative Siliguri interior costs for kitchens, 2BHK, 3BHK and larger homes, what changes the figure, and how to get an itemised quote.',
-    category: 'cost-guides',
-    tags: ['interior design cost Siliguri', 'interior designer in Siliguri'],
-    publishedAt: PUBLISHED,
-    author: AUTHOR,
-    keyTakeaways: [
-      `Indicative full-home ranges in Siliguri are ${range('siliguri', '2bhk')} for a 2BHK and ${range('siliguri', '3bhk')} for a 3BHK.`,
-      'Siliguri figures are the Kolkata price book scaled by a cost index of 0.95.',
-      'Consultation, site measurement, the itemised estimate and 3D visualisation are complimentary.',
-    ],
-    sections: [
-      {
-        heading: 'Siliguri price ranges',
-        paragraphs: [
-          'These are indicative turnkey ranges, not a quote. The number that matters is the itemised estimate prepared after your home has been measured.',
-        ],
-        table: priceTable(['siliguri']),
-      },
-      {
-        heading: 'What moves the figure',
-        bullets: [
-          'Board grade: boiling-water-proof (BWP) plywood costs more than commercial grade and is the safer choice near water.',
-          'Shutter finish: laminate is the economical option; acrylic, PU and veneer cost progressively more.',
-          'Hardware brand and the number of drawers, tall units and corner fittings.',
-          'Civil, electrical and painting work, which sits on top of the furniture scope.',
-          'Access to the site, especially lift size in apartments and road access for independent homes.',
-        ],
-      },
-      {
-        heading: 'How a Siliguri project runs',
-        paragraphs: [
-          'Siliguri is served by road from our head office and manufacturing workshop in Tangra, Kolkata. The design is approved in 3D before manufacturing starts, and you receive photo and video progress updates during execution. Confirm the schedule for your address before you book, since transport and site readiness both affect it.',
-        ],
-      },
-    ],
-    faqs: [
-      {
-        question: 'How much does a 2BHK interior cost in Siliguri?',
-        answer: `The indicative range is ${range('siliguri', '2bhk')}, depending on finish grade and scope. The final figure comes from an itemised estimate after measurement.`,
-      },
-      {
-        question: 'Is the 3D design charged separately?',
-        answer: 'No. 3D visualisation is complimentary.',
-      },
-      {
-        question: 'When do I have to pay anything?',
-        answer:
-          'The consultation, site measurement, estimate and 3D visualisation are complimentary. A small booking token unlocks detailed design, and the 50% advance is due at contract signing.',
-      },
-    ],
-    related: [
-      'interiors-for-siliguri-monsoon',
-      'how-to-read-an-interior-design-quote',
-    ],
-  },
   {
     slug: 'interiors-for-siliguri-monsoon',
     title: 'Home Interiors in Siliguri: Planning for the Monsoon',
@@ -142,7 +85,11 @@ export const WEST_BENGAL_ARTICLES: Article[] = [
           'Laminate and acrylic are non-porous on the face and wipe dry easily. Sealed edges matter as much as the face finish.',
       },
     ],
-    related: ['interior-design-cost-in-siliguri', 'plywood-vs-hdhmr-vs-mdf'],
+    related: [
+      'interior-design-cost-in-siliguri',
+      'interiors-new-apartments-pradhan-nagar-sevoke-road-matigara',
+      'plywood-vs-hdhmr-vs-mdf',
+    ],
   },
   {
     slug: 'interior-design-cost-in-durgapur',
@@ -155,7 +102,7 @@ export const WEST_BENGAL_ARTICLES: Article[] = [
     author: AUTHOR,
     keyTakeaways: [
       `Indicative full-home ranges in Durgapur are ${range('durgapur', '2bhk')} for a 2BHK and ${range('durgapur', '3bhk')} for a 3BHK.`,
-      'Durgapur figures are the Kolkata price book scaled by a cost index of 0.9.',
+      'Durgapur is quoted on our Kolkata price book: there is no separate Durgapur price list, and transport and installation travel from Kolkata are itemised separately.',
     ],
     sections: [
       {
@@ -193,6 +140,7 @@ export const WEST_BENGAL_ARTICLES: Article[] = [
       },
     ],
     related: [
+      'home-interior-cost-per-sq-ft-kolkata',
       'how-to-read-an-interior-design-quote',
       'modular-kitchen-layouts-guide',
     ],
@@ -212,7 +160,7 @@ export const WEST_BENGAL_ARTICLES: Article[] = [
     publishedAt: PUBLISHED,
     author: AUTHOR,
     keyTakeaways: [
-      'Kolkata is the baseline; Siliguri is indexed at 0.95 and Durgapur at 0.9.',
+      'Kolkata, Siliguri and Durgapur are quoted on the same price book; what differs is transport, site access and installation travel, which are itemised separately.',
       'Climate and building type should change the specification, not just the price.',
     ],
     sections: [
@@ -237,7 +185,7 @@ export const WEST_BENGAL_ARTICLES: Article[] = [
       {
         question: 'Why are prices different between West Bengal cities?',
         answer:
-          'Each city applies a published cost index to the Kolkata price book: 0.95 for Siliguri and 0.9 for Durgapur.',
+          'Every city is quoted on the same Kolkata price book. Outside Kolkata, transport from the Tangra workshop and installation travel are separate lines in the estimate, so the difference between cities shows up there rather than in the rates.',
       },
       {
         question: 'Where is Silver Storey based?',

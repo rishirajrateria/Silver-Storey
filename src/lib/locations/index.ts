@@ -1,23 +1,13 @@
 import type { CityData, StateData } from './types';
-import { STATES, STATE_BY_SLUG } from './states';
-import { EAST_CITIES } from './cities/east';
-import { NORTH_CITIES } from './cities/north';
-import { WEST_CITIES } from './cities/west';
-import { SOUTH_CITIES } from './cities/south';
-import { CENTRAL_CITIES } from './cities/central';
-import { NORTHEAST_CITIES } from './cities/northeast';
+import { STATE_BY_SLUG } from './states';
+import { WB_CITIES } from './cities/west-bengal';
+import { TOWNS, townToCity } from './towns';
 
 export type { CityData, StateData } from './types';
 export { STATES, STATE_BY_SLUG } from './states';
 
-export const CITIES: CityData[] = [
-  ...EAST_CITIES,
-  ...NORTH_CITIES,
-  ...WEST_CITIES,
-  ...SOUTH_CITIES,
-  ...CENTRAL_CITIES,
-  ...NORTHEAST_CITIES,
-];
+/** The eleven established cities first, then every town page. All are in West Bengal. */
+export const CITIES: CityData[] = [...WB_CITIES, ...TOWNS.map(townToCity)];
 
 export const CITY_BY_SLUG: Record<string, CityData> = Object.fromEntries(
   CITIES.map((c) => [c.slug, c]),
@@ -45,15 +35,20 @@ export function citiesInState(stateSlug: string): CityData[] {
   );
 }
 
+/** Cities and towns whose district is `districtName`, in display order. */
+export function citiesInDistrict(districtName: string): CityData[] {
+  return CITIES.filter((c) => c.district === districtName).sort(
+    (a, b) => a.tier - b.tier || a.name.localeCompare(b.name),
+  );
+}
+
 /**
  * Anything further than this is not "near" by any reading a visitor or a
- * search engine would accept. The curated lists were written for link
- * equity and paired Nagpur with Pune (620 km) and Kolkata with Siliguri
- * (460 km); the cap applies to them as well.
+ * search engine would accept.
  */
 export const NEARBY_MAX_KM = 250;
 
-/** Great-circle distance between two cities, in km; undefined without coordinates. */
+/** Great-circle distance between two places, in km; undefined without coordinates. */
 export function distanceKm(a: CityData, b: CityData): number | undefined {
   if (!a.geo || !b.geo) return undefined;
   const rad = (deg: number) => (deg * Math.PI) / 180;
@@ -68,12 +63,10 @@ export function distanceKm(a: CityData, b: CityData): number | undefined {
 }
 
 /**
- * Cities genuinely near `city`: the curated list first, then the rest of the
- * dataset by distance, every one within NEARBY_MAX_KM. Same-state cities
- * come before other states at the top-up stage, and a same-state city whose
- * distance cannot be computed is the only thing allowed in without a
- * measurement. The list may be short for isolated cities — Leh, Srinagar —
- * which is the honest answer.
+ * Places genuinely near `city`: the curated list first, then the rest of the
+ * dataset by distance, every one within NEARBY_MAX_KM. A place whose distance
+ * cannot be computed is the only thing allowed in without a measurement. The
+ * list may be short for an isolated place, which is the honest answer.
  */
 export function nearbyCities(city: CityData, limit = 6): CityData[] {
   const within = (other: CityData) => {
@@ -94,11 +87,8 @@ export function nearbyCities(city: CityData, limit = 6): CityData[] {
     .filter((c): c is CityData => Boolean(c) && within(c))
     .forEach(add);
 
-  if (picked.length < limit) {
-    const rest = CITIES.filter(within).sort(byDistance);
-    rest.filter((c) => c.state === city.state).forEach(add);
-    rest.forEach(add);
-  }
+  if (picked.length < limit)
+    CITIES.filter(within).sort(byDistance).forEach(add);
 
   if (picked.length < limit) {
     citiesInState(city.state)
@@ -111,8 +101,8 @@ export function nearbyCities(city: CityData, limit = 6): CityData[] {
 
 export const TIER1_CITIES = CITIES.filter((c) => c.tier === 1);
 export const TIER2_CITIES = CITIES.filter((c) => c.tier === 2);
-/** Cities that also get service-specific landing pages. */
-export const SERVICE_CITIES = CITIES.filter((c) => c.tier <= 2);
+/** Places with their own service pages: Kolkata only. */
+export const SERVICE_CITIES = CITIES.filter((c) => c.slug === 'kolkata');
 
 export function statePath(state: StateData | string) {
   const slug = typeof state === 'string' ? state : state.slug;
@@ -121,24 +111,6 @@ export function statePath(state: StateData | string) {
 
 export function cityPath(city: CityData) {
   return `/interior-designers/${city.state}/${city.slug}`;
-}
-
-export const REGIONS = [
-  'North',
-  'South',
-  'East',
-  'West',
-  'Central',
-  'Northeast',
-] as const;
-
-export function statesByRegion() {
-  return REGIONS.map((region) => ({
-    region,
-    states: STATES.filter((s) => s.region === region).sort((a, b) =>
-      a.name.localeCompare(b.name),
-    ),
-  }));
 }
 
 /** District has a dedicated city page if a city in that state declares it. */

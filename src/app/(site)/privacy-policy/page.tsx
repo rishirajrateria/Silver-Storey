@@ -7,17 +7,17 @@ import JsonLd from '@/lib/seo/JsonLd';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { breadcrumbSchema, graph, webPageSchema } from '@/lib/seo/schema';
 import { SITE } from '@/lib/seo/site';
-import { getProjectPageLinks } from '@/lib/db/content';
+import { getLookbooks, getProjectPageLinks } from '@/lib/db/content';
 
 export const revalidate = 3600;
 
 const PATH = '/privacy-policy';
 const TITLE = 'Privacy Policy | Silver Storey';
 const DESCRIPTION =
-  'What Silver Storey collects through its enquiry forms and first-party analytics, why, where it is stored, and how to have it deleted. No third-party trackers or advertising cookies.';
+  'How Silver Storey, a Kolkata interior design studio, handles the details you send through its forms, and what it counts when you browse. No advertising cookies.';
 
 /** The date this text was last changed; update it with the wording. */
-const EFFECTIVE_DATE = '2026-09-26';
+const EFFECTIVE_DATE = SITE.policyUpdated;
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
@@ -26,7 +26,10 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default async function PrivacyPolicyPage() {
-  const projectPages = await getProjectPageLinks();
+  const [projectPages, lookbooks] = await Promise.all([
+    getProjectPageLinks(),
+    getLookbooks(),
+  ]);
   const crumbs = [
     { name: 'Home', path: '/' },
     { name: 'Privacy Policy', path: PATH },
@@ -55,7 +58,7 @@ export default async function PrivacyPolicyPage() {
 
         <section className="mx-auto max-w-4xl px-6 pb-20">
           <p className="mb-8 text-sm text-black/60">
-            Effective from{' '}
+            Last updated:{' '}
             <time dateTime={EFFECTIVE_DATE}>{EFFECTIVE_DATE}</time>. If we
             change how we handle your data, we update this page and this date.
           </p>
@@ -86,10 +89,13 @@ export default async function PrivacyPolicyPage() {
                 email address and city, plus the scope, finish and add-ons you
                 chose. We use them to email you the estimate and to follow up.
               </li>
-              <li>
-                <strong>Lookbook download</strong> — your name, phone number and
-                email address, in exchange for the PDF.
-              </li>
+              {/* The download form exists only once a lookbook is published. */}
+              {lookbooks.length > 0 && (
+                <li>
+                  <strong>Lookbook download</strong> — your name, phone number
+                  and email address, in exchange for the PDF.
+                </li>
+              )}
               <li>
                 <strong>&ldquo;Get free estimate&rdquo; pop-up</strong> — just a
                 phone number, so we can call you.

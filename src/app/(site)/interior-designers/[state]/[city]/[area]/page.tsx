@@ -6,13 +6,14 @@ import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import FAQSection from '@/components/seo/FAQSection';
 import CTASection from '@/components/seo/CTASection';
 import LinkGrid from '@/components/seo/LinkGrid';
+import PillLinks from '@/components/seo/PillLinks';
 import PricingTable from '@/components/seo/PricingTable';
+import PlaceIntro from '@/components/seo/PlaceIntro';
 import ContentSection from '@/components/seo/ContentSection';
 import ProcessSection from '@/components/seo/ProcessSection';
 import { PageHero, FeatureList } from '@/components/seo/Prose';
 import JsonLd from '@/lib/seo/JsonLd';
 import { buildMetadata } from '@/lib/seo/metadata';
-import { isNeighbourhoodIndexable } from '@/lib/seo/indexing';
 import {
   breadcrumbSchema,
   faqSchema,
@@ -34,9 +35,20 @@ import {
   neighbourhoodMetaDescription,
   neighbourhoodMetaTitle,
   neighbourhoodPricingNote,
+  neighbourhoodPricingTitle,
   neighbourhoodTitle,
 } from '@/lib/locations/neighbourhoods/content';
-import { SERVICES_WITH_CITY_PAGES, serviceCityPath } from '@/lib/services';
+import { serviceCityPath } from '@/lib/services';
+import { articlePath } from '@/lib/blog';
+import {
+  guidesForNeighbourhood,
+  servicesForNeighbourhood,
+} from '@/lib/related';
+import {
+  DELIVERY_PHRASE,
+  LOCATIONS_LAST_REVIEWED,
+  neighbourhoodAnswer,
+} from '@/lib/locations/meta';
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -70,7 +82,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: neighbourhoodMetaTitle(hit.n),
     description: neighbourhoodMetaDescription(hit.n),
     path: neighbourhoodPath(hit.n),
-    noIndex: !isNeighbourhoodIndexable(hit.n),
   });
 }
 
@@ -84,11 +95,15 @@ export default async function NeighbourhoodPage({ params }: Props) {
   const path = neighbourhoodPath(n);
   const title = neighbourhoodTitle(n);
   const nearby = nearbyNeighbourhoods(n);
+  const guides = guidesForNeighbourhood(n);
+  const services = servicesForNeighbourhood(n);
+  const sibling = n.differsFrom
+    ? NEIGHBOURHOODS.find((x) => x.slug === n.differsFrom?.slug)
+    : undefined;
 
   const crumbs = [
     { name: 'Home', path: '/' },
-    { name: 'Interior Designers in India', path: '/interior-designers' },
-    { name: state.name, path: statePath(state) },
+    { name: `Interior Designers in ${state.name}`, path: statePath(state) },
     { name: city.name, path: cityPath(city) },
     { name: n.name, path },
   ];
@@ -96,13 +111,14 @@ export default async function NeighbourhoodPage({ params }: Props) {
   const jsonLd = graph(
     webPageSchema({
       name: title,
-      description: n.summary,
+      description: neighbourhoodMetaDescription(n),
       path,
+      dateModified: LOCATIONS_LAST_REVIEWED,
     }),
     breadcrumbSchema(crumbs),
     serviceSchema({
       name: `Interior Design Services in ${n.name}, ${city.name}`,
-      description: n.summary,
+      description: `Turnkey interior design for homes and offices in ${n.name}, ${city.name}: free 3D visualisation, an itemised estimate, our own Tangra workshop${city.slug === 'kolkata' ? '' : ' (we serve it from Kolkata)'} and ${DELIVERY_PHRASE}.`,
       path,
       areaServed: [neighbourhoodArea(n, city, state)],
     }),
@@ -115,12 +131,13 @@ export default async function NeighbourhoodPage({ params }: Props) {
       <PageHero
         eyebrow={`${city.name} · ${n.zone}`}
         title={title}
-        subtitle={n.summary}
+        subtitle={neighbourhoodAnswer(n.name, city.name)}
       >
         <Breadcrumbs items={crumbs} />
       </PageHero>
+      <PlaceIntro intro={n.summary} />
 
-      <ContentSection id="homes" title={`Homes we see in ${n.name}`}>
+      <ContentSection id="homes" title={`Typical homes in ${n.name}`}>
         <p>{n.housingStock}</p>
         <div className="glass-panel overflow-x-auto rounded-xl">
           <table className="w-full text-left text-sm sm:text-base">
@@ -130,10 +147,10 @@ export default async function NeighbourhoodPage({ params }: Props) {
                   Home type
                 </th>
                 <th scope="col" className="px-4 py-3 font-semibold">
-                  Typical size
+                  Typical size (indicative)
                 </th>
                 <th scope="col" className="px-4 py-3 font-semibold">
-                  What owners usually ask for
+                  What owners usually want
                 </th>
               </tr>
             </thead>
@@ -160,7 +177,7 @@ export default async function NeighbourhoodPage({ params }: Props) {
         title={`Typical interior briefs in ${n.name}`}
       >
         <FeatureList
-          title="What residents commonly ask us for"
+          title={`Briefs typical of ${n.name}`}
           columns={1}
           items={n.briefs}
         />
@@ -175,44 +192,56 @@ export default async function NeighbourhoodPage({ params }: Props) {
 
       <ContentSection id="style" title={`Design style that suits ${n.name}`}>
         <p>{n.style}</p>
+        {sibling && n.differsFrom && (
+          <p>
+            <strong className="font-semibold text-black">
+              How this differs from{' '}
+              <Link
+                href={neighbourhoodPath(sibling)}
+                className="underline underline-offset-2"
+              >
+                {sibling.name}
+              </Link>
+              :
+            </strong>{' '}
+            {n.differsFrom.text}
+          </p>
+        )}
       </ContentSection>
 
-      <ContentSection
-        id="landmarks"
-        title={`Landmarks in and around ${n.name}`}
-      >
-        <p>
-          Useful reference points when you tell us where your home is or when we
-          plan a site visit:
-        </p>
-        <ul className="flex flex-wrap gap-2">
-          {n.landmarks.map((l) => (
-            <li
-              key={l}
-              className="glass-panel inline-block rounded-full px-4 py-1.5 text-xs font-medium text-black/80 sm:text-sm"
-            >
-              {l}
-            </li>
-          ))}
-        </ul>
-      </ContentSection>
+      {n.landmarks.length > 0 && (
+        <ContentSection
+          id="landmarks"
+          title={`Landmarks in and around ${n.name}`}
+        >
+          <p>
+            Useful reference points when you tell us where your home is or when
+            we plan a site visit:
+          </p>
+          <PillLinks
+            label={`Landmarks in ${n.name}`}
+            items={n.landmarks.map((name) => ({ name }))}
+          />
+        </ContentSection>
+      )}
 
       <PricingTable
-        title={`What a project costs in ${n.name}`}
-        rows={cityPricing(city)}
-        note={neighbourhoodPricingNote(n, city)}
+        title={neighbourhoodPricingTitle(n)}
+        rows={cityPricing()}
+        note={neighbourhoodPricingNote(n)}
+        compact
       />
 
-      <ProcessSection title={`How a ${n.name} project runs`} />
+      <ProcessSection title={`How a ${n.name} project runs`} compact />
 
       <LinkGrid
         id="services"
-        title={`Interior design services in ${city.name}`}
-        description={`Each of these has its own ${city.name} page with starting prices and what is included.`}
+        title={`Services that suit ${n.name} homes`}
+        description={`Chosen from the briefs and home types on this page. Each has a ${city.name} page.`}
         columns={3}
-        items={SERVICES_WITH_CITY_PAGES.map((svc) => ({
+        items={services.map((svc) => ({
           name: `${svc.shortName} in ${city.name}`,
-          path: serviceCityPath(svc, city.slug),
+          path: serviceCityPath(svc, n.city),
         }))}
       />
 
@@ -220,6 +249,16 @@ export default async function NeighbourhoodPage({ params }: Props) {
       <CTASection
         title={`Planning a home in ${n.name}?`}
         subtitle={`Tell us about your flat or house in ${n.name}. We will measure, estimate and visualise it in 3D before you commit to anything.`}
+      />
+
+      <LinkGrid
+        id="guides"
+        title={`Guides worth reading before a ${n.name} project`}
+        columns={3}
+        items={guides.map((a) => ({
+          name: a.title,
+          path: articlePath(a.slug),
+        }))}
       />
 
       {nearby.length > 0 && (

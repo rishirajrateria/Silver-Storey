@@ -279,11 +279,12 @@ export default function ContactForm() {
       <div id="contact-form" className="cursor-default px-6 py-20 sm:py-28">
         {/* Header */}
         <div className="mx-auto max-w-4xl text-center">
-          <h1 className="mb-4 text-4xl font-semibold tracking-wide sm:text-5xl lg:text-6xl">
-            Book your free Consultation
-          </h1>
+          <h2 className="mb-4 text-4xl font-semibold tracking-wide sm:text-5xl lg:text-6xl">
+            Book your free consultation
+          </h2>
           <p className="mb-8 text-sm font-medium text-black/70 sm:text-base">
-            It&apos;s time to live your dreams!
+            Tell us about your home or office in Kolkata or West Bengal and we
+            will call you back.
           </p>
           <a
             href="https://calendly.com/silverstorey/30min"

@@ -84,7 +84,7 @@ export const DISTRICTS_B: DistrictData[] = [
     style:
       'Fresh, light interiors work well here, with mango-leaf greens or terracotta accents, cane and carved wood details nodding to the ruins at Gour. Keep surfaces easy to wipe, since dust and heat are part of daily life.',
     landmarks: ['Adina Mosque, Pandua', 'Gour ruins', 'Firoz Minar'],
-    nearbyCities: ['bhagalpur', 'siliguri', 'kolkata'],
+    nearbyCities: ['berhampore', 'raiganj', 'siliguri'],
     faqs: [
       {
         question:

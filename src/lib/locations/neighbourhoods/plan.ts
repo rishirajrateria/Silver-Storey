@@ -1,19 +1,22 @@
-import type { KolkataZone } from './types';
+import type { NeighbourhoodZone } from './types';
 
 export interface PlannedNeighbourhood {
   slug: string;
   name: string;
-  zone: KolkataZone;
+  zone: NeighbourhoodZone;
+  /** Which city the neighbourhood belongs to. */
+  city: 'kolkata' | 'siliguri';
   /** Which data file holds the entry. */
   batch: string;
 }
 
 const p = (
   batch: string,
-  zone: KolkataZone,
+  zone: NeighbourhoodZone,
   entries: [slug: string, name: string][],
+  city: 'kolkata' | 'siliguri' = 'kolkata',
 ): PlannedNeighbourhood[] =>
-  entries.map(([slug, name]) => ({ slug, name, zone, batch }));
+  entries.map(([slug, name]) => ({ slug, name, zone, batch, city }));
 
 /** The complete list of neighbourhood pages. Each must exist in data/. */
 export const NEIGHBOURHOOD_PLAN: PlannedNeighbourhood[] = [
@@ -55,14 +58,9 @@ export const NEIGHBOURHOOD_PLAN: PlannedNeighbourhood[] = [
   ]),
   ...p('central', 'Central Kolkata', [
     ['park-street', 'Park Street'],
-    ['tangra', 'Tangra'],
     ['entally', 'Entally'],
     ['hazra', 'Hazra'],
     ['lansdowne', 'Lansdowne'],
-    ['maniktala', 'Maniktala'],
-    ['em-bypass', 'EM Bypass'],
-    ['beliaghata', 'Beliaghata'],
-    ['phoolbagan', 'Phoolbagan'],
   ]),
   ...p('salt-lake-new-town', 'Salt Lake and New Town', [
     ['salt-lake', 'Salt Lake (Bidhannagar)'],
@@ -86,4 +84,168 @@ export const NEIGHBOURHOOD_PLAN: PlannedNeighbourhood[] = [
     ['ultadanga', 'Ultadanga'],
     ['kankurgachi', 'Kankurgachi'],
   ]),
+  ...p('x-south-1', 'South Kolkata', [
+    ['chetla', 'Chetla'],
+    ['kidderpore', 'Kidderpore'],
+    ['garden-reach', 'Garden Reach'],
+    ['taratala', 'Taratala'],
+    ['majerhat', 'Majerhat'],
+    ['mominpur', 'Mominpur'],
+    ['sakherbazar', 'Sakherbazar'],
+    ['sarsuna', 'Sarsuna'],
+    ['brahmapur', 'Brahmapur'],
+    ['bansdroni', 'Bansdroni'],
+  ]),
+  ...p('x-south-2', 'South Kolkata', [
+    ['naktala', 'Naktala'],
+    ['netaji-nagar', 'Netaji Nagar'],
+    ['regent-park', 'Regent Park'],
+    ['jodhpur-park', 'Jodhpur Park'],
+    ['gol-park', 'Gol Park'],
+    ['lake-market', 'Lake Market'],
+    ['ekdalia', 'Ekdalia'],
+    ['prince-anwar-shah-road', 'Prince Anwar Shah Road'],
+    ['purba-putiary', 'Purba Putiary'],
+    ['hindustan-park', 'Hindustan Park'],
+    ['dover-lane', 'Dover Lane'],
+    ['ballygunge-phari', 'Ballygunge Phari'],
+  ]),
+  ...p('x-south-east-1', 'South-East Kolkata', [
+    ['kalikapur', 'Kalikapur'],
+    ['nayabad', 'Nayabad'],
+    ['panchasayar', 'Panchasayar'],
+    ['survey-park', 'Survey Park'],
+    ['bosepukur', 'Bosepukur'],
+    ['rajdanga', 'Rajdanga'],
+    ['ganguly-bagan', 'Ganguly Bagan'],
+    ['haltu', 'Haltu'],
+    ['ruby-more', 'Ruby More'],
+  ]),
+  ...p('x-central-1', 'Central Kolkata', [
+    ['camac-street', 'Camac Street'],
+    ['elgin-road', 'Elgin Road'],
+    ['chowringhee', 'Chowringhee'],
+    ['bowbazar', 'Bowbazar'],
+    ['college-street', 'College Street'],
+    ['sealdah', 'Sealdah'],
+    ['burrabazar', 'Burrabazar'],
+    ['loudon-street', 'Loudon Street'],
+    ['shakespeare-sarani', 'Shakespeare Sarani'],
+    ['ho-chi-minh-sarani', 'Ho Chi Minh Sarani'],
+    ['lord-sinha-road', 'Lord Sinha Road'],
+  ]),
+  ...p('central', 'East Kolkata', [
+    ['tangra', 'Tangra'],
+    ['maniktala', 'Maniktala'],
+    ['em-bypass', 'EM Bypass'],
+    ['beliaghata', 'Beliaghata'],
+    ['phoolbagan', 'Phoolbagan'],
+  ]),
+  ...p('x-east-1', 'East Kolkata', [
+    ['topsia', 'Topsia'],
+    ['tiljala', 'Tiljala'],
+    ['picnic-garden', 'Picnic Garden'],
+    ['park-circus', 'Park Circus'],
+    ['narkeldanga', 'Narkeldanga'],
+    ['beniapukur', 'Beniapukur'],
+    ['chingrighata', 'Chingrighata'],
+    ['chowbaga', 'Chowbaga'],
+  ]),
+  ...p('x-salt-lake-new-town-1', 'Salt Lake and New Town', [
+    ['salt-lake-sector-i', 'Salt Lake Sector I'],
+    ['salt-lake-sector-ii', 'Salt Lake Sector II'],
+    ['salt-lake-sector-iii', 'Salt Lake Sector III'],
+    ['new-town-action-area-i', 'New Town Action Area I'],
+    ['new-town-action-area-ii', 'New Town Action Area II'],
+    ['new-town-action-area-iii', 'New Town Action Area III'],
+    ['narayanpur', 'Narayanpur'],
+    ['gopalpur', 'Gopalpur'],
+    ['mahisbathan', 'Mahisbathan'],
+    ['chinar-park', 'Chinar Park'],
+  ]),
+  ...p('x-salt-lake-new-town-2', 'Salt Lake and New Town', [
+    ['teghoria', 'Teghoria'],
+    ['salt-lake-sector-iv', 'Salt Lake Sector IV'],
+    ['kaikhali', 'Kaikhali'],
+    ['bagjola', 'Bagjola'],
+  ]),
+  ...p('x-north-1', 'North Kolkata', [
+    ['sovabazar', 'Sovabazar'],
+    ['bagbazar', 'Bagbazar'],
+    ['girish-park', 'Girish Park'],
+    ['hatibagan', 'Hatibagan'],
+    ['jorasanko', 'Jorasanko'],
+    ['cossipore', 'Cossipore'],
+    ['paikpara', 'Paikpara'],
+    ['belgachia', 'Belgachia'],
+    ['tala', 'Tala'],
+    ['chitpur', 'Chitpur'],
+    ['dunlop', 'Dunlop'],
+    ['patipukur', 'Patipukur'],
+  ]),
+  ...p(
+    'sil-central-1',
+    'Central Siliguri',
+    [
+      ['hill-cart-road', 'Hill Cart Road'],
+      ['sevoke-road', 'Sevoke Road'],
+      ['siliguri-junction', 'Siliguri Junction'],
+      ['burrabazar-market', 'Burrabazar'],
+      ['burdwan-road', 'Burdwan Road'],
+      ['hakimpara', 'Hakimpara'],
+      ['mahabir-sthan', 'Mahabir Sthan'],
+    ],
+    'siliguri',
+  ),
+  ...p(
+    'sil-central-2',
+    'Central Siliguri',
+    [
+      ['mahananda-para', 'Mahananda Para'],
+      ['vivekananda-pally', 'Vivekananda Pally'],
+      ['desbandhu-para', 'Desbandhu Para'],
+      ['subhashpally', 'Subhashpally'],
+      ['khalpara', 'Khalpara'],
+      ['ashrampara', 'Ashrampara'],
+    ],
+    'siliguri',
+  ),
+  ...p(
+    'sil-north-1',
+    'North Siliguri',
+    [
+      ['pradhan-nagar', 'Pradhan Nagar'],
+      ['haiderpara', 'Haiderpara'],
+      ['prasanna-nagar', 'Prasanna Nagar'],
+      ['champasari', 'Champasari'],
+      ['salugara', 'Salugara'],
+      ['shivmandir', 'Shivmandir'],
+      ['sevoke-more', 'Sevoke More'],
+      ['sukna', 'Sukna'],
+      ['sushruta-nagar', 'Sushruta Nagar'],
+      ['nbu', 'NBU'],
+    ],
+    'siliguri',
+  ),
+  ...p(
+    'sil-west-east-1',
+    'West Siliguri',
+    [
+      ['matigara', 'Matigara'],
+      ['bagdogra', 'Bagdogra'],
+      ['uttorayan', 'Uttorayan'],
+    ],
+    'siliguri',
+  ),
+  ...p(
+    'sil-west-east-1',
+    'East Siliguri',
+    [
+      ['kawakhali', 'Kawakhali'],
+      ['dagapur', 'Dagapur'],
+      ['dabgram', 'Dabgram'],
+      ['shaktigarh', 'Shaktigarh'],
+    ],
+    'siliguri',
+  ),
 ];

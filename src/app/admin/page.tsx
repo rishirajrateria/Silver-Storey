@@ -5,7 +5,7 @@ import { requireSession } from '@/lib/auth';
 import { prisma, isDatabaseConfigured, safeQuery } from '@/lib/db/client';
 import { getDashboardData, getRecentLeads } from '@/lib/analytics/queries';
 import { SOURCE_LABELS } from '@/lib/analytics/sources';
-import { parseRange } from '@/lib/analytics/range';
+import { istDate } from '@/lib/analytics/range';
 import AdminNav from '@/components/admin/AdminNav';
 import { AdminPageHeader, Banner, Card } from '@/components/admin/ui';
 import RangeFilter from '@/components/admin/RangeFilter';
@@ -59,14 +59,13 @@ const CMS_SECTIONS = [
 export default async function AdminDashboard({
   searchParams,
 }: {
-  searchParams: Promise<{ range?: string }>;
+  searchParams: Promise<{ range?: string; from?: string; to?: string }>;
 }) {
   const session = await requireSession();
-  const { range } = await searchParams;
-  const days = parseRange(range);
+  const { range, from, to } = await searchParams;
 
   const [data, leads, contentCounts] = await Promise.all([
-    getDashboardData(days),
+    getDashboardData(range, from, to),
     getRecentLeads(5),
     safeQuery(
       async () => {
@@ -85,6 +84,7 @@ export default async function AdminDashboard({
       'dashboard content counts',
     ),
   ]);
+  const { period } = data;
 
   return (
     <>
@@ -92,10 +92,15 @@ export default async function AdminDashboard({
       <main className="mx-auto max-w-6xl px-6 py-10">
         <AdminPageHeader
           title="Dashboard"
-          description={`Traffic, enquiries and content for silverstorey.com — last ${days} days.`}
+          description={`Traffic, enquiries and content for silverstorey.com — ${period.label.toLowerCase()} (${period.dates}).`}
           action={
             <Suspense fallback={null}>
-              <RangeFilter current={days} />
+              <RangeFilter
+                current={period.key}
+                fromDate={period.fromDate}
+                toDate={period.toDate}
+                today={istDate(new Date())}
+              />
             </Suspense>
           }
         />
@@ -126,7 +131,11 @@ export default async function AdminDashboard({
         {/* KPI row */}
         <div className="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
           {data.kpis.map((kpi) => (
-            <StatTile key={kpi.label} kpi={kpi} rangeDays={days} />
+            <StatTile
+              key={kpi.label}
+              kpi={kpi}
+              comparison={period.comparison}
+            />
           ))}
         </div>
 
@@ -136,8 +145,11 @@ export default async function AdminDashboard({
             Visitors and page views
           </h2>
           <p className="mb-5 text-sm text-black/50">
-            Daily totals. Visitors are counted without cookies, using a hash
-            that resets each day.
+            {period.granularity === 'hour'
+              ? 'Hourly totals, India time.'
+              : 'Daily totals, India time.'}{' '}
+            Visitors are counted without cookies, using a hash that resets each
+            day.
           </p>
           <TrafficChart data={data.series} />
         </Card>
@@ -215,12 +227,12 @@ export default async function AdminDashboard({
           </Card>
         </div>
 
-        {/* Where in India the demand is */}
+        {/* Where visitors come from */}
         <div className="mb-8 grid gap-6 lg:grid-cols-2">
           <Card>
             <h2 className="mb-1 text-lg font-bold text-black">States</h2>
             <p className="mb-5 text-sm text-black/50">
-              Which markets the pan-India pages are actually reaching, beyond
+              Which states visitors come from, including interest from outside
               West Bengal.
             </p>
             <BarList

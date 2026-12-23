@@ -6,6 +6,7 @@ import {
   BLOG_CATEGORIES,
   categoryPath,
   articlePath,
+  getArticle,
 } from '@/lib/blog';
 import JsonLd from '@/lib/seo/JsonLd';
 import { buildMetadata } from '@/lib/seo/metadata';
@@ -18,10 +19,17 @@ import {
 
 export const revalidate = 3600;
 
-const TITLE =
-  'Interior Design Blog | Cost Guides, Ideas & Expert Advice – Silver Storey';
+const TITLE = 'Kolkata Interior Design Guides: Costs, Materials, Advice';
 const DESCRIPTION =
-  'Practical interior design guides from Silver Storey — cost breakdowns, modular kitchen advice, materials comparisons, vastu tips, city guides and design ideas for Indian homes and offices.';
+  'Kolkata interior design guides: costs for 2BHK and 3BHK flats, kitchens, materials, vastu and neighbourhood notes. Free 3D design, itemised quotes.';
+const INTRO =
+  'Practical guides from a Kolkata studio with its workshop in Tangra. They cover what interiors cost in Kolkata flats, which materials survive the monsoon, how to compare quotes and how to plan around society rules and Durga Puja. Prices come from our price book and are indicative until a site measurement.';
+const START_HERE = [
+  'interior-design-cost-in-india',
+  'modular-kitchen-cost-guide',
+  'how-long-do-home-interiors-take-2bhk-3bhk',
+  'how-to-choose-an-interior-designer-in-india',
+];
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
@@ -29,7 +37,7 @@ export const metadata: Metadata = buildMetadata({
   path: '/blog',
   keywords: [
     'interior design blog',
-    'interior design tips India',
+    'interior design tips Kolkata',
     'home interior ideas',
     'interior design cost guide',
   ],
@@ -67,6 +75,21 @@ export default async function BlogPage() {
         posts={posts}
         crumbs={CRUMBS}
         projectPages={projectPages}
+        title="Kolkata interior design guides"
+        subtitle="Costs, materials and local advice for homes and offices in Kolkata and West Bengal."
+        intro={INTRO}
+        featured={START_HERE.flatMap((slug) => {
+          const a = getArticle(slug);
+          return a
+            ? [
+                {
+                  title: a.title,
+                  description: a.description,
+                  href: articlePath(a.slug),
+                },
+              ]
+            : [];
+        })}
         categories={BLOG_CATEGORIES.map((c) => ({
           name: c.name,
           slug: c.slug,

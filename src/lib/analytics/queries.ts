@@ -4,11 +4,11 @@ import { prisma, safeQuery } from '@/lib/db/client';
 import { countryLabel, regionLabel } from './regions';
 import { sourceName } from './sources';
 import {
-  buildPeriod,
-  dayKeys,
+  bucketKey,
+  bucketKeys,
   percentChange,
+  resolveRange,
   type Period,
-  type RangeDays,
 } from './range';
 
 export interface Kpi {
@@ -69,12 +69,20 @@ async function countsFor(from: Date, to: Date) {
 }
 
 export const getDashboardData = cache(
-  async (days: RangeDays): Promise<DashboardData> => {
-    const period = buildPeriod(days);
+  async (
+    range?: string,
+    from?: string,
+    to?: string,
+  ): Promise<DashboardData> => {
+    const period = resolveRange({ range, from, to });
     const empty: DashboardData = {
       period,
       kpis: [],
-      series: dayKeys(period).map((date) => ({ date, visitors: 0, views: 0 })),
+      series: bucketKeys(period).map((date) => ({
+        date,
+        visitors: 0,
+        views: 0,
+      })),
       topPages: [],
       sources: [],
       devices: [],
@@ -173,16 +181,17 @@ export const getDashboardData = cache(
           }),
         ]);
 
-        // Bucket by UTC day, counting unique visitors per day.
+        // Bucket by India day (or hour, for a single day), counting unique
+        // visitors per bucket.
         const buckets = new Map<
           string,
           { views: number; visitors: Set<string> }
         >();
-        for (const key of dayKeys(period)) {
+        for (const key of bucketKeys(period)) {
           buckets.set(key, { views: 0, visitors: new Set() });
         }
         for (const row of rows) {
-          const key = row.createdAt.toISOString().slice(0, 10);
+          const key = bucketKey(row.createdAt, period.granularity);
           const bucket = buckets.get(key);
           if (!bucket) continue;
           bucket.views += 1;
@@ -272,7 +281,7 @@ export const getDashboardData = cache(
         };
       },
       empty,
-      `getDashboardData(${days})`,
+      `getDashboardData(${period.key} ${period.fromDate}..${period.toDate})`,
     );
   },
 );

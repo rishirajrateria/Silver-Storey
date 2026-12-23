@@ -3,7 +3,7 @@
  * API route that emails the result and the unit tests.
  *
  * Numbers come from the same Kolkata-baseline price book that powers the city
- * pages (`BASE_PRICING`), scaled by the city's price index, so the calculator
+ * pages (`BASE_PRICING`), scaled by the place's price index (1 across West Bengal), so the calculator
  * never contradicts the figures published elsewhere on the site.
  */
 

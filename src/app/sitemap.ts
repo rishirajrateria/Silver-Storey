@@ -1,29 +1,16 @@
 import type { MetadataRoute } from 'next';
 import { absoluteUrl } from '@/lib/seo/site';
-import {
-  isGalleryCategoryIndexable,
-  isServiceCityIndexable,
-  isStateIndexable,
-  isNeighbourhoodIndexable,
-  isDistrictIndexable,
-} from '@/lib/seo/indexing';
+import { isGalleryCategoryIndexable } from '@/lib/seo/indexing';
 import {
   NEIGHBOURHOODS,
   neighbourhoodPath,
 } from '@/lib/locations/neighbourhoods';
 import { PRIORITY_CITY_SLUGS } from '@/lib/locations/priority-cities';
 import { DISTRICTS, districtPath } from '@/lib/locations/districts';
-import {
-  STATES,
-  CITIES,
-  SERVICE_CITIES,
-  cityPath,
-  statePath,
-  citiesInState,
-} from '@/lib/locations';
+import { STATES, CITIES, cityPath, statePath } from '@/lib/locations';
 import {
   SERVICES,
-  SERVICES_WITH_CITY_PAGES,
+  SERVICE_CITY_SLUGS,
   servicePath,
   serviceCityPath,
 } from '@/lib/services';
@@ -38,6 +25,7 @@ import {
   getAllProjectSlugs,
   getCategoriesWithImages,
   getLookbooks,
+  getProjectPageSummaries,
   getTestimonials,
   RESERVED_PROJECT_SLUGS,
 } from '@/lib/db/content';
@@ -48,8 +36,8 @@ export const revalidate = 3600;
 /**
  * Split sitemaps:
  *   /sitemap/0.xml — core pages, services, CMS projects, lookbooks, galleries
- *   /sitemap/1.xml — states, cities, Kolkata neighbourhoods, WB districts
- *   /sitemap/2.xml — service × city pages (indexable states only)
+ *   /sitemap/1.xml — the West Bengal hub, Kolkata, cities and towns, Kolkata and Siliguri neighbourhoods, districts
+ *   /sitemap/2.xml — the Kolkata and Siliguri page of every service
  *   /sitemap/3.xml — blog posts and categories
  * An index is served at /sitemap-index.xml (and /sitemap.xml redirects to it).
  *
@@ -75,11 +63,6 @@ export default async function sitemap(props: {
     const core: Entry[] = [
       { url: absoluteUrl('/'), changeFrequency: 'weekly', priority: 1 },
       {
-        url: absoluteUrl('/interior-designers'),
-        changeFrequency: 'weekly',
-        priority: 0.9,
-      },
-      {
         url: absoluteUrl('/services'),
         changeFrequency: 'weekly',
         priority: 0.9,
@@ -88,11 +71,6 @@ export default async function sitemap(props: {
         url: absoluteUrl('/estimate'),
         changeFrequency: 'monthly',
         priority: 0.9,
-      },
-      {
-        url: absoluteUrl('/gallery'),
-        changeFrequency: 'weekly',
-        priority: 0.8,
       },
       {
         url: absoluteUrl('/pricing-structure'),
@@ -105,16 +83,6 @@ export default async function sitemap(props: {
         priority: 0.8,
       },
       { url: absoluteUrl('/blog'), changeFrequency: 'weekly', priority: 0.8 },
-      {
-        url: absoluteUrl('/projects'),
-        changeFrequency: 'monthly',
-        priority: 0.7,
-      },
-      {
-        url: absoluteUrl('/lookbooks'),
-        changeFrequency: 'weekly',
-        priority: 0.7,
-      },
       {
         url: absoluteUrl('/about-us'),
         changeFrequency: 'monthly',
@@ -156,13 +124,41 @@ export default async function sitemap(props: {
         priority: 0.3,
       },
     ];
-    // /reviews is noindex until the admin panel has a review, so it only
-    // belongs in the sitemap once there is one.
-    if ((await getTestimonials()).length > 0) {
+    // /reviews, /projects, /gallery and /lookbooks are noindex while they
+    // have nothing to show, so each belongs in the sitemap only once it does.
+    const [testimonials, projectSummaries, lookbookRows, categories] =
+      await Promise.all([
+        getTestimonials(),
+        getProjectPageSummaries(),
+        getLookbooks(),
+        getCategoriesWithImages(),
+      ]);
+    if (testimonials.length > 0) {
       core.push({
         url: absoluteUrl('/reviews'),
         changeFrequency: 'weekly',
         priority: 0.7,
+      });
+    }
+    if (projectSummaries.length > 0) {
+      core.push({
+        url: absoluteUrl('/projects'),
+        changeFrequency: 'monthly',
+        priority: 0.7,
+      });
+    }
+    if (lookbookRows.length > 0) {
+      core.push({
+        url: absoluteUrl('/lookbooks'),
+        changeFrequency: 'weekly',
+        priority: 0.7,
+      });
+    }
+    if (categories.some((c) => c.images.length > 0)) {
+      core.push({
+        url: absoluteUrl('/gallery'),
+        changeFrequency: 'weekly',
+        priority: 0.8,
       });
     }
     const services: Entry[] = SERVICES.map((s) => ({
@@ -178,13 +174,13 @@ export default async function sitemap(props: {
         changeFrequency: 'monthly',
         priority: 0.6,
       }));
-    const lookbooks: Entry[] = (await getLookbooks()).map((l) => ({
+    const lookbooks: Entry[] = lookbookRows.map((l) => ({
       url: absoluteUrl(`/lookbooks/${l.slug}`),
       lastModified: l.updatedAt,
       changeFrequency: 'monthly',
       priority: 0.6,
     }));
-    const gallery: Entry[] = (await getCategoriesWithImages())
+    const gallery: Entry[] = categories
       .filter((c) => isGalleryCategoryIndexable(c.images.length))
       .map((category) => ({
         url: absoluteUrl(`/gallery/${category.slug}`),
@@ -196,9 +192,7 @@ export default async function sitemap(props: {
 
   if (id === 1) {
     return [
-      ...STATES.filter((s) =>
-        isStateIndexable(citiesInState(s.slug).length),
-      ).map(
+      ...STATES.map(
         (s): Entry => ({
           url: absoluteUrl(statePath(s)),
           changeFrequency: 'monthly',
@@ -212,14 +206,14 @@ export default async function sitemap(props: {
           priority: PRIORITY.has(c.slug) ? 1 : c.tier === 1 ? 0.8 : 0.7,
         }),
       ),
-      ...NEIGHBOURHOODS.filter(isNeighbourhoodIndexable).map(
+      ...NEIGHBOURHOODS.map(
         (n): Entry => ({
           url: absoluteUrl(neighbourhoodPath(n)),
           changeFrequency: 'monthly',
           priority: 0.6,
         }),
       ),
-      ...(isDistrictIndexable() ? DISTRICTS : []).map(
+      ...DISTRICTS.map(
         (d): Entry => ({
           url: absoluteUrl(districtPath(d)),
           changeFrequency: 'monthly',
@@ -230,13 +224,12 @@ export default async function sitemap(props: {
   }
 
   if (id === 2) {
-    const cities = SERVICE_CITIES.filter(isServiceCityIndexable);
-    return SERVICES_WITH_CITY_PAGES.flatMap((s) =>
-      cities.map(
-        (c): Entry => ({
-          url: absoluteUrl(serviceCityPath(s, c.slug)),
+    return SERVICE_CITY_SLUGS.flatMap((city) =>
+      SERVICES.map(
+        (s): Entry => ({
+          url: absoluteUrl(serviceCityPath(s, city)),
           changeFrequency: 'monthly',
-          priority: PRIORITY.has(c.slug) ? 0.9 : 0.6,
+          priority: PRIORITY.has(city) ? 0.9 : 0.6,
         }),
       ),
     );
