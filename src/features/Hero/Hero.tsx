@@ -66,39 +66,41 @@ export default function Hero({
       <main className="text-black">
         <div className="pt-16">
           {/* 1. Category Price Cards — full-width marquee on all screens */}
-          <div className="overflow-hidden">
-            <div
-              className="flex hover:[animation-play-state:paused]"
-              style={{ animation: 'marquee 25s linear infinite' }}
-            >
-              {(['orig', 'clone'] as const).map((copy) => {
-                const filled =
-                  categories.length > 0
-                    ? Array.from(
-                        { length: Math.ceil(6 / categories.length) },
-                        () => categories,
-                      ).flat()
-                    : [];
-                return (
-                  <div
-                    key={copy}
-                    className={`flex shrink-0 gap-4 pr-4 ${
-                      copy === 'orig' ? 'pl-6' : ''
-                    }`}
-                  >
-                    {filled.map((cat, i) => (
-                      <div
-                        key={`${copy}-${i}`}
-                        className="w-44 shrink-0 sm:w-56"
-                      >
-                        <CategoryCard {...cat} />
-                      </div>
-                    ))}
-                  </div>
-                );
-              })}
+          {categories.length > 0 && (
+            <div className="overflow-hidden">
+              <div
+                className="flex hover:[animation-play-state:paused]"
+                style={{ animation: 'marquee 25s linear infinite' }}
+              >
+                {(['orig', 'clone'] as const).map((copy) => {
+                  const filled =
+                    categories.length > 0
+                      ? Array.from(
+                          { length: Math.ceil(6 / categories.length) },
+                          () => categories,
+                        ).flat()
+                      : [];
+                  return (
+                    <div
+                      key={copy}
+                      className={`flex shrink-0 gap-4 pr-4 ${
+                        copy === 'orig' ? 'pl-6' : ''
+                      }`}
+                    >
+                      {filled.map((cat, i) => (
+                        <div
+                          key={`${copy}-${i}`}
+                          className="w-44 shrink-0 sm:w-56"
+                        >
+                          <CategoryCard {...cat} />
+                        </div>
+                      ))}
+                    </div>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          )}
 
           {/* 2. Stats Counters */}
           <div className="mx-auto max-w-360 px-6 py-24 sm:py-32">

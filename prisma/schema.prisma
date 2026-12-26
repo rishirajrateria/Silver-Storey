@@ -289,3 +289,10 @@ model ProjectUpdate {
 
   @@index([clientProjectId, createdAt])
 }
+
+/// Small on/off switches and other site-wide options set from the admin panel.
+model SiteSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}

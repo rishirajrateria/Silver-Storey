@@ -9,6 +9,7 @@ import { slugify } from '@/lib/admin/slug';
 import { randomBytes } from 'node:crypto';
 import { deleteUpload } from '@/lib/storage';
 import { isRoomType } from '@/lib/rooms';
+import { HOME_CARDS_KEY } from '@/lib/db/settings';
 
 export interface ActionState {
   error?: string;
@@ -40,6 +41,19 @@ function fail(error: string): ActionState {
 }
 
 /* ───────────────────────────── Categories ───────────────────────────── */
+
+/** Shows or hides the whole strip of room cards on the home page. */
+export async function setHomeCardsVisible(form: FormData): Promise<void> {
+  await guard();
+  const value = str(form, 'visible') === 'true' ? 'shown' : 'hidden';
+  await prisma.siteSetting.upsert({
+    where: { key: HOME_CARDS_KEY },
+    create: { key: HOME_CARDS_KEY, value },
+    update: { value },
+  });
+  revalidatePath('/');
+  revalidatePath('/admin/categories');
+}
 
 interface CategoryImageInput {
   imageUrl: string;
