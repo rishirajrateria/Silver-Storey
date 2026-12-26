@@ -11,6 +11,7 @@ import {
   getTestimonials,
   getVideos,
 } from '@/lib/db/content';
+import { getHomeCardsVisible } from '@/lib/db/settings';
 import {
   testimonialsToReviews,
   testimonialsToSchema,
@@ -164,14 +165,21 @@ function HowItWorks() {
 }
 
 export default async function Home() {
-  const [categories, videos, projectPages, brochureUrl, testimonials] =
-    await Promise.all([
-      getCategories(),
-      getVideos(),
-      getProjectPageLinks(),
-      getBrochureUrl(),
-      getTestimonials(),
-    ]);
+  const [
+    categories,
+    videos,
+    projectPages,
+    brochureUrl,
+    testimonials,
+    cardsVisible,
+  ] = await Promise.all([
+    getCategories(),
+    getVideos(),
+    getProjectPageLinks(),
+    getBrochureUrl(),
+    getTestimonials(),
+    getHomeCardsVisible(),
+  ]);
 
   const jsonLd = graph(
     webPageSchema({
@@ -205,7 +213,8 @@ export default async function Home() {
     <>
       <JsonLd id="home-jsonld" data={jsonLd} />
       <Hero
-        categories={categories}
+        // Switched off from Admin → Categories.
+        categories={cardsVisible ? categories : []}
         videos={videos}
         projectPages={projectPages}
         brochureUrl={brochureUrl}

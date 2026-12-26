@@ -11,7 +11,8 @@ import {
   LinkButton,
 } from '@/components/admin/ui';
 import DeleteButton from '@/components/admin/DeleteButton';
-import { deleteCategory } from '../content-actions';
+import { getHomeCardsVisible } from '@/lib/db/settings';
+import { deleteCategory, setHomeCardsVisible } from '../content-actions';
 
 export const dynamic = 'force-dynamic';
 
@@ -25,6 +26,7 @@ export default async function CategoriesPage() {
     [],
     'admin categories',
   );
+  const cardsVisible = await getHomeCardsVisible();
 
   return (
     <>
@@ -38,6 +40,33 @@ export default async function CategoriesPage() {
             <LinkButton href="/admin/categories/new">Add category</LinkButton>
           }
         />
+
+        <Card className="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p className="font-medium text-black">
+              Home page section:{' '}
+              <span
+                className={cardsVisible ? 'text-green-700' : 'text-red-700'}
+              >
+                {cardsVisible ? 'Shown' : 'Hidden'}
+              </span>
+            </p>
+            <p className="text-sm text-black/50">
+              {cardsVisible
+                ? 'Visitors see the scrolling room cards on the home page.'
+                : 'The room cards are hidden from the home page. Nothing below is deleted.'}
+            </p>
+          </div>
+          <form action={setHomeCardsVisible}>
+            <input type="hidden" name="visible" value={String(!cardsVisible)} />
+            <button
+              type="submit"
+              className="rounded-full border border-black px-5 py-2.5 text-sm font-medium text-black transition-colors hover:bg-black hover:text-white"
+            >
+              {cardsVisible ? 'Hide from home page' : 'Show on home page'}
+            </button>
+          </form>
+        </Card>
 
         {rows.length === 0 ? (
           <EmptyState
