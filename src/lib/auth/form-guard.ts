@@ -95,9 +95,9 @@ export function clean(value: unknown, max: number): string {
   return typeof value === 'string' ? value.trim().slice(0, max) : '';
 }
 
-/** New-lead notifications from every form go here; defaults to info@. */
+/** New-lead notifications from every form go here; defaults to care@. */
 export function contactRecipient(): string {
-  return process.env.CONTACT_TO_EMAIL || 'info@silverstorey.com';
+  return process.env.CONTACT_TO_EMAIL || 'care@silverstorey.com';
 }
 
 /** Same as clientIp() for server actions, which only have `headers()`. */
