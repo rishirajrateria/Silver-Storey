@@ -217,7 +217,7 @@ that is how you override a built-in article.
 | `NEXT_PUBLIC_SITE_URL`                  | yes (prod)  | Exact public origin, e.g. `https://www.example.com`. A Vercel production build fails if it is unset                 |
 | `REVALIDATE_SECRET`                     | no          | Lets scripts call `/api/revalidate?secret=…`                                                                        |
 | `SMTP_USER` / `SMTP_PASS`               | yes         | Gmail address and a Gmail **app password**. Without them leads are still saved but nobody is emailed (see below)    |
-| `CONTACT_TO_EMAIL`                      | recommended | Where enquiry emails go (defaults to care@silverstorey.com)                                                         |
+| `CONTACT_TO_EMAIL`                      | recommended | Where enquiry emails go (defaults to info@silverstorey.com)                                                         |
 | `NEXT_PUBLIC_SOCIAL_INSTAGRAM` etc.     | recommended | Social profile URLs (`_FACEBOOK`, `_LINKEDIN`, `_YOUTUBE`, `_PINTEREST`). Icons only render for networks with a URL |
 | `NEXT_PUBLIC_GOOGLE_BUSINESS_URL`       | recommended | Your Google Business Profile link. Shown on the contact, reviews and Kolkata pages and emitted as `sameAs`          |
 | `NEXT_PUBLIC_GSTIN` / `_CIN` / `_UDYAM` | no          | Statutory identifiers. Shown on the About page and in Organization schema only when set                             |

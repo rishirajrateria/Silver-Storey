@@ -129,17 +129,18 @@ export async function POST(req: NextRequest) {
           <p style="font-size:13px;color:#666">This is an indicative range. Consultation, site measurement and 3D visualisation are complimentary; your itemised quote will be exact. Call or WhatsApp ${SITE.phoneDisplay} to book.</p>
         </div>`;
       try {
-        await transporter.sendMail({
-          from: `"Silver Storey" <${process.env.SMTP_USER}>`,
-          to: email,
-          subject: 'Your interior estimate from Silver Storey',
-          html: summary,
-        });
+        // The studio first: a mistyped customer address must not cost the lead.
         await transporter.sendMail({
           from: `"Silver Storey" <${process.env.SMTP_USER}>`,
           to: contactRecipient(),
           subject: `Estimate request from ${name} (${city?.name ?? 'city not chosen'})`,
           html: `${summary}<p style="font-family:sans-serif;font-size:13px">Phone: ${esc(phone)} · Email: ${esc(email)}${stored ? ' · saved under Enquiries' : ''}</p>`,
+        });
+        await transporter.sendMail({
+          from: `"Silver Storey" <${process.env.SMTP_USER}>`,
+          to: email,
+          subject: 'Your interior estimate from Silver Storey',
+          html: summary,
         });
         emailed = true;
       } catch (mailError) {
