@@ -119,7 +119,7 @@ export const getDashboardData = cache(
             where: { createdAt: { gte: period.from, lte: period.to } },
             _count: { path: true },
             orderBy: { _count: { path: 'desc' } },
-            take: 10,
+            take: 100,
           }),
           prisma.pageView.groupBy({
             by: ['source'],

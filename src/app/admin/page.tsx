@@ -9,6 +9,8 @@ import { istDate } from '@/lib/analytics/range';
 import AdminNav from '@/components/admin/AdminNav';
 import { AdminPageHeader, Banner, Card } from '@/components/admin/ui';
 import RangeFilter from '@/components/admin/RangeFilter';
+import ContactActivity from '@/components/admin/ContactActivity';
+import { getContactActivity } from '@/lib/analytics/contact-queries';
 import StatTile from '@/components/admin/charts/StatTile';
 import TrafficChart from '@/components/admin/charts/TrafficChart';
 import BarList from '@/components/admin/charts/BarList';
@@ -64,8 +66,9 @@ export default async function AdminDashboard({
   const session = await requireSession();
   const { range, from, to } = await searchParams;
 
-  const [data, leads, contentCounts] = await Promise.all([
+  const [data, contact, leads, contentCounts] = await Promise.all([
     getDashboardData(range, from, to),
+    getContactActivity(range, from, to),
     getRecentLeads(5),
     safeQuery(
       async () => {
@@ -139,6 +142,8 @@ export default async function AdminDashboard({
           ))}
         </div>
 
+        <ContactActivity data={contact} comparison={period.comparison} />
+
         {/* Traffic */}
         <Card className="mb-8">
           <h2 className="mb-1 text-lg font-bold text-black">
@@ -157,12 +162,30 @@ export default async function AdminDashboard({
         {/* Pages + sources */}
         <div className="mb-8 grid gap-6 lg:grid-cols-2">
           <Card>
-            <h2 className="mb-1 text-lg font-bold text-black">Top pages</h2>
+            <h2 className="mb-1 text-lg font-bold text-black">Visited pages</h2>
             <p className="mb-5 text-sm text-black/50">
-              Which pages people actually land on — the clearest read on whether
-              the location and service pages are working.
+              Which pages people open — the clearest read on whether the
+              location and service pages are working.
             </p>
-            <BarList rows={data.topPages} labelHeading="Page" linkLabels />
+            <BarList
+              rows={data.topPages.slice(0, 10)}
+              labelHeading="Page"
+              linkLabels
+            />
+            {data.topPages.length > 10 && (
+              <details className="mt-4">
+                <summary className="cursor-pointer text-sm font-medium text-black">
+                  Show {data.topPages.length - 10} more pages
+                </summary>
+                <div className="mt-3">
+                  <BarList
+                    rows={data.topPages.slice(10)}
+                    labelHeading="Page"
+                    linkLabels
+                  />
+                </div>
+              </details>
+            )}
           </Card>
 
           <Card>

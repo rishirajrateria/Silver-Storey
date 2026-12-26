@@ -296,3 +296,18 @@ model SiteSetting {
   value     String
   updatedAt DateTime @updatedAt
 }
+
+/// A WhatsApp or call button pressed, or the phone number copied. Anonymous:
+/// the visitor hash is the same daily-rotating one page views use.
+model ContactClick {
+  id          String   @id @default(cuid())
+  /// whatsapp | call | copy
+  kind        String
+  /// Page that was open at the time.
+  path        String
+  device      String   @default("desktop")
+  visitorHash String
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+}
