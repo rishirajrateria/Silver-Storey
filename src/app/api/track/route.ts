@@ -9,6 +9,7 @@ import {
 } from '@/lib/analytics/classify';
 import { visitorHash } from '@/lib/analytics/visitor';
 import { isThrottled } from '@/lib/analytics/throttle';
+import { parseContactKind } from '@/lib/analytics/events';
 
 /** The beacon sends a path and a referrer, a few hundred bytes at most. */
 const MAX_BODY_BYTES = 4096;
@@ -31,7 +32,7 @@ function decodeHeader(value: string | null): string | null {
 }
 
 /**
- * POST /api/track — records one page view.
+ * POST /api/track — records one page view, or one contact click.
  *
  * Always returns 204 so a tracking failure is invisible to visitors and can
  * never break a page. Bots are dropped before they reach the database.
@@ -58,7 +59,7 @@ export async function POST(request: NextRequest) {
     const raw = await request.text();
     if (raw.length > MAX_BODY_BYTES) return noContent;
 
-    let body: { path?: unknown; referrer?: unknown } = {};
+    let body: { path?: unknown; referrer?: unknown; event?: unknown } = {};
     try {
       const parsed: unknown = JSON.parse(raw);
       if (parsed && typeof parsed === 'object') body = parsed;
@@ -68,6 +69,22 @@ export async function POST(request: NextRequest) {
 
     const path = normalisePath(typeof body.path === 'string' ? body.path : '');
     if (!path) return noContent;
+
+    // A contact click (WhatsApp, call, copied number) rather than a page view.
+    if (body.event !== undefined) {
+      const kind = parseContactKind(body.event);
+      if (kind) {
+        await prisma.contactClick.create({
+          data: {
+            kind,
+            path,
+            device: detectDevice(userAgent),
+            visitorHash: visitorHash(ip, userAgent),
+          },
+        });
+      }
+      return noContent;
+    }
     const rawReferrer =
       typeof body.referrer === 'string' ? body.referrer : undefined;
 

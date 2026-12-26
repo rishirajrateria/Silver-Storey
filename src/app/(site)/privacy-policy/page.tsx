@@ -128,6 +128,12 @@ export default async function PrivacyPolicyPage() {
               your connection.
             </p>
             <p>
+              We also count when the WhatsApp or call button is pressed, or our
+              phone number is copied, together with the page it happened on and
+              your device type. We do not learn your number or what you go on to
+              say.
+            </p>
+            <p>
               To count how many different people visit, we build a visitor
               identifier by hashing your IP address and browser user agent
               together with a secret salt that changes every day. The IP address
